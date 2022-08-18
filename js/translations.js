@@ -35,7 +35,7 @@ const stringTranslations = {
     "features_rein_4": {"en-US": "Automatic Top-Off (ATO)", "de-DE": "Automatisches Auffüllen (ATO)"},
     "features_rein_5": {"en-US": "1 Dosing Pump", "de-DE": "1 Dosierpumpe"},
     "features_rein_6": {"en-US": "2 Temperature Sensors", "de-DE": "2 Temperatursensoren"},
-    "features_rein_6": {"en-US": "4 Smart Power Plugs", "de-DE": "4 intelligente Netzstecker"},
+    "features_rein_7": {"en-US": "4 Smart Power Plugs", "de-DE": "4 intelligente Netzstecker"},
     "features_rein_reserve": {"en-US": "Reserve now", "de-DE": "Jetzt reservieren"},
 
     "features_einhorn_subtitle": {"en-US": "FOR ENTHUSIASTS", "de-DE": "FÜR ENTHUSIASTEN"},
