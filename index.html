@@ -243,7 +243,7 @@
                 </div>
                 <div class="downloadBtns">
                     <a id="header_button" class="btn btn-info btn-lg" href="#get_yours_now">
-                        Reserve Now</a>
+                        Pre-order Now</a>
                 </div>
             </div>
             <div class="phone col-xs-12 col-md-4 col-lg-4">
@@ -255,6 +255,9 @@
     <div class="container-lg features ">
         <h2 id="body_title" class="middleTitle text-center">Why do you need StayrAI?</h2>
         <br />
+        <iframe class="youtubeVideo"
+            src="https://www.youtube.com/embed/eQZ7x8GmODw" allowfullscreen>
+        </iframe>
 
         <!-- Section I: Hate Water changes? -->
         <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
@@ -326,10 +329,10 @@
                 </div>
                 <div class="flex-container" style="margin-top: 50px;">
                     <div id="iPhoneScreenshot" class="flex-items-mobile">
-                        <img src="assets/images/mobile/ios.webp" alt="" style="max-height:720px" class="lazyload" defer/>
+                        <img src="assets/images/mobile/ios_new.webp" alt="" style="max-height:720px" class="lazyload" defer/>
                     </div>
                     <div id="androidScreenshot" class="flex-items-mobile">
-                        <img src="assets/images/mobile/android.webp" alt="" style="max-height:720px" class="lazyload" defer/>
+                        <img src="assets/images/mobile/android_new.webp" alt="" style="max-height:720px" class="lazyload" defer/>
                     </div>
                 </div>
             </div>
@@ -338,7 +341,7 @@
 
 
         <div class="flex-container discridiv" id="get_yours_now">
-            <h2 id="features_title" class="middleTitle text-center">Reserve now and secure a 20% discount</h2>
+            <h2 id="features_title" class="middleTitle text-center">Pre-order "Rein" now and secure a 20% discount</h2>
             <br />
             <h2 id="features_subtitle" class="middleTitle text-center" style="font-size: large">Wherever you are, we will deliver to your
                 doorstep!</h2>
@@ -395,8 +398,8 @@
                     <tr>
                         <td>
                             <p class="text-center">
-                                <a id="features_rein_reserve" href="#reserve_now" data-name="Rein"
-                                    class="pricing-table__button btn btn-info btn-lg">Reserve
+                                <a id="features_rein_reserve" href="https://book.stripe.com/test_14kdSN6JGdP07167ss" data-name="Rein"
+                                    class="pricing-table__button_flashing btn btn-info-flashing btn-lg">Pre-order
                                     Now</a>
                             </p>
                         </td>
@@ -532,11 +535,11 @@
                     reserved
                     units.</span>
                 </div>
-                <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
-                    <sup>2</sup><span id="features_disclaimer_2">Reservation does <strong style="color: #78BDD5;">NOT</strong> involve any down payments or financial commitments.</span>
+                <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em; color: red;">
+                    <sup>2</sup><span id="features_disclaimer_2">Reservation does NOT involve any down payments or financial commitments.</span>
                 </div>
                 <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
-                    <sup>3</sup><span id="features_disclaimer_3">The gathered data will <strong style="color: #78BDD5;">ONLY</strong> be used to contact you with updates about StayrAI's releases.</span> 
+                    <sup>3</sup><span id="features_disclaimer_3">The gathered data will ONLY be used to contact you with updates about StayrAI's releases.</span> 
                 </div>
             </div>
         </div>
@@ -544,6 +547,7 @@
 
         <div class="container-lg communities discridiv" id="reserve_now">
             <h2 id="reserve_unit_title" class="middleTitle text-center">Reserve your unit now</h2>
+            <h4 id="reserve_unit_subtitle" class="middleTitle text-center" style="font-size: large;">We will let you know once the units are ready for (pre-)order</h2>
             <br />
             <div class="row" style="width: 540px;">
                 <div class="col-lg">
@@ -560,7 +564,7 @@
                             <select class="formElement" id="p_variation" style="width: 255px; height: 30px;"
                                 onchange="updateImage()" required>
                                 <option id="reserve_unit_variation" value="">Select your StayrAI</option>
-                                <option value="Rein">Rein - Hobbyists</option>
+                                <!-- <option value="Rein">Rein - Hobbyists</option> -->
                                 <option value="Unicorn">Einhorn - Enthusiasts</option>
                                 <option value="Boese">Böse - Fish Freak</option>
                             </select>

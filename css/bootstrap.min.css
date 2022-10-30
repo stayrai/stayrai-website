@@ -3015,11 +3015,23 @@ fieldset:disabled a.btn {
 .btn-info {
     color: #fff;
     background-color: #78BDD5;
-    border-color: #78BDD5
+    border-color: #78BDD5;
 }
 
 .btn-info:hover {
     color: #000000;
+    background-color: #EBFAFF;
+    border-color: #78BDD5
+}
+
+.btn-info-flashing {
+    color: #fff;
+    background-color: #78BDD5;
+    border-color: #78BDD5;
+}
+
+.btn-info-flashing:hover {
+    color: #ffffff;
     background-color: #EBFAFF;
     border-color: #78BDD5
 }

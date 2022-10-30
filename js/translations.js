@@ -4,7 +4,7 @@ const stringTranslations = {
         "en-US": "StayrAI automatically changes your aquarium's water, detects and diagnoses diseases, and constantly keeps your tank's temperature, chemistry, lights, and water levels in perfect ranges",
         "de-DE": "StayrAI wechselt automatisch das Wasser Ihres Aquariums, erkennt und diagnostiziert Krankheiten und hält die Temperatur, Chemie, Beleuchtung und den Wasserstand Ihres Aquariums ständig in den perfekten Bereichen"
         },
-    "header_button": {"en-US": "Reserve Now", "de-DE": "Jetzt Reservieren"},
+    "header_button": {"en-US": "Pre-order Now", "de-DE": "Jetzt Vorbestellen"},
     "body_title": {"en-US": "Why do you need StayrAI?", "de-DE": "Warum brauchen Sie StayrAI?"},
     "body_1_title": {"en-US": "Hate water changes?", "de-DE": "Hassen Sie Wasserwechsel?"},
     "body_1_desc": {"en-US": "Let StayrAI automatically change it for you whenever you want!", "de-DE": "Lassen Sie StayrAI es automatisch für Sie ändern, wann immer Sie wollen!"},
@@ -26,7 +26,7 @@ const stringTranslations = {
     "summary_4": {"en-US": "Comes in three variations that fit your needs", "de-DE": "Erhältlich in drei Variationen, die Ihren Anforderungen entsprechen"},
     "summary_5": {"en-US": "User-friendly app for Android and iOS devices", "de-DE": "Benutzerfreundliche App für Android- und iOS-Geräte"},
 
-    "features_title": {"en-US": "Reserve now and secure a 20% discount", "de-DE": "Jetzt reservieren und 20% Rabatt sichern"},
+    "features_title": {"en-US": "Pre-order \"Rein\" now and secure a 20% discount", "de-DE": "Jetzt \"Rein\" vorbestellen und 20% Rabatt sichern"},
     "features_subtitle": {"en-US": "Wherever you are, we will deliver to your doorstep!", "de-DE": "Wo auch immer Sie sind, wir liefern bis vor Ihre Haustür!"},
     "features_rein_subtitle": {"en-US": "FOR HOBBYISTS", "de-DE": "FÜR HOBBYISTEN"},
     "features_rein_1": {"en-US": "Automated Water Change", "de-DE": "Automatischer Wasserwechsel"},
@@ -36,7 +36,7 @@ const stringTranslations = {
     "features_rein_5": {"en-US": "1 Dosing Pump", "de-DE": "1 Dosierpumpe"},
     "features_rein_6": {"en-US": "2 Temperature Sensors", "de-DE": "2 Temperatursensoren"},
     "features_rein_7": {"en-US": "4 Smart Power Plugs", "de-DE": "4 intelligente Netzstecker"},
-    "features_rein_reserve": {"en-US": "Reserve now", "de-DE": "Jetzt reservieren"},
+    "features_rein_reserve": {"en-US": "Pre-order now", "de-DE": "Jetzt vorbestellen"},
 
     "features_einhorn_subtitle": {"en-US": "FOR ENTHUSIASTS", "de-DE": "FÜR ENTHUSIASTEN"},
     "features_einhorn_1": {"en-US": "Everything from Rein", "de-DE": "Alles von Rein"},
@@ -72,6 +72,10 @@ const stringTranslations = {
     },
 
     "reserve_unit_title": {"en-US": "Reserve your unit now", "de-DE": "Reservieren Sie jetzt Ihre Einheit"},
+    "reserve_unit_subtitle": {
+        "en-US": "We will let you know once the units are ready for (pre-)order", 
+        "de-DE": "Wir geben Ihnen Bescheid sobald sind die Einheiten (Vor)bestellungsbereit"
+    },
     "reserve_unit_name": {"en-US": "Enter your name*", "de-DE": "Namen eingeben*"},
     "reserve_unit_email": {"en-US": "Enter your email*", "de-DE": "E-Mail-Adresse eingeben*"},
     "reserve_unit_variation": {"en-US": "Select your StayrAI", "de-DE": "Wählen Sie Ihren StayrAI aus"},
