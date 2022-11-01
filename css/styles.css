@@ -357,6 +357,16 @@ div#spot5 {
     font-size: 48px;
 }
 
+.youtubeVideo {
+    margin: 0 auto;
+    color: black;
+    width: 80%;
+    height: 50%;
+    border-radius: 10px;
+    display: block;
+    border-style: none;
+}
+
 .communities {
     margin-top: 100px;
     margin-bottom: 100px;
@@ -948,7 +958,26 @@ table.GeneratedTable th {
 .pricing-table__button {
     font-family: Nunito-Light, sans-serif;
     font-size: 2rem;
-    padding: 6px 20px
+    padding: 6px 20px;    
+}
+
+.pricing-table__button_flashing {
+    font-family: Nunito-Light, sans-serif;
+    font-size: 2rem;
+    padding: 6px 20px;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    background-color: #78BDD5;
+  }
+  50% {
+    background-color: #000000;
+  }
+  100% {
+    background-color: #78BDD5;
+  }
 }
 
 .pricing-table__checkbox {
