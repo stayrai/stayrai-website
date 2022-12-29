@@ -968,6 +968,14 @@ table.GeneratedTable th {
     animation: pulse 3s infinite;
 }
 
+.pricing-table__button_disabled {
+    font-family: Nunito-Light, sans-serif;
+    font-size: 2rem;
+    padding: 6px 20px;
+    pointer-events: none;
+    cursor: default;
+}
+
 @keyframes pulse {
   0% {
     background-color: #78BDD5;

@@ -3036,6 +3036,18 @@ fieldset:disabled a.btn {
     border-color: #78BDD5
 }
 
+.btn-info-disabled {
+    color: #fff;
+    background-color: #656565;
+    border-color: #141414;
+}
+
+.btn-info-disabled:hover {
+    color: #fff;
+    background-color: #656565;
+    border-color: #141414;
+}
+
 .btn-info.focus,
 .btn-info:focus {
     color: #fff;

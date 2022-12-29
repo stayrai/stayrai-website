@@ -49,7 +49,7 @@
         const app = initializeApp(firebaseConfig);
         const appCheck = initializeAppCheck(app, {
             provider: new ReCaptchaV3Provider('6LcD0ekdAAAAAPwXqoDLT-JWPqPGbFk9-g8Y0Vz1'),
-            isTokenAutoRefreshEnabled: true // Optional argument. If true, the SDK automatically refreshes App Check  tokens as needed.
+            isTokenAutoRefreshEnabled: true // Optional argument. If true, the SDK automatically refreshes App Check tokens as needed.
         });
         const remoteConfig = getRemoteConfig();
         remoteConfig.settings.minimumFetchIntervalMillis = 3600000;
@@ -64,10 +64,6 @@
                     // Update the prices depending on the region
                     document.getElementById("reinPriceBefore").innerHTML = countryPrices[regionName].rein_before;
                     document.getElementById("reinPriceAfter").innerHTML = countryPrices[regionName].rein_after;
-                    document.getElementById("einhornPriceBefore").innerHTML = countryPrices[regionName].einhorn_before;
-                    document.getElementById("einhornPriceAfter").innerHTML = countryPrices[regionName].einhorn_after;
-                    document.getElementById("boesePriceBefore").innerHTML = countryPrices[regionName].boese_before;
-                    document.getElementById("boesePriceAfter").innerHTML = countryPrices[regionName].boese_after;
                 }
                 if (!sessionStorage.getItem("language")){
                     var languageName = await getValue(remoteConfig, "language").asString();
@@ -92,23 +88,28 @@
             event.preventDefault();
             try {
                 // Submit form to Cloud firestore
-                const username = document.getElementById("nameInput").value;
-                const useremail = document.getElementById("emailInput").value;
-                const devicevariation = document.getElementById("p_variation").value;
-                const docRef = await addDoc(collection(db, "engagement"), {
-                    name: username,
-                    email: useremail,
-                    device: devicevariation //unicorn or boese
+                const applicationName = document.getElementById("nameInput").value;
+                const applicationEmail = document.getElementById("emailInput").value;
+                const applicationStayraiUnit = document.getElementById("p_variation").value;
+                const applicationShippingRegion = document.getElementById("reserve_unit_region").value;
+                const docRef = await addDoc(collection(db, "pre_order_applications"), {
+                    poa_email_address: applicationEmail,
+                    poa_full_name: applicationName,
+                    poa_shipping_region: applicationShippingRegion,
+                    poa_stayrai_unit: applicationStayraiUnit,
+                    poa_timestamp: Date()
                 });
                 $('#confirmationModal').modal('show');       
                 console.log("Document written with ID: ", docRef.id);
                 // Disable elements 
-                $('#nameInput').value = username;
+                $('#nameInput').value = applicationName;
                 $('#nameInput').attr('disabled', 'disabled');
-                $('#emailInput').value = useremail;
+                $('#emailInput').value = applicationEmail;
                 $('#emailInput').attr('disabled', 'disabled');
-                $('#p_variation').value = devicevariation;
+                $('#p_variation').value = applicationStayraiUnit;
                 $('#p_variation').attr('disabled', 'disabled');
+                $('#reserve_unit_region').value = applicationShippingRegion;
+                $('#reserve_unit_region').attr('disabled', 'disabled');
                 $('#submitButton').attr('disabled', 'disabled');
             } catch (e) {
                 $('#errorModal').modal('show');       
@@ -204,6 +205,7 @@
             $('#nameInput').attr('placeholder', stringTranslations['reserve_unit_name'][selectedLanguage]);
             $('#emailInput').attr('placeholder', stringTranslations['reserve_unit_email'][selectedLanguage]);
             $('#reserve_unit_variation').text(stringTranslations['reserve_unit_variation'][selectedLanguage]);
+            $('#reserve_unit_region_default').text(stringTranslations['reserve_unit_region_default'][selectedLanguage]);
             $('#made_with_love').innerHTML = stringTranslations['made_with_love'][selectedLanguage];
         }
     </script>
@@ -341,10 +343,9 @@
 
 
         <div class="flex-container discridiv" id="get_yours_now">
-            <h2 id="features_title" class="middleTitle text-center">Pre-order "Rein" now and secure a 20% discount</h2>
+            <h2 id="features_title" class="middleTitle text-center">Pre-order "Rein" now and secure a 25% discount</h2>
             <br />
-            <h2 id="features_subtitle" class="middleTitle text-center" style="font-size: large">Wherever you are, we will deliver to your
-                doorstep!</h2>
+            <!-- <h2 id="features_subtitle" class="middleTitle text-center" style="font-size: large">Wherever you are, we will deliver to your doorstep!</h2> -->
             <div class="flex-items">
                 <table class="GeneratedTable">
                     <thead>
@@ -389,16 +390,16 @@
                     <tr>
                         <td>
                             <p class="text-center"> <span id="reinPriceBefore" class="pricing-table__price"
-                                    style="text-decoration: line-through;">$480</span>
+                                    style="text-decoration: line-through;">$750</span>
                             </p>
-                            <p class="text-center"> <span id="reinPriceAfter" class="pricing-table__price">$399</span>
+                            <p class="text-center"> <span id="reinPriceAfter" class="pricing-table__price">$559</span>
                             </p>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <p class="text-center">
-                                <a id="features_rein_reserve" href="https://book.stripe.com/test_14kdSN6JGdP07167ss" data-name="Rein"
+                                <a id="features_rein_reserve" href="#reserve_now" data-name="Rein"
                                     class="pricing-table__button_flashing btn btn-info-flashing btn-lg">Pre-order
                                     Now</a>
                             </p>
@@ -449,11 +450,10 @@
                     </tr>
                     <tr>
                         <td>
-                            <p class="text-center"> <span id="einhornPriceBefore" class="pricing-table__price"
-                                    style="text-decoration: line-through;">$718</span>
+                            <p class="text-center"> <span id="einhornPriceBefore" class="pricing-table__price">Coming</span>
                             </p>
                             <p class="text-center"> <span id="einhornPriceAfter"
-                                    class="pricing-table__price">$599</span>
+                                    class="pricing-table__price">Soon</span>
                             </p>
                         </td>
                     </tr>
@@ -461,8 +461,8 @@
                         <td>
                             <p class="text-center">
                                 <a id="features_einhorn_reserve" href="#reserve_now" data-name="Unicorn"
-                                    class="pricing-table__button btn btn-info btn-lg">Reserve
-                                    Now</a>
+                                    class="pricing-table__button_disabled btn btn-info-disabled btn-lg">Coming
+                                    Soon</a>
                             </p>
                         </td>
                     </tr>
@@ -512,10 +512,9 @@
                     </tr>
                     <tr>
                         <td>
-                            <p class="text-center"> <span id="boesePriceBefore" class="pricing-table__price"
-                                    style="text-decoration: line-through;">$1200</span>
+                            <p class="text-center"> <span id="boesePriceBefore" class="pricing-table__price">Coming</span>
                             </p>
-                            <p class="text-center"> <span id="boesePriceAfter" class="pricing-table__price">$999</span>
+                            <p class="text-center"> <span id="boesePriceAfter" class="pricing-table__price">Soon</span>
                             </p>
                         </td>
                     </tr>
@@ -523,7 +522,7 @@
                         <td>
                             <p class="text-center">
                                 <a id="features_boese_reserve" href="#reserve_now" data-name="Boese"
-                                    class="pricing-table__button btn btn-info btn-lg">Reserve Now</a>
+                                    class="pricing-table__button_disabled btn btn-info-disabled btn-lg">Coming Soon</a>
                             </p>
                         </td>
                     </tr>
@@ -531,15 +530,12 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
-                    <sup>1</sup><span id="features_disclaimer_1">The base prices may slightly differ by the time of delivery. But we guarantee 20% discount for
-                    reserved
+                    <sup>1</sup><span id="features_disclaimer_1">The base prices may slightly differ by the time of delivery. But we guarantee 25% discount for
+                    pre-ordered
                     units.</span>
                 </div>
-                <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em; color: red;">
-                    <sup>2</sup><span id="features_disclaimer_2">Reservation does NOT involve any down payments or financial commitments.</span>
-                </div>
                 <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
-                    <sup>3</sup><span id="features_disclaimer_3">The gathered data will ONLY be used to contact you with updates about StayrAI's releases.</span> 
+                    <sup>2</sup><span id="features_disclaimer_3">The gathered data will ONLY be used to contact you with updates about StayrAI's releases.</span> 
                 </div>
             </div>
         </div>
@@ -547,7 +543,7 @@
 
         <div class="container-lg communities discridiv" id="reserve_now">
             <h2 id="reserve_unit_title" class="middleTitle text-center">Reserve your unit now</h2>
-            <h4 id="reserve_unit_subtitle" class="middleTitle text-center" style="font-size: large;">We will let you know once the units are ready for (pre-)order</h2>
+            <h4 id="reserve_unit_subtitle" class="middleTitle text-center" style="font-size: large;">Become an early adopter of StayrAI Rein and get a 25% discount</h2>
             <br />
             <div class="row" style="width: 540px;">
                 <div class="col-lg">
@@ -564,9 +560,15 @@
                             <select class="formElement" id="p_variation" style="width: 255px; height: 30px;"
                                 onchange="updateImage()" required>
                                 <option id="reserve_unit_variation" value="">Select your StayrAI</option>
-                                <!-- <option value="Rein">Rein - Hobbyists</option> -->
-                                <option value="Unicorn">Einhorn - Enthusiasts</option>
-                                <option value="Boese">Böse - Fish Freak</option>
+                                <option value="Rein">Rein - Hobbyists</option>
+                            </select>
+                        </fieldset>                       
+                        <fieldset class="form-group">
+                            <select class="formElement" id="reserve_unit_region" style="width: 255px; height: 30px;" required>
+                                <option id="reserve_unit_region_default" value="">Where to ship to?</option>
+                                <option value="EU">&#127466&#127482 EU & EEA</option>
+                                <option value="UK">&#127468&#127463 United Kingdom</option>
+                                <option value="US">&#127482&#127480 / &#127464&#127462 United States & Canada</option>
                             </select>
                         </fieldset>
                         <br />
@@ -653,8 +655,8 @@
             <h2 id="our_team_title" class="middleTitle text-center">Our team</h2>
             <div class="section-images">
                 <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
-                    <img class="team-member-img lazyload" src="assets/images/team/mohsen.jpeg" alt="" defer>
-                    <div class="team-member-name">Dr. Mohsen Ahmadvand</div>
+                    <img class="team-member-img lazyload" src="assets/images/team/mason.jpeg" alt="" defer>
+                    <div class="team-member-name">Dr. Mason Ahmadvand</div>
                     <div id="our_team_cofounder_1" class="team-member-title">Co-Founder</div>
                     <a href="https://www.linkedin.com/in/mahmadvand/" target="_blank" rel="noopener noreferrer">
                         <img class="team-member-social" src="assets/images/team/linkedin-blue.png" alt="">
