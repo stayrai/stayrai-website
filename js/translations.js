@@ -26,7 +26,7 @@ const stringTranslations = {
     "summary_4": {"en-US": "Comes in three variations that fit your needs", "de-DE": "Erhältlich in drei Variationen, die Ihren Anforderungen entsprechen"},
     "summary_5": {"en-US": "User-friendly app for Android and iOS devices", "de-DE": "Benutzerfreundliche App für Android- und iOS-Geräte"},
 
-    "features_title": {"en-US": "Pre-order \"Rein\" now and secure a 20% discount", "de-DE": "Jetzt \"Rein\" vorbestellen und 20% Rabatt sichern"},
+    "features_title": {"en-US": "Pre-order \"Rein\" now and secure a 25% discount", "de-DE": "Jetzt \"Rein\" vorbestellen und 25% Rabatt sichern"},
     "features_subtitle": {"en-US": "Wherever you are, we will deliver to your doorstep!", "de-DE": "Wo auch immer Sie sind, wir liefern bis vor Ihre Haustür!"},
     "features_rein_subtitle": {"en-US": "FOR HOBBYISTS", "de-DE": "FÜR HOBBYISTEN"},
     "features_rein_1": {"en-US": "Automated Water Change", "de-DE": "Automatischer Wasserwechsel"},
@@ -46,7 +46,7 @@ const stringTranslations = {
     "features_einhorn_5": {"en-US": "2 Dosing Pumps", "de-DE": "2 Dosierpumpen"},
     "features_einhorn_6": {"en-US": "3 Temperature Sensors", "de-DE": "3 Temperatursensoren"},
     "features_einhorn_7": {"en-US": "6 Smart Power Plugs", "de-DE": "6 intelligente Netzstecker"},
-    "features_einhorn_reserve": {"en-US": "Reserve now", "de-DE": "Jetzt reservieren"},
+    "features_einhorn_reserve": {"en-US": "Coming Soon", "de-DE": "Demnächst verfügbar"},
 
     "features_boese_subtitle": {"en-US": "FOR FISH FREAKS", "de-DE": "FÜR FISCHFREAKS"},
     "features_boese_1": {"en-US": "Everything from Einhorn", "de-DE": "Alles von Einhorn"},
@@ -56,11 +56,16 @@ const stringTranslations = {
     "features_boese_5": {"en-US": "4 Dosing Pumps", "de-DE": "4 Dosierpumpen"},
     "features_boese_6": {"en-US": "4 Temperature Sensors", "de-DE": "4 Temperatursensoren"},
     "features_boese_7": {"en-US": "8 Smart Power Plugs", "de-DE": "8 intelligente Netzstecker"},
-    "features_boese_reserve": {"en-US": "Reserve now", "de-DE": "Jetzt reservieren"},
+    "features_boese_reserve": {"en-US": "Coming Soon", "de-DE": "Demnächst verfügbar"},
+
+    "einhornPriceBefore": {"en-US": "Coming", "de-DE": "Demnächst"},
+    "einhornPriceAfter": {"en-US": "Soon", "de-DE": "verfügbar"},
+    "boesePriceBefore": {"en-US": "Coming", "de-DE": "Demnächst"},
+    "boesePriceAfter": {"en-US": "Soon", "de-DE": "verfügbar"},
 
     "features_disclaimer_1": {
-        "en-US": "The base prices may slightly differ by the time of delivery. But we guarantee 20% discount for reserved units.",
-        "de-DE": "Die Basispreise können zum Zeitpunkt der Lieferung geringfügig abweichen. Aber wir garantieren 20% Rabatt für reservierte Einheiten."
+        "en-US": "The base prices may slightly differ by the time of delivery. But we guarantee 25% discount for pre-ordered units.",
+        "de-DE": "Die Basispreise können zum Zeitpunkt der Lieferung geringfügig abweichen. Aber wir garantieren 25% Rabatt für vorbestellte Einheiten."
     },
     "features_disclaimer_2": {
         "en-US": "Reservation does NOT involve any down payments or financial commitments.",
@@ -73,12 +78,13 @@ const stringTranslations = {
 
     "reserve_unit_title": {"en-US": "Reserve your unit now", "de-DE": "Reservieren Sie jetzt Ihre Einheit"},
     "reserve_unit_subtitle": {
-        "en-US": "We will let you know once the units are ready for (pre-)order", 
-        "de-DE": "Wir geben Ihnen Bescheid sobald sind die Einheiten (Vor)bestellungsbereit"
+        "en-US": "Become an early adopter of StayrAI \"Rein\" and get a 25% discount", 
+        "de-DE": "Bestellen Sie StayrAI \"Rein\" und erhalten Sie 25% Rabatt"
     },
     "reserve_unit_name": {"en-US": "Enter your name*", "de-DE": "Namen eingeben*"},
     "reserve_unit_email": {"en-US": "Enter your email*", "de-DE": "E-Mail-Adresse eingeben*"},
     "reserve_unit_variation": {"en-US": "Select your StayrAI", "de-DE": "Wählen Sie Ihren StayrAI aus"},
+    "reserve_unit_region_default": {"en-US": "Where to ship to?", "de-DE": "Wohin sollen wir liefern?"},
     "submitButton": {"en-US": "Let me Know", "de-DE": "Gib mir Bescheid"},
 
     "our_team_title": {"en-US": "Our team", "de-DE": "Unser Team"},
