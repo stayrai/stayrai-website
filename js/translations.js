@@ -4,7 +4,7 @@ const stringTranslations = {
         "en-US": "StayrAI automatically changes your aquarium's water, detects and diagnoses diseases, and constantly keeps your tank's temperature, chemistry, lights, and water levels in perfect ranges",
         "de-DE": "StayrAI wechselt automatisch das Wasser Ihres Aquariums, erkennt und diagnostiziert Krankheiten und hält die Temperatur, Chemie, Beleuchtung und den Wasserstand Ihres Aquariums ständig in den perfekten Bereichen"
         },
-    "header_button": {"en-US": "Pre-order Now", "de-DE": "Jetzt Vorbestellen"},
+    "header_button": {"en-US": "Buy Now", "de-DE": "Jetzt Kaufen"},
     "body_title": {"en-US": "Why do you need StayrAI?", "de-DE": "Warum brauchen Sie StayrAI?"},
     "body_1_title": {"en-US": "Hate water changes?", "de-DE": "Hassen Sie Wasserwechsel?"},
     "body_1_desc": {"en-US": "Let StayrAI automatically change it for you whenever you want!", "de-DE": "Lassen Sie StayrAI es automatisch für Sie ändern, wann immer Sie wollen!"},
@@ -26,7 +26,7 @@ const stringTranslations = {
     "summary_4": {"en-US": "Comes in three variations that fit your needs", "de-DE": "Erhältlich in drei Variationen, die Ihren Anforderungen entsprechen"},
     "summary_5": {"en-US": "User-friendly app for Android and iOS devices", "de-DE": "Benutzerfreundliche App für Android- und iOS-Geräte"},
 
-    "features_title": {"en-US": "Pre-order \"Rein\" now and secure a 25% discount", "de-DE": "Jetzt \"Rein\" vorbestellen und 25% Rabatt sichern"},
+    "features_title": {"en-US": "Buy \"Rein\" now and secure a 25% discount", "de-DE": "Jetzt \"Rein\" kaufen und 25% Rabatt sichern"},
     "features_subtitle": {"en-US": "Wherever you are, we will deliver to your doorstep!", "de-DE": "Wo auch immer Sie sind, wir liefern bis vor Ihre Haustür!"},
     "features_rein_subtitle": {"en-US": "FOR HOBBYISTS", "de-DE": "FÜR HOBBYISTEN"},
     "features_rein_1": {"en-US": "Automated Water Change", "de-DE": "Automatischer Wasserwechsel"},
@@ -35,8 +35,8 @@ const stringTranslations = {
     "features_rein_4": {"en-US": "Automatic Top-Off (ATO)", "de-DE": "Automatisches Auffüllen (ATO)"},
     "features_rein_5": {"en-US": "1 Dosing Pump", "de-DE": "1 Dosierpumpe"},
     "features_rein_6": {"en-US": "2 Temperature Sensors", "de-DE": "2 Temperatursensoren"},
-    "features_rein_7": {"en-US": "4 Smart Power Plugs", "de-DE": "4 intelligente Netzstecker"},
-    "features_rein_reserve": {"en-US": "Pre-order now", "de-DE": "Jetzt vorbestellen"},
+    "features_rein_7": {"en-US": "3 Smart Power Plugs", "de-DE": "3 intelligente Netzstecker"},
+    "features_rein_reserve": {"en-US": "Buy now", "de-DE": "Jetzt kaufen"},
 
     "features_einhorn_subtitle": {"en-US": "FOR ENTHUSIASTS", "de-DE": "FÜR ENTHUSIASTEN"},
     "features_einhorn_1": {"en-US": "Everything from Rein", "de-DE": "Alles von Rein"},
@@ -76,10 +76,10 @@ const stringTranslations = {
         "de-DE": "Die gesammelten Daten werden NUR verwendet, um Sie mit Updates zu den Veröffentlichungen von StayrAI zu kontaktieren."
     },
 
-    "reserve_unit_title": {"en-US": "Reserve your unit now", "de-DE": "Reservieren Sie jetzt Ihre Einheit"},
+    "reserve_unit_title": {"en-US": "Sold out? Reserve your unit now", "de-DE": "Ausverkauft? Reservieren Sie jetzt Ihre Einheit"},
     "reserve_unit_subtitle": {
-        "en-US": "Become an early adopter of StayrAI \"Rein\" and get a 25% discount", 
-        "de-DE": "Bestellen Sie StayrAI \"Rein\" und erhalten Sie 25% Rabatt"
+        "en-US": "We will contact you once StayrAI is available again!", 
+        "de-DE": "Wir werden Sie kontaktieren, sobald StayrAI wieder verfügbar ist!"
     },
     "reserve_unit_name": {"en-US": "Enter your name*", "de-DE": "Namen eingeben*"},
     "reserve_unit_email": {"en-US": "Enter your email*", "de-DE": "E-Mail-Adresse eingeben*"},
@@ -105,10 +105,25 @@ const stringTranslations = {
         "de-DE": "Überprüfen Sie unsere Social-Media-Konten für weitere Informationen über die Neuigkeiten bei StayrAI!"
     },
 
-    "cookie_title": {"en-US": "Cookie settings |", "de-DE": "Cookie Einstellungen |"},
+    "company_address": {"en-US": "Address", "de-DE": "Adresse"},
+    "company_contact": {"en-US": "Contact", "de-DE": "Kontakt"},
+
+    "cookie_title": {"en-US": "Cookie settings", "de-DE": "Cookie Einstellungen"},
     "privacy_policy_title": {"en-US": "Privacy policy", "de-DE": "Datenschutzbestimmungen"},
+    "imprint_title": {"en-US": "Imprint", "de-DE": "Impressum"},
+    "terms_conditions_title": {"en-US": "Terms and conditions", "de-DE": "AGB"},
+    "terms_use_title": {"en-US": "Terms of use", "de-DE": "Nutzungsbedingungen"},
+    "return_policy_title": {"en-US": "Return policy", "de-DE": "Rückgaberegelung"},
     "privacyPolicyModalLabel" : {"en-US": "StayrAI says...", "de-DE": "StayrAI sagt..."},
     "privacyPolicyModalTitle" : {"en-US": "StayrAI's privacy policy", "de-DE": "StayrAIs Datenschutzbestimmungen"},
+    "imprintModalLabel": {"en-US": "Imprint", "de-DE": "Impressum"},
+    "imprintModalTitle": {"en-US": "Imprint", "de-DE": "Impressum"},
+    "termsConditionsModalLabel": {"en-US": "StayrAI's Terms and Conditions", "de-DE": "StayrAIs AGB"},
+    "termsConditionsModalTitle": {"en-US": "Terms and Conditions", "de-DE": "AGB"},
+    "returnPolicyModalLabel": {"en-US": "StayrAI's Return Policy", "de-DE": "StayrAIs Rückgaberegelung"},
+    "returnPolicyModalTitle": {"en-US": "Return Policy", "de-DE": "Rückgaberegelung"},
+    "buyNowModalLabel": {"en-US": "StayrAI says Hurray!!", "de-DE": "StayrAI sagt Hurray!"},
+    "buyNowModalTitle": {"en-US": "StayrAI says Hurray!!", "de-DE": "StayrAI sagt Hurray!"},
     "errorModalLabel" : {"en-US": "StayrAI says...", "de-DE": "StayrAI sagt..."},
     "messageModalSuccess": {
         "en-US": "Thank you for your interest! We will be in touch soon.", 
