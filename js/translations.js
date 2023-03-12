@@ -135,6 +135,7 @@ const stringTranslations = {
     },
     "privacyPolicyModalClose" : {"en-US": "Close", "de-DE": "Schließen"},
     "messagePolicyModalClose" : {"en-US": "Close", "de-DE": "Schließen"},
+    "buyNowModalClose": {"en-US": "Close", "de-DE": "Schließen"},
     "messageModalClose": {"en-US": "Close", "de-DE": "Schließen"},
-    "errorModalClose" : {"en-US": "Close", "de-DE": "Schließen"},
+    "errorModalClose": {"en-US": "Close", "de-DE": "Schließen"},
 }

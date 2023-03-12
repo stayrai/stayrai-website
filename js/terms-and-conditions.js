@@ -37,7 +37,7 @@ word-break: break-word !important;
 </style>
 
       <div data-custom-class="body">
-      <div align="center" style="text-align: left;"><div class="MsoNormal" data-custom-class="title" style="line-height: 1.5;"><bdt class="block-component"><span style="font-size: 19px;"></bdt><bdt class="question"><strong>TERMS AND CONDITIONS</strong></bdt><bdt class="statement-end-if-in-editor"></bdt></span></div><div class="MsoNormal" style="line-height: 1.5;"><br></div><div class="MsoNormal" data-custom-class="subtitle" style="line-height: 1.5;"><strong>Last updated</strong> <bdt class="question"><strong>February 26, 2023</strong></bdt></div><div class="MsoNormal" style="line-height: 1.1;"><br></div><div class="MsoNormal" style="line-height: 115%;"><br></div><div class="MsoNormal" style="line-height: 115%;"><br></div><div style="line-height: 1.5;"><strong><span data-custom-class="heading_1">AGREEMENT TO OUR LEGAL TERMS</span></strong></div></div><div align="center" style="text-align: left;"><div class="MsoNormal" id="agreement" style="line-height: 1.5;"><a name="_6aa3gkhykvst"></a></div></div><div align="center" style="line-height: 1;"><br></div><div align="center" style="text-align: left;"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
+      <div align="center" style="text-align: left;"><div class="MsoNormal" data-custom-class="title" style="line-height: 1.5;"><bdt class="block-component"><span style="font-size: 19px;"></bdt><bdt class="question"><strong>TERMS AND CONDITIONS</strong></bdt><bdt class="statement-end-if-in-editor"></bdt></span></div><div class="MsoNormal" style="line-height: 1.5;"><br></div><div class="MsoNormal" data-custom-class="subtitle" style="line-height: 1.5;"><strong>Last updated</strong> <bdt class="question"><strong>March 12, 2023</strong></bdt></div><div class="MsoNormal" style="line-height: 1.1;"><br></div><div class="MsoNormal" style="line-height: 115%;"><br></div><div class="MsoNormal" style="line-height: 115%;"><br></div><div style="line-height: 1.5;"><strong><span data-custom-class="heading_1">AGREEMENT TO OUR LEGAL TERMS</span></strong></div></div><div align="center" style="text-align: left;"><div class="MsoNormal" id="agreement" style="line-height: 1.5;"><a name="_6aa3gkhykvst"></a></div></div><div align="center" style="line-height: 1;"><br></div><div align="center" style="text-align: left;"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
 Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;">We are <bdt class="block-container question question-in-editor" data-id="9d459c4e-c548-e5cb-7729-a118548965d2" data-type="question">StayrAI GmbH</bdt><bdt class="block-component"></bdt> (<bdt class="block-component"></bdt>"<strong>Company</strong>," "<strong>we</strong>," "<strong>us</strong>," "<strong>our</strong>"<bdt class="statement-end-if-in-editor"></bdt>)<span style="font-size:11.0pt;line-height:115%;
 Arial;mso-fareast-font-family:Calibri;color:#595959;mso-themecolor:text1;
 mso-themetint:166;"><span style="font-size:11.0pt;line-height:115%;
@@ -142,6 +142,10 @@ Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><strong><bdt clas
       These terms of use were created using Termly's <a style="color: rgb(48, 48, 241) !important;" href="https://termly.io/products/terms-and-conditions-generator/">Terms and Conditions Generator</a>.
       </div>
     `,
-    "de-DE": `
+    "de-DE": `<div class=""container-lg features "">
+      <h1>Allgemeine Geschäftsbedingungen der StayrAI GmbH</h1>
+      <p>Eine deutsche Version ist derzeit leider nicht verfügbar.
+      Falls Sie Fragen haben, bitte schreiben Sie uns unter <a href="mailto:hello@stayrai.com">hello@stayrai.com</a>, oder kontaktierent Sie uns unter unser <a href="https://support.stayrai.com">Support Portal</a></p>
+    </div>
     `
 }
