@@ -750,16 +750,16 @@
             <div class="section-images">
                 <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
                     <img class="team-member-img lazyload" src="assets/images/team/mason.jpeg" alt="" defer>
-                    <div class="team-member-name">Dr. Mason Ahmadvand</div>
-                    <div id="our_team_cofounder_1" class="team-member-title">Co-Founder</div>
+                    <div class="team-member-name">Mason Ahmadvand</div>
+                    <div id="our_team_cofounder_1" class="team-member-title">Co-Founder | Ph.D.</div>
                     <a href="https://www.linkedin.com/in/mahmadvand/" target="_blank" rel="noopener noreferrer">
                         <img class="team-member-social" src="assets/images/team/linkedin-blue.png" alt="">
                     </a>
                 </div>
                 <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
                     <img class="team-member-img lazyload" src="assets/images/team/alei.jpeg" alt="" defer>
-                    <div class="team-member-name">Dr. Alei Salem</div>
-                    <div id="our_team_cofounder_2" class="team-member-title">Co-Founder</div>
+                    <div class="team-member-name">Alei Salem</div>
+                    <div id="our_team_cofounder_2" class="team-member-title">Co-Founder | Ph.D.</div>
                     <a href="https://www.linkedin.com/in/alei-salem-21ab6313/" target="_blank"
                         rel="noopener noreferrer">
                         <img class="team-member-social" src="assets/images/team/linkedin-blue.png" alt="">
@@ -817,10 +817,10 @@
             <div class="container text-center">
                 <span>
                     <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))" class="cookieLink">Cookie settings</a> |  
-                    <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal" class="cookieLink">Privacy policy</a> | 
-                    <a id="imprint_title" href="#" data-toggle="modal" data-target="#imprintModal" class="cookieLink">Imprint</a> | 
-                    <a id="terms_conditions_title" href="#" data-toggle="modal" data-target="#termsConditionsModal" class="cookieLink">Terms and Conditions</a> |  
-                    <a id="return_policy_title" href="#" data-toggle="modal" data-target="#returnPolicyModal" class="cookieLink">Return Policy</a> 
+                    <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal" class="cookieLink" onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Privacy policy</a> | 
+                    <a id="imprint_title" href="#" data-toggle="modal" data-target="#imprintModal" class="cookieLink" onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Imprint</a> | 
+                    <a id="terms_conditions_title" href="#" data-toggle="modal" data-target="#termsConditionsModal" class="cookieLink" onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Terms and Conditions</a> |  
+                    <a id="return_policy_title" href="#" data-toggle="modal" data-target="#returnPolicyModal" class="cookieLink" onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Return Policy</a> 
                 </span>
             </div>
             <br/>
