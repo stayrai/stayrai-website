@@ -105,7 +105,7 @@ const stringTranslations = {
         "de-DE": "Überprüfen Sie unsere Social-Media-Konten für weitere Informationen über die Neuigkeiten bei StayrAI!"
     },
 
-    "cookie_title": {"en-US": "Cookie settings |", "de-DE": "Cookie Einstellungen |"},
+    "cookie_title": {"en-US": "Cookie settings", "de-DE": "Cookie Einstellungen"},
     "privacy_policy_title": {"en-US": "Privacy policy", "de-DE": "Datenschutzbestimmungen"},
     "privacyPolicyModalLabel" : {"en-US": "StayrAI says...", "de-DE": "StayrAI sagt..."},
     "privacyPolicyModalTitle" : {"en-US": "StayrAI's privacy policy", "de-DE": "StayrAIs Datenschutzbestimmungen"},
