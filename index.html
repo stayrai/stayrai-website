@@ -719,8 +719,8 @@
             </div>
             <div class="container text-center">
                 <span>
-                    <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))" class="cookieLink">Cookie settings | </a>  
-                    <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal" class="cookieLink">Privacy policy</a>
+                    <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))" class="cookieLink">Cookie settings</a> |  
+                    <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal" class="cookieLink" onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Privacy policy</a>
                 </span>
             </div>
             <br/>
