@@ -76,6 +76,11 @@ const stringTranslations = {
         "de-DE": "Die gesammelten Daten werden NUR verwendet, um Sie mit Updates zu den Veröffentlichungen von StayrAI zu kontaktieren."
     },
 
+    "features_disclaimer_4": {
+        "en-US": "Limited supply for StayrAI Rein device, first-come-first-serve policy. Orders placed ASAP for timely delivery, estimated 120-day shipping time. 100-day money-back guarantee for first batch units.",
+        "de-DE": "Begrenztes Angebot für StayrAI Rein Gerät, \"first-come-first-serve\" Politik. Bestellungen so schnell wie möglich aufgeben für rechtzeitige Lieferung, geschätzte Versandzeit von 120 Tagen. 100-tägige Geld-zurück-Garantie für die erste Charge von Geräten."
+    },
+
     "reserve_unit_title": {"en-US": "Sold out? Reserve your unit now", "de-DE": "Ausverkauft? Reservieren Sie jetzt Ihre Einheit"},
     "reserve_unit_subtitle": {
         "en-US": "We will contact you once StayrAI is available again!", 
