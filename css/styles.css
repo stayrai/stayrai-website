@@ -293,8 +293,14 @@ div#spot5 {
 }
 
 .languageHeader:hover {
-    text-decoration: underline;
+    text-decoration: none;
+    font-weight: bold;
     color: black;
+}
+
+.languageFlagIcon {
+    width: 32px;
+    height: 32px;
 }
 
 .header {
@@ -551,6 +557,12 @@ div#spot5 {
     color: black;
     font-family: Nunito-Light, sans-serif;
     font-size: 2rem;
+}
+
+.footerDetails {
+    color: black;
+    font-family: Nunito-Light, sans-serif;
+    font-size: 1.5rem;
 }
 
 .footerMenuElement {
@@ -1199,6 +1211,7 @@ input[type="checkbox"] {
     font-size: medium;
     text-decoration: none;
     color: black;
+    font-family: Nunito-Light, sans-serif;
 }
 
 .cookieLink:hover {

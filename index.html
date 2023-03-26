@@ -13,7 +13,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="icon" type="image/png" href="assets/images/logos/logo_noback.png" />
-
+    <!-- Buy Now -->
+    <script src="js/current-offer.js"></script>
+    <!-- Imprint -->
+    <script src="js/imprint.js"></script>
+    <!-- Terms and Conditions -->
+    <script src="js/terms-and-conditions.js"></script>
+    <!-- Return Policy -->
+    <script src="js/return-policy.js"></script>
     <!-- Cookie Consent -->
     <script src="js/privacy-policy.js"></script>
     <script src="js/cookie-consent.js"></script>
@@ -207,6 +214,11 @@
             $('#reserve_unit_variation').text(stringTranslations['reserve_unit_variation'][selectedLanguage]);
             $('#reserve_unit_region_default').text(stringTranslations['reserve_unit_region_default'][selectedLanguage]);
             $('#made_with_love').innerHTML = stringTranslations['made_with_love'][selectedLanguage];
+            document.getElementById('policyText').innerHTML = policyText[selectedLanguage];
+            document.getElementById('imprintText').innerHTML = imprintText[selectedLanguage];
+            document.getElementById('termsConditionsText').innerHTML = termsConditionsText[selectedLanguage];
+            document.getElementById('returnPolicyText').innerHTML = returnPolicyText[selectedLanguage];
+            document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
         }
     </script>
 </head>
@@ -218,7 +230,7 @@
             <a href="#">
                 <img class="logo" src="assets/images/logos/logo_noback.png">
             </a>
-            <a id="language_de" href="#" class="languageHeader" onclick="updateLanguage('de-DE')">Deutsch</a><a id="language_en" href="#" class="languageHeader" onclick="updateLanguage('en-US')">English</a>
+            <a id="language_de" href="#" class="languageHeader" onclick="updateLanguage('de-DE')">Deutsch <img class="languageFlagIcon" src="assets/images/flags/language_german.png" alt="Deutsch"/><a language_en" href="#" class="languageHeader" onclick="updateLanguage('en-US')">English <img class="languageFlagIcon" src="assets/images/flags/language_english.png" alt="English"/></a>
         </li>
         <li class="nav-item">
             <h3 class="logoTitle">StayrAI</h3>
@@ -245,7 +257,7 @@
                 </div>
                 <div class="downloadBtns">
                     <a id="header_button" class="btn btn-info btn-lg" href="#get_yours_now">
-                        Pre-order Now</a>
+                        Buy Now</a>
                 </div>
             </div>
             <div class="phone col-xs-12 col-md-4 col-lg-4">
@@ -343,7 +355,7 @@
 
 
         <div class="flex-container discridiv" id="get_yours_now">
-            <h2 id="features_title" class="middleTitle text-center">Pre-order "Rein" now and secure a 25% discount</h2>
+            <h2 id="features_title" class="middleTitle text-center">Buy "Rein" now and secure a 25% discount</h2>
             <br />
             <!-- <h2 id="features_subtitle" class="middleTitle text-center" style="font-size: large">Wherever you are, we will deliver to your doorstep!</h2> -->
             <div class="flex-items">
@@ -399,9 +411,9 @@
                     <tr>
                         <td>
                             <p class="text-center">
-                                <a id="features_rein_reserve" href="#reserve_now" data-name="Rein"
-                                    class="pricing-table__button_flashing btn btn-info-flashing btn-lg">Pre-order
-                                    Now</a>
+                                <a id="features_rein_reserve" data-name="Rein"
+                                    class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
+                                    href="https://buy.stripe.com/14keWcfCsc4M5c48ww">Buy Now</a>
                             </p>
                         </td>
                     </tr>
@@ -530,20 +542,38 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
-                    <sup>1</sup><span id="features_disclaimer_1">The base prices may slightly differ by the time of delivery. But we guarantee 25% discount for
-                    pre-ordered
-                    units.</span>
-                </div>
-                <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer" style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
-                    <sup>2</sup><span id="features_disclaimer_3">The gathered data will ONLY be used to contact you with updates about StayrAI's releases.</span> 
+                    <sup>1</sup><span id="features_disclaimer_3">The gathered data will ONLY be used to contact you with updates about StayrAI's releases.</span> <br/>
+                    <sup>2</sup><span id="features_disclaimer_4">Limited supply for StayrAI Rein device, first-come-first-serve policy. Orders placed ASAP for timely delivery, estimated 120-day shipping time. 100-day money-back guarantee for first batch units.</span>
                 </div>
             </div>
         </div>
+        <!-- Buy Now Modal -->
+        <div class="modal fade" id="buyNowModal" tabindex="-1" role="dialog"
+                    aria-labelledby="buyNowModalTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="buyNowModalTitle">StayrAI says Hurray!</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div id="buyNowText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                                <!-- Buy Now text goes here-->
+                            </div>
+                            <div class="modal-footer">
+                                <button id="buyNowModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal" onclick="javascript:document.getElementById('buyNowText').innerHTML = buyNowText[sessionStorage.getItem('language')];">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        <!-- End of Buy Now Modal -->
 
 
         <div class="container-lg communities discridiv" id="reserve_now">
-            <h2 id="reserve_unit_title" class="middleTitle text-center">Reserve your unit now</h2>
-            <h4 id="reserve_unit_subtitle" class="middleTitle text-center" style="font-size: large;">Become an early adopter of StayrAI Rein and get a 25% discount</h2>
+            <h2 id="reserve_unit_title" class="middleTitle text-center">Sold out? Reserve your unit now</h2>
+            <h4 id="reserve_unit_subtitle" class="middleTitle text-center" style="font-size: large;">We will contact you once StayrAI is available again!</h2>
             <br />
             <div class="row" style="width: 540px;">
                 <div class="col-lg">
@@ -622,7 +652,7 @@
                 <!-- Privacy Policy Modal -->
                 <div class="modal fade" id="privacyPolicyModal" tabindex="-1" role="dialog"
                     aria-labelledby="privacyPolicyModalTitle" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title" id="privacyPolicyModalTitle">StayrAI's Privacy Policy</h5>
@@ -640,8 +670,75 @@
                     </div>
                 </div>
                 <!-- End of Privacy Policy Modal -->
+                <!-- Imprint Modal -->
+                <div class="modal fade" id="imprintModal" tabindex="-1" role="dialog"
+                    aria-labelledby="imprintModalTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="imprintModalTitle">StayrAI's Imprint</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div id="imprintText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                                <!-- Imprint text goes here-->
+                            </div>
+                            <div class="modal-footer">
+                                <button id="imprintModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal" onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End of Imprint Modal -->
+                <!-- Terms and Conditions Modal -->
+                <div class="modal fade" id="termsConditionsModal" tabindex="-1" role="dialog"
+                    aria-labelledby="termsConditionsModalTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="termsConditionsModalTitle">StayrAI's Terms and Conditions</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div id="termsConditionsText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                                <!-- Terms and Conditions text goes here-->
+                            </div>
+                            <div class="modal-footer">
+                                <button id="termsConditionsModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal" onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End of Terms and Conditions Modal -->
+                <!-- Return Policy Modal -->
+                 <div class="modal fade" id="returnPolicyModal" tabindex="-1" role="dialog"
+                    aria-labelledby="returnPolicyModalTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="returnPolicyModalTitle">StayrAI's Return Policy</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div id="returnPolicyText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                                <!-- Return Policy text goes here-->
+                            </div>
+                            <div class="modal-footer">
+                                <button id="returnPolicyModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal" onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End of Return Policy Modal -->
                 <script>
                     document.getElementById("policyText").innerHTML = policyText[sessionStorage.getItem("language")];
+                    document.getElementById("imprintText").innerHTML = imprintText[sessionStorage.getItem("language")];
+                    document.getElementById("termsConditionsText").innerHTML = termsConditionsText[sessionStorage.getItem("language")];
+                    document.getElementById("returnPolicyText").innerHTML = returnPolicyText[sessionStorage.getItem("language")];
+                    document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
                 </script>
 
 
@@ -649,23 +746,22 @@
                     <img id="submitImage" class="middleIllustration lazyload" src="assets/images/logos/rein_main_cropped.webp" defer/>
                 </div>
             </div>
-
         </div>
         <div class="communities pages__Section-sc-1mfsc9f-0 hEKdsk section-7 limited">
             <h2 id="our_team_title" class="middleTitle text-center">Our team</h2>
             <div class="section-images">
                 <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
                     <img class="team-member-img lazyload" src="assets/images/team/mason.jpeg" alt="" defer>
-                    <div class="team-member-name">Dr. Mason Ahmadvand</div>
-                    <div id="our_team_cofounder_1" class="team-member-title">Co-Founder</div>
+                    <div class="team-member-name">Mason Ahmadvand</div>
+                    <div id="our_team_cofounder_1" class="team-member-title">Co-Founder | Ph.D.</div>
                     <a href="https://www.linkedin.com/in/mahmadvand/" target="_blank" rel="noopener noreferrer">
                         <img class="team-member-social" src="assets/images/team/linkedin-blue.png" alt="">
                     </a>
                 </div>
                 <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
                     <img class="team-member-img lazyload" src="assets/images/team/alei.jpeg" alt="" defer>
-                    <div class="team-member-name">Dr. Alei Salem</div>
-                    <div id="our_team_cofounder_2" class="team-member-title">Co-Founder</div>
+                    <div class="team-member-name">Alei Salem</div>
+                    <div id="our_team_cofounder_2" class="team-member-title">Co-Founder | Ph.D.</div>
                     <a href="https://www.linkedin.com/in/alei-salem-21ab6313/" target="_blank"
                         rel="noopener noreferrer">
                         <img class="team-member-social" src="assets/images/team/linkedin-blue.png" alt="">
@@ -686,41 +782,47 @@
             <div class="row footer">
                 <div class="extraInfo col-xs-12 col-md-4">
                     <img src="assets/images/logos/logo_noback.webp" style="width: 128px; height: 80px;" class="lazyload" defer>
-                    <!-- <p class="footerDescription mt-3"></p> -->
+                    <span class="footerDescription">StayrAI</span>
+                    <p class="footerDetails"><b id="company_address">Address</b>: Tal 44, 80331 München</p>
+                    <p class="footerDetails"><b id="company_contact">Contact</b>: hello@stayrai.com</p>
                 </div>
                 <div class="col-xs-12 col-md-8">
                     <div class="row">
                         <div class="col-xs-12 col-md-8 p-0">
-                            <!-- <p class="footerTitle">News</p> -->
                             <p id="footer_subtitle" class="footerDescription">Check our social media accounts for more information
                                 about what is new with StayrAI!</p>
                         </div>
+                        <div class="col-xs-12 col-md-8 social-menu mt-5">
+                            <ul>
+                                <li>
+                                    <a href="https://www.facebook.com/StayrAI-100955529137276" target="blank"><i
+                                            class="fab fa-facebook"></i></a>
+                                </li>
+                                <li>
+                                    <a href="https://www.instagram.com/stayrai.io" target="blank"><i
+                                            class="fab fa-instagram"></i></a>
+                                </li>
+                                <li>
+                                    <a href="https://www.linkedin.com/company/stayrai" target="blank"><i
+                                            class="fab fa-linkedin-in"></i></a>
+                                </li>
+                                <li>
+                                    <a href="https://discord.gg/h9MEUMGBMQ" target="blank"><i class="fab fa-discord"></i></a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-                <div class="col-xs-12 col-md-12 text-center social-menu mt-5">
-                    <ul>
-                        <li>
-                            <a href="https://www.facebook.com/StayrAI-100955529137276" target="blank"><i
-                                    class="fab fa-facebook"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/stayrai.io" target="blank"><i
-                                    class="fab fa-instagram"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/company/stayrai" target="blank"><i
-                                    class="fab fa-linkedin-in"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://discord.gg/h9MEUMGBMQ" target="blank"><i class="fab fa-discord"></i></a>
-                        </li>
-                    </ul>
-                </div>
+                
             </div>
+
             <div class="container text-center">
                 <span>
-                    <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))" class="cookieLink">Cookie settings | </a>  
-                    <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal" class="cookieLink">Privacy policy</a>
+                    <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))" class="cookieLink">Cookie settings</a> |  
+                    <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal" class="cookieLink" onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Privacy policy</a> | 
+                    <a id="imprint_title" href="#" data-toggle="modal" data-target="#imprintModal" class="cookieLink" onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Imprint</a> | 
+                    <a id="terms_conditions_title" href="#" data-toggle="modal" data-target="#termsConditionsModal" class="cookieLink" onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Terms and Conditions</a> |  
+                    <a id="return_policy_title" href="#" data-toggle="modal" data-target="#returnPolicyModal" class="cookieLink" onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Return Policy</a> 
                 </span>
             </div>
             <br/>
