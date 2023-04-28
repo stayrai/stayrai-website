@@ -1,6 +1,32 @@
 .grecaptcha-badge {
     visibility: hidden;
 }
+.floating-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.floating-bar .btn-buy {
+    font-size: 18px;
+    padding: 8px 20px;
+    background-color: #ff5722;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.floating-bar .btn-buy:hover {
+    background-color: #f4511e;
+    text-decoration: none;
+}
 
 .flex-container {
     display: flex;
@@ -21,6 +47,17 @@
     background-color: #f0fbff !important;
     border-radius: 4%;
     margin: 10px;
+}
+.flex-items-product-view {
+    display: block;
+    flex-grow: 1; /* Updated to fill the entire width */
+    flex-shrink: 1;
+    flex-basis: auto;
+    align-self: flex-start;
+    order: 0;
+    background-color: #f0fbff !important;
+    border-radius: 4%;
+    /* margin: 10px; Removed to ensure full width */
 }
 
 .flex-items-mobile {
@@ -322,7 +359,7 @@ div#spot5 {
 
 .mainDescription {
     line-height: 2.8rem;
-    color: white;
+    color: rgb(20, 19, 19);
     font-family: Nunito-Light, sans-serif;
     font-size: 2rem;
 }
@@ -875,7 +912,7 @@ table.GeneratedTable th {
     text-align: center;
     font-weight: bold;
     color: #78BDD5;
-    background: -webkit-linear-gradient(#EBFAFF, #78BDD5);
+    background: -webkit-linear-gradient(#89cbe2, #78BDD5);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -898,7 +935,7 @@ table.GeneratedTable th {
 }
 
 .pricing-table__price {
-    color: var(--pricing-table-color);
+    color: #538393;
     font-size: 1.8em;
     margin: 1em auto 0;
     font-weight: bold;
