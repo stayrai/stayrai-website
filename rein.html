@@ -1,9 +1,14 @@
 <html>
 
 <head>
-    <meta charset="utf-8">
-    <title>StayrAI - Your Aquarium on Autopilot</title>
+    <title>StayrAI - REIN</title>
 
+    <!-- This part must be copied over in each page -->
+    <!-- ---------------------------------- -->
+    <!-- ---------------------------------- -->
+    <!-- There is no easy way to load headers from one file -->
+
+    <meta charset="utf-8">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/stylesMobile.css">
@@ -25,7 +30,82 @@
     <script src="js/privacy-policy.js"></script>
     <script src="js/cookie-consent.js"></script>
     <script src="js/lazysizes.min.js" async></script>
+    <script>
+        var cookieConsent = new CookieConsent({
+            lang: 'en-US',
+            privacyPolicyUrl: "/privacy-policy.html"
+        });
 
+    </script>
+
+    <!-- Firestore configuration to gather subscriptions -->
+    <script src="js/prices.js" defer></script>
+    <script type="module" cookie-consent="functionality">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app-check.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+        import { getRemoteConfig, getValue, fetchAndActivate } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-remote-config.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDQ-KIpemyYallERSK03Qbvw-fugOBUhec",
+            authDomain: "stayrai-website-a2b0b.firebaseapp.com",
+            projectId: "stayrai-website-a2b0b",
+            storageBucket: "stayrai-website-a2b0b.appspot.com",
+            messagingSenderId: "71079941392",
+            appId: "1:71079941392:web:7fd778749fa0cef1a24195",
+            measurementId: "G-TMDG4F1JW3"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const appCheck = initializeAppCheck(app, {
+            provider: new ReCaptchaV3Provider('6LcD0ekdAAAAAPwXqoDLT-JWPqPGbFk9-g8Y0Vz1'),
+            isTokenAutoRefreshEnabled: true // Optional argument. If true, the SDK automatically refreshes App Check tokens as needed.
+        });
+        const remoteConfig = getRemoteConfig();
+        remoteConfig.settings.minimumFetchIntervalMillis = 3600000;
+        remoteConfig.defaultConfig = ({
+            'region': 'US',
+            'language': 'en-US'
+        });
+        fetchAndActivate(remoteConfig)
+            .then(async () => {
+                var regionName = await getValue(remoteConfig, "region").asString();
+                if (regionName in countryPrices) {
+                    // Update the prices depending on the region
+                    document.getElementById("reinPriceBefore").innerHTML = countryPrices[regionName].rein_before;
+                    document.getElementById("reinPriceAfter").innerHTML = countryPrices[regionName].rein_after;
+                }
+                if (!sessionStorage.getItem("language")) {
+                    var languageName = await getValue(remoteConfig, "language").asString();
+                    sessionStorage.setItem("language", languageName);
+                    cookieConsent.reset(languageName);
+                    updateLanguage(languageName);
+                } else {
+                    // Handle page refreshes within the same session
+                    if (sessionStorage.getItem("language") != 'en-US') {
+                        cookieConsent.reset(sessionStorage.getItem("language"));
+                        updateLanguage(sessionStorage.getItem("language"));
+                    }
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-MYJ7DLVG6C" cookie-consent="tracking"></script>
+    <script>
+        if (cookieConsent.trackingAllowed()) {
+            window.dataLayer = window.dataLayer || [];
+
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'G-MYJ7DLVG6C');
+        }
+    </script> -->
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"
         integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
@@ -76,502 +156,103 @@
             document.getElementById('imprintText').innerHTML = imprintText[selectedLanguage];
             document.getElementById('termsConditionsText').innerHTML = termsConditionsText[selectedLanguage];
             document.getElementById('returnPolicyText').innerHTML = returnPolicyText[selectedLanguage];
-            document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
         }
+    </script>
+
+    <script src="js/common-product-headers.js" async="false"></script>
+
+    <!-- ---------------------------------- -->
+    <!-- ---------------------------------- -->
+    <!-- ---------------------------------- -->
+    <!-- End of this part must be copied over in each page -->
+
+    <!-- this has to be async otherwise styles load after the content -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            //Spcialized for each page:
+            //Create and load all the left right contents
+            const headerHtml = headerTemplate(
+                'product-rein-title',
+                'product-rein-desc',
+                'header_button',
+                'https://buy.stripe.com/lite-link-to-be-generated'
+            );
+
+            document.querySelector('#product-header').innerHTML = headerHtml;
+
+            const section1 = contentSectionTemplate('spot1', 'assets/images/logos/rein_main_cropped.webp', 'body_1_title',
+                "body_1_desc", ContentAlignment.RIGHT);
+
+            const section2 = contentSectionTemplate('spot2', 'assets/images/product-shots/lite/lite-top.png', 'body_2_title',
+                "body_2_desc", ContentAlignment.LEFT);
+
+            const section3 = contentSectionTemplate('spot3', 'assets/images/product-shots/lite/lite-back.png', 'body_3_title',
+                "body_3_desc", ContentAlignment.RIGHT);
+
+            const section4 = contentSectionTemplate('spot4', 'assets/images/product-shots/lite/lite-bottom2.png', 'body_4_title',
+                "body_4_desc", ContentAlignment.LEFT);
+
+            const section5 = contentSectionTemplate('spot5', 'assets/images/product-shots/common/temp-and-level-sensors.png', 'body_5_title',
+                "body_5_desc", ContentAlignment.RIGHT);
+
+            const section6 = contentSectionTemplate('spot6', 'assets/images/product-shots/common/wifi-relay.png', 'body_6_title',
+                "body_6_desc", ContentAlignment.LEFT);
+
+            const section7 = contentSectionTemplate('spot7', 'assets/images/product-shots/common/temperature-sensor.png', 'body_7)title',
+                "body_7_desc", ContentAlignment.RIGHT);
+
+            const section8 = contentSectionTemplate('spot8', 'assets/images/product-shots/common/optical-sensor.png', 'body_8_title',
+                "body_8_desc", ContentAlignment.LEFT);
+
+            const section9 = contentSectionTemplate('spot9', 'assets/images/product-shots/common/pumps.png', 'body_9_title',
+                "body_9_desc", ContentAlignment.RIGHT);
+
+
+            const section10 = contentSectionTemplate('spot10', 'assets/images/product-shots/common/doser-large.webp', 'body_10_title', 'body_10_desc', ContentAlignment.LEFT);
+            const section11 = contentSectionTemplate('spot11', 'assets/images/product-shots/common/doser-small.webp', 'body_11_title', 'body_11_desc', ContentAlignment.RIGHT);
+
+            const section12 = contentSectionTemplate('spot12', 'assets/images/product-shots/rein/side-big-pump.png', 'body_12_title', 'body_12_desc', ContentAlignment.LEFT);
+
+            // Insert the generated templates into your HTML file
+            const container = document.querySelector('#contentContainer');
+            container.innerHTML = section1 + section2 + section3 + section4 + section5 + section6 + section7 + section8 + section9 + section10 + section11 + section12;
+
+        });
     </script>
 </head>
 
 <body class="background">
-    <div class="floating-bar">
-        <a href="#get_yours_now" class="btn-buy">Buy Rein Now</a>
-    </div>
-    <!-- <nav class="navbar navbar-expand-lg mt-4 ml-5"> -->
-    <ul class="navbar-nav nav-fill w-100">
-        <li class="nav-item">
-            <a href="#">
-                <img class="logo" src="assets/images/logos/logo_noback.png">
-            </a>
-            <a id="language_de" href="#" class="languageHeader" onclick="updateLanguage('de-DE')">Deutsch <img
-                    class="languageFlagIcon" src="assets/images/flags/language_german.png" alt="Deutsch" /><a
-                    language_en" href="#" class="languageHeader" onclick="updateLanguage('en-US')">English <img
-                        class="languageFlagIcon" src="assets/images/flags/language_english.png" alt="English" /></a>
-        </li>
-        <li class="nav-item">
-            <h3 class="logoTitle">StayrAI</h3>
-        </li>
-    </ul>
-    <!-- <ul class="navbar-nav nav-fill w-100"> -->
-    <!--  Need to align with logo -->
-    <!-- <li class="nav-item">
-            <h3 class="logoTitle">StayrAI</h3>
-        </li> -->
-    <!-- </ul> -->
+    <div id="headerTemplate"></div>
+    <div id="product-header"></div>
 
-    <div class="container-lg">
-        <div class="header row justify-content-md-center">
-            <div class="d-xs-none d-sm-none col-md-1 d-lg-none"></div>
-            <div class="col-xs-12 col-md-6 col-lg-8 p-0">
-                <div class=" col-xs-12 col-md-10 col-lg-12 p-0">
-                    <h1 id="lite_header_title" class="mainTitle">REIN for Hobbyists!</h1>
-                    <p id="lite_header_desc" class="mainDescription col-xs-12 col-md-8 col-lg-10 mt-4 p-0">
-                        StayrAI Rein is made for Hobbyists who want to up their game in the hobby, provide better care for their pets, save on the utility bills, and enjoy hassle free keeping!
-                    </p>
-                </div>
-                <div class="downloadBtns">
-                    <a id="header_button" class="btn btn-info btn-lg" href="#get_yours_now">
-                        Buy Now</a>
-                </div>
-            </div>
-            <!-- <div class="phone col-xs-12 col-md-4 col-lg-4">
-                <img class="imgPhone" src="assets/images/logos/lite_hanging.webp">
-            </div> -->
-        </div>
-    </div>
-    <!-- <button class="scrollableBtn" onclick="Chatra('openChat', true)">Have questions? Ask us anything!</button> -->
     <div class="container-lg features ">
-        <h2 id="body_title" class="middleTitle text-center">See REIN in Action!</h2>
-        <br />
-        <iframe class="youtubeVideo" src="https://www.youtube.com/embed/eQZ7x8GmODw" allowfullscreen>
-        </iframe>
-        <br />
-        <br />
-        <div id="spot1" class="order-xs-1 order-sm-1 order-md-2 order-lg-2">
-            <img class="shape_ss" src="assets/images/product-shots/rein/full.png">
-        </div>
-        </br>
-        </br>
-        <!-- Section I: Hate Water changes? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot1" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss" src="assets/images/logos/rein_main_cropped.webp">
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_1_title" class="TitleTwo">Hate water changes?</h3>
-                <p id="body_1_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">Lite is the entry
-                    level device that brings the best of aquarium automation to everyone. Lite automatically changes
-                    your aquarium's water, keeps your tank's temperature and
-                    water levels in perfect ranges. It comes with 2x water pumps, 2x temperature sensors, 2x optical
-                    level sensors, Automatic top off, App (for both iOS and Android phones).
-                </p>
-            </div>
-        </div>
-        <br /><br />
+        <h3 id="body_title" class="middleTitle text-center">See REIN in Action!</h2>
+            <br />
+            <iframe class="youtubeVideo" src="https://www.youtube.com/embed/eQZ7x8GmODw" allowfullscreen>
+            </iframe>
+            <br />
+            <br />
+            <h3 id="body_title" class="middleTitle text-center">Slick Design and Robust Care!</h3>
 
-        <!-- Section II: Worried about your fish tank while travelling? -->
-        <div class="spots row justify-content-md-center mb-5">
-            <div id="spot2" class="spot col-xs-12 col-md-5 col-lg-5">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/lite/lite-top.png" defer>
+            <div id="spot1" class="order-xs-1 order-sm-1 order-md-2 order-lg-2">
+                <img class="shape_ss" src="assets/images/product-shots/rein/scene.png">
             </div>
-            <div class="DescriptionDiv col-xs-12 col-md-5 col-lg-5">
-                <h3 id="body_2_title" class="TitleOne">Worried about your fish tank while travelling?</h3>
-                <p id="body_2_desc" class="DescriptionBody col-xs-12 col-md-9 col-lg-12 p-0 ">Enjoy your time out of
-                    town while StayrAI manages your aquarium and lets you check on its
-                    status whenever and wherever you are.</p>
+            </br>
+            </br>
+            <h3 id="body_title" class="middleTitle text-center">See What is Included...</h3>
+            <div id="spot1" class="order-xs-1 order-sm-1 order-md-2 order-lg-2">
+                <img class="shape_ss" src="assets/images/product-shots/rein/full.png">
             </div>
-        </div>
-        <br /><br />
+            </br>
+            </br>
+            <h3 id="body_title" class="middleTitle text-center">See Each Part in Detail!</h3>
+            <div id="contentContainer"></div>
+            <div id="footerTemplate"></div>
 
-        <!-- Section III: Lost your pets to diseases or missed maintenance? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot3" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/lite/lite-back.png" defer>
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_3_title" class="TitleTwo">Lost your pets to diseases or missed maintenance?</h3>
-                <p id="body_3_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">StayrAI uses AI to
-                    diagnose issues with
-                    your setup and warns you in time.</p>
-            </div>
-        </div>
-        <br /><br />
+            <!-- IMPORTANT: LOAD HEADER AND FOOTER -->
 
-        <!-- Section IV: Providing the perfect environment for your pets is a hassle? -->
-        <div class="spots row justify-content-md-center mb-5">
-            <div id="spot4" class="spot col-xs-12 col-md-5 col-lg-5">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/lite/lite-bottom2.png" defer>
-            </div>
-            <div class="DescriptionDiv col-xs-12 col-md-5 col-lg-5">
-                <h3 id="body_4_title" class="TitleThree">Providing the perfect environment for your pets is a hassle?
-                </h3>
-                <p id="body_4_desc" class="DescriptionBody col-md-12 col-lg-12 p-0">StayrAI constantly keeps your tank's
-                    temperature, chemistry,
-                    lights, and water levels in a perfect condition for your pets.</p>
-            </div>
-        </div>
-        <br /><br />
-
-        <!-- Section III: Lost your pets to diseases or missed maintenance? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot3" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/common/temp-and-level-sensors.png"
-                    defer>
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_3_title" class="TitleTwo">Lost your pets to diseases or missed maintenance?</h3>
-                <p id="body_3_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">StayrAI uses AI to
-                    diagnose issues with
-                    your setup and warns you in time.</p>
-            </div>
-        </div>
-        <br /><br />
-        <!-- Section IV: Providing the perfect environment for your pets is a hassle? -->
-        <div class="spots row justify-content-md-center mb-5">
-            <div id="spot4" class="spot col-xs-12 col-md-5 col-lg-5">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/common/wifi-relay.png" defer>
-            </div>
-            <div class="DescriptionDiv col-xs-12 col-md-5 col-lg-5">
-                <h3 id="body_4_title" class="TitleThree">Providing the perfect environment for your pets is a hassle?
-                </h3>
-                <p id="body_4_desc" class="DescriptionBody col-md-12 col-lg-12 p-0">StayrAI constantly keeps your tank's
-                    temperature, chemistry,
-                    lights, and water levels in a perfect condition for your pets.</p>
-            </div>
-        </div>
-
-        <!-- Section III: Lost your pets to diseases or missed maintenance? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot3" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/common/temperature-sensor.png" defer>
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_3_title" class="TitleTwo">Lost your pets to diseases or missed maintenance?</h3>
-                <p id="body_3_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">StayrAI uses AI to
-                    diagnose issues with
-                    your setup and warns you in time.</p>
-            </div>
-        </div>
-        <br /><br />
-        <!-- Section IV: Providing the perfect environment for your pets is a hassle? -->
-        <div class="spots row justify-content-md-center mb-5">
-            <div id="spot4" class="spot col-xs-12 col-md-5 col-lg-5">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/common/optical-sensor.png" defer>
-            </div>
-            <div class="DescriptionDiv col-xs-12 col-md-5 col-lg-5">
-                <h3 id="body_4_title" class="TitleThree">Providing the perfect environment for your pets is a hassle?
-                </h3>
-                <p id="body_4_desc" class="DescriptionBody col-md-12 col-lg-12 p-0">StayrAI constantly keeps your tank's
-                    temperature, chemistry,
-                    lights, and water levels in a perfect condition for your pets.</p>
-            </div>
-        </div>
-        </br>
-        </br>
-        <!-- Section III: Lost your pets to diseases or missed maintenance? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot3" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/common/pumps.png" defer>
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_3_title" class="TitleTwo">Lost your pets to diseases or missed maintenance?</h3>
-                <p id="body_3_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">StayrAI uses AI to
-                    diagnose issues with
-                    your setup and warns you in time.</p>
-            </div>
-        </div>
-        <br /><br />
-
-        <!-- Section IV: Providing the perfect environment for your pets is a hassle? -->
-        <div class="spots row justify-content-md-center mb-5">
-            <div id="spot4" class="spot col-xs-12 col-md-5 col-lg-5">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/common/doser-large.webp" defer>
-            </div>
-            <div class="DescriptionDiv col-xs-12 col-md-5 col-lg-5">
-                <h3 id="body_4_title" class="TitleThree">Providing the perfect environment for your pets is a hassle?
-                </h3>
-                <p id="body_4_desc" class="DescriptionBody col-md-12 col-lg-12 p-0">StayrAI constantly keeps your tank's
-                    temperature, chemistry,
-                    lights, and water levels in a perfect condition for your pets.</p>
-            </div>
-        </div>
-        </br>
-        </br>
-        <!-- Section III: Lost your pets to diseases or missed maintenance? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot3" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss lazyload" src="assets/images/product-shots/common/doser-small.webp" defer>
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_3_title" class="TitleTwo">Lost your pets to diseases or missed maintenance?</h3>
-                <p id="body_3_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">StayrAI uses AI to
-                    diagnose issues with
-                    your setup and warns you in time.</p>
-            </div>
-        </div>
-
-        <div class="row justify-content-md-center mb-5">
-
-            <div class="flex-container" style="margin-top: 50px;">
-                <div id="iPhoneScreenshot" class="flex-items-mobile">
-                    <img src="assets/images/mobile/ios_new.webp" alt="" style="max-height:720px" class="lazyload"
-                        defer />
-                </div>
-                <div id="androidScreenshot" class="flex-items-mobile">
-                    <img src="assets/images/mobile/android_new.webp" alt="" style="max-height:720px" class="lazyload"
-                        defer />
-                </div>
-            </div>
-        </div>
-        <br /><br />
-
-
-        <!-- StayrAI is Awesome -->
-        <div class="container discridiv">
-            <h2 id="summary_title" class="middleTitle text-center">StayrAI is here for you!</h2>
-            <div class="flex-container discridiv" id="get_yours_now">
-                <!-- <h2 id="features_subtitle" class="middleTitle text-center" style="font-size: large">Wherever you are, we will deliver to your doorstep!</h2> -->
-                <div class="flex-items-product-view">
-                    <table class="GeneratedTable">
-                        <thead>
-                            <tr>
-                                <th>
-                                    <img src="assets/images/logos/rein_main_cropped.webp" alt=""
-                                        class="pricing-table__img lazyload" defer />
-                                </th>
-                            </tr>
-                        </thead>
-                        <tr>
-                            <td>
-                                <h3 class="pricing-table__title">Rein</h3>
-                                <p class="pricing-table__description">
-                                    <span id="features_rein_subtitle" class="pricing-table__tagline">FOR
-                                        HOBBYISTS</span>
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td id="features_rein_1" class="pricing-table__feature">Automated Water Change</td>
-                        </tr>
-                        <tr>
-                            <td id="features_rein_2" class="pricing-table__feature">App Support &amp; Notifications</td>
-                        </tr>
-                        <tr>
-                            <td id="features_rein_3" class="pricing-table__feature">WiFi Hotspot &amp; Repeater</td>
-                            <td>
-                        </tr>
-                        <tr>
-                            <td id="features_rein_4" class="pricing-table__feature">Automatic Top-Off (ATO)</td>
-                            <td>
-                        </tr>
-                        <tr>
-                            <td id="features_rein_5" class="pricing-table__feature">1 Dosing Pump</td>
-                        </tr>
-                        <tr>
-                            <td id="features_rein_6" class="pricing-table__feature">2 Temperature Sensors</td>
-                        </tr>
-                        <tr>
-                            <td id="features_rein_7" class="pricing-table__feature">4 Smart Power Plugs</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <p class="text-center"> <span id="reinPriceBefore" class="pricing-table__price"
-                                        style="text-decoration: line-through;">$750</span>
-                                </p>
-                                <p class="text-center"> <span id="reinPriceAfter"
-                                        class="pricing-table__price">$559</span>
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <p class="text-center">
-                                    <a id="features_rein_reserve" data-name="Rein"
-                                        class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
-                                        href="https://buy.stripe.com/14keWcfCsc4M5c48ww">Buy Now</a>
-                                </p>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-        </div>
-
-
-        <!-- Privacy Policy Modal -->
-        <div class="modal fade" id="privacyPolicyModal" tabindex="-1" role="dialog"
-            aria-labelledby="privacyPolicyModalTitle" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="privacyPolicyModalTitle">StayrAI's Privacy Policy</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div id="policyText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                        <!-- Policy text goes here-->
-                    </div>
-                    <div class="modal-footer">
-                        <button id="privacyPolicyModalClose" type="button" class="btn btn-info btn-lg"
-                            data-dismiss="modal"
-                            onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End of Privacy Policy Modal -->
-        <!-- Imprint Modal -->
-        <div class="modal fade" id="imprintModal" tabindex="-1" role="dialog" aria-labelledby="imprintModalTitle"
-            aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="imprintModalTitle">StayrAI's Imprint</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div id="imprintText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                        <!-- Imprint text goes here-->
-                    </div>
-                    <div class="modal-footer">
-                        <button id="imprintModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal"
-                            onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End of Imprint Modal -->
-        <!-- Terms and Conditions Modal -->
-        <div class="modal fade" id="termsConditionsModal" tabindex="-1" role="dialog"
-            aria-labelledby="termsConditionsModalTitle" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="termsConditionsModalTitle">StayrAI's Terms and
-                            Conditions</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div id="termsConditionsText" class="modal-body"
-                        style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                        <!-- Terms and Conditions text goes here-->
-                    </div>
-                    <div class="modal-footer">
-                        <button id="termsConditionsModalClose" type="button" class="btn btn-info btn-lg"
-                            data-dismiss="modal"
-                            onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End of Terms and Conditions Modal -->
-        <!-- Return Policy Modal -->
-        <div class="modal fade" id="returnPolicyModal" tabindex="-1" role="dialog"
-            aria-labelledby="returnPolicyModalTitle" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="returnPolicyModalTitle">StayrAI's Return Policy</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div id="returnPolicyText" class="modal-body"
-                        style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                        <!-- Return Policy text goes here-->
-                    </div>
-                    <div class="modal-footer">
-                        <button id="returnPolicyModalClose" type="button" class="btn btn-info btn-lg"
-                            data-dismiss="modal"
-                            onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End of Return Policy Modal -->
-        <script>
-            document.getElementById("policyText").innerHTML = policyText[sessionStorage.getItem("language")];
-            document.getElementById("imprintText").innerHTML = imprintText[sessionStorage.getItem("language")];
-            document.getElementById("termsConditionsText").innerHTML = termsConditionsText[sessionStorage.getItem("language")];
-            document.getElementById("returnPolicyText").innerHTML = returnPolicyText[sessionStorage.getItem("language")];
-            document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
-        </script>
-
-    </div>
-    </div>
-    <div class="communities pages__Section-sc-1mfsc9f-0 hEKdsk section-7 limited">
-        <p id="made_with_love" class="footer-text">Made with <span role="img" style="padding-right: 0.5rem;">❤️</span>
-            in Munich,
-            Germany 🇩🇪</p>
-    </div>
-
-    <div class="container-fluid footerBox">
-        <div class="row footerGet">
-            <div class="endTitle">
-                <p id="footer_title">Stay connected, stay ahead, stay relaxed ... StayrAI!</p>
-            </div>
-        </div>
-        <div class="row footer">
-            <div class="extraInfo col-xs-12 col-md-4">
-                <img src="assets/images/logos/logo_noback.webp" style="width: 128px; height: 80px;" class="lazyload"
-                    defer>
-                <span class="footerDescription">StayrAI</span>
-                <p class="footerDetails"><b id="company_address">Address</b>: Tal 44, 80331 München</p>
-                <p class="footerDetails"><b id="company_contact">Contact</b>: hello@stayrai.com</p>
-            </div>
-            <div class="col-xs-12 col-md-8">
-                <div class="row">
-                    <div class="col-xs-12 col-md-8 p-0">
-                        <p id="footer_subtitle" class="footerDescription">Check our social media accounts for more
-                            information
-                            about what is new with StayrAI!</p>
-                    </div>
-                    <div class="col-xs-12 col-md-8 social-menu mt-5">
-                        <ul>
-                            <li>
-                                <a href="https://www.facebook.com/StayrAI-100955529137276" target="blank"><i
-                                        class="fab fa-facebook"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.instagram.com/stayrai.io" target="blank"><i
-                                        class="fab fa-instagram"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.linkedin.com/company/stayrai" target="blank"><i
-                                        class="fab fa-linkedin-in"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://discord.gg/h9MEUMGBMQ" target="blank"><i
-                                        class="fab fa-discord"></i></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="container text-center">
-            <span>
-                <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))"
-                    class="cookieLink">Cookie settings</a> |
-                <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal"
-                    class="cookieLink"
-                    onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Privacy
-                    policy</a> |
-                <a id="imprint_title" href="#" data-toggle="modal" data-target="#imprintModal" class="cookieLink"
-                    onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Imprint</a>
-                |
-                <a id="terms_conditions_title" href="#" data-toggle="modal" data-target="#termsConditionsModal"
-                    class="cookieLink"
-                    onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Terms
-                    and Conditions</a> |
-                <a id="return_policy_title" href="#" data-toggle="modal" data-target="#returnPolicyModal"
-                    class="cookieLink"
-                    onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Return
-                    Policy</a>
-            </span>
-        </div>
-        <br />
-    </div>
+            <script src="js/product-template.js"></script>
 </body>
 
 </html>
