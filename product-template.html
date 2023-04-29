@@ -1,10 +1,17 @@
-
 <template id="headerTemplate">
     <header>
         <button class="scrollableBtn" onclick="Chatra('openChat', true)">Have questions? Ask us anything!</button>
+        <script>
+            function handleToPageBuyLink() {
+                const link1 = document.getElementById('floating-buy');
+                const link2 = document.getElementById('header_button');
+
+                link1.setAttribute('href', link2.getAttribute('href'));
+            }
+        </script>
         <!-- Your common header content -->
         <div class="floating-bar">
-            <a href="#get_yours_now" class="btn-buy">Buy Now</a>
+            <a id="floating-buy" onclick="handleToPageBuyLink()" class="btn-buy">Buy Now</a>
         </div>
         <!-- <nav class="navbar navbar-expand-lg mt-4 ml-5"> -->
         <ul class="navbar-nav nav-fill w-100">
@@ -27,7 +34,7 @@
                 <h3 class="logoTitle">StayrAI</h3>
             </li> -->
         <!-- </ul> -->
-    
+
 
     </header>
 </template>
@@ -36,130 +43,131 @@
     <footer>
         <!-- Your common footer content -->
         <h3 id="body_title" class="middleTitle text-center">App Support for both iOS and Android</h3>
-            <div class="row justify-content-md-center mb-5">
+        <div class="row justify-content-md-center mb-5">
 
-                <div class="flex-container" style="margin-top: 50px;">
-                    <div id="iPhoneScreenshot" class="flex-items-mobile">
-                        <img src="assets/images/mobile/ios_new.webp" alt="" style="max-height:720px" class="lazyload"
-                            defer />
+            <div class="flex-container" style="margin-top: 50px;">
+                <div id="iPhoneScreenshot" class="flex-items-mobile">
+                    <img src="assets/images/mobile/ios_new.webp" alt="" style="max-height:720px" class="lazyload"
+                        defer />
+                </div>
+                <div id="androidScreenshot" class="flex-items-mobile">
+                    <img src="assets/images/mobile/android_new.webp" alt="" style="max-height:720px" class="lazyload"
+                        defer />
+                </div>
+            </div>
+        </div>
+        <br /><br />
+        <!-- Privacy Policy Modal -->
+        <div class="modal fade" id="privacyPolicyModal" tabindex="-1" role="dialog"
+            aria-labelledby="privacyPolicyModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="privacyPolicyModalTitle">StayrAI's Privacy Policy</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
                     </div>
-                    <div id="androidScreenshot" class="flex-items-mobile">
-                        <img src="assets/images/mobile/android_new.webp" alt="" style="max-height:720px"
-                            class="lazyload" defer />
+                    <div id="policyText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                        <!-- Policy text goes here-->
+                    </div>
+                    <div class="modal-footer">
+                        <button id="privacyPolicyModalClose" type="button" class="btn btn-info btn-lg"
+                            data-dismiss="modal"
+                            onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Close</button>
                     </div>
                 </div>
             </div>
-            <br /><br />
-                <!-- Privacy Policy Modal -->
-                <div class="modal fade" id="privacyPolicyModal" tabindex="-1" role="dialog"
-                aria-labelledby="privacyPolicyModalTitle" aria-hidden="true">
-                <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="privacyPolicyModalTitle">StayrAI's Privacy Policy</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div id="policyText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                            <!-- Policy text goes here-->
-                        </div>
-                        <div class="modal-footer">
-                            <button id="privacyPolicyModalClose" type="button" class="btn btn-info btn-lg"
-                                data-dismiss="modal"
-                                onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Close</button>
-                        </div>
+        </div>
+        <!-- End of Privacy Policy Modal -->
+        <!-- Imprint Modal -->
+        <div class="modal fade" id="imprintModal" tabindex="-1" role="dialog" aria-labelledby="imprintModalTitle"
+            aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="imprintModalTitle">StayrAI's Imprint</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div id="imprintText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                        <!-- Imprint text goes here-->
+                    </div>
+                    <div class="modal-footer">
+                        <button id="imprintModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal"
+                            onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Close</button>
                     </div>
                 </div>
             </div>
-            <!-- End of Privacy Policy Modal -->
-            <!-- Imprint Modal -->
-            <div class="modal fade" id="imprintModal" tabindex="-1" role="dialog" aria-labelledby="imprintModalTitle"
-                aria-hidden="true">
-                <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="imprintModalTitle">StayrAI's Imprint</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div id="imprintText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                            <!-- Imprint text goes here-->
-                        </div>
-                        <div class="modal-footer">
-                            <button id="imprintModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal"
-                                onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Close</button>
-                        </div>
+        </div>
+        <!-- End of Imprint Modal -->
+        <!-- Terms and Conditions Modal -->
+        <div class="modal fade" id="termsConditionsModal" tabindex="-1" role="dialog"
+            aria-labelledby="termsConditionsModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="termsConditionsModalTitle">StayrAI's Terms and
+                            Conditions</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div id="termsConditionsText" class="modal-body"
+                        style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                        <!-- Terms and Conditions text goes here-->
+                    </div>
+                    <div class="modal-footer">
+                        <button id="termsConditionsModalClose" type="button" class="btn btn-info btn-lg"
+                            data-dismiss="modal"
+                            onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Close</button>
                     </div>
                 </div>
             </div>
-            <!-- End of Imprint Modal -->
-            <!-- Terms and Conditions Modal -->
-            <div class="modal fade" id="termsConditionsModal" tabindex="-1" role="dialog"
-                aria-labelledby="termsConditionsModalTitle" aria-hidden="true">
-                <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="termsConditionsModalTitle">StayrAI's Terms and
-                                Conditions</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div id="termsConditionsText" class="modal-body"
-                            style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                            <!-- Terms and Conditions text goes here-->
-                        </div>
-                        <div class="modal-footer">
-                            <button id="termsConditionsModalClose" type="button" class="btn btn-info btn-lg"
-                                data-dismiss="modal"
-                                onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Close</button>
-                        </div>
+        </div>
+        <!-- End of Terms and Conditions Modal -->
+        <!-- Return Policy Modal -->
+        <div class="modal fade" id="returnPolicyModal" tabindex="-1" role="dialog"
+            aria-labelledby="returnPolicyModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="returnPolicyModalTitle">StayrAI's Return Policy</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div id="returnPolicyText" class="modal-body"
+                        style="height: 80vh; overflow-y: auto; overflow-x: auto;">
+                        <!-- Return Policy text goes here-->
+                    </div>
+                    <div class="modal-footer">
+                        <button id="returnPolicyModalClose" type="button" class="btn btn-info btn-lg"
+                            data-dismiss="modal"
+                            onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Close</button>
                     </div>
                 </div>
             </div>
-            <!-- End of Terms and Conditions Modal -->
-            <!-- Return Policy Modal -->
-            <div class="modal fade" id="returnPolicyModal" tabindex="-1" role="dialog"
-                aria-labelledby="returnPolicyModalTitle" aria-hidden="true">
-                <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="returnPolicyModalTitle">StayrAI's Return Policy</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div id="returnPolicyText" class="modal-body"
-                            style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                            <!-- Return Policy text goes here-->
-                        </div>
-                        <div class="modal-footer">
-                            <button id="returnPolicyModalClose" type="button" class="btn btn-info btn-lg"
-                                data-dismiss="modal"
-                                onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End of Return Policy Modal -->
-            <script>
-                document.getElementById("policyText").innerHTML = policyText[sessionStorage.getItem("language")];
-                document.getElementById("imprintText").innerHTML = imprintText[sessionStorage.getItem("language")];
-                document.getElementById("termsConditionsText").innerHTML = termsConditionsText[sessionStorage.getItem("language")];
-                document.getElementById("returnPolicyText").innerHTML = returnPolicyText[sessionStorage.getItem("language")];
+        </div>
+        <!-- End of Return Policy Modal -->
+        <script>
+            document.getElementById("policyText").innerHTML = policyText[sessionStorage.getItem("language")];
+            document.getElementById("imprintText").innerHTML = imprintText[sessionStorage.getItem("language")];
+            document.getElementById("termsConditionsText").innerHTML = termsConditionsText[sessionStorage.getItem("language")];
+            document.getElementById("returnPolicyText").innerHTML = returnPolicyText[sessionStorage.getItem("language")];
                 // document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
-            </script>
-    
+        </script>
+
         </div>
         </div>
         <div class="communities pages__Section-sc-1mfsc9f-0 hEKdsk section-7 limited">
-            <p id="made_with_love" class="footer-text">Made with <span role="img" style="padding-right: 0.5rem;">❤️</span>
+            <p id="made_with_love" class="footer-text">Made with <span role="img"
+                    style="padding-right: 0.5rem;">❤️</span>
                 in Munich,
                 Germany 🇩🇪</p>
         </div>
-    
+
         <div class="container-fluid footerBox">
             <div class="row footerGet">
                 <div class="endTitle">
@@ -203,9 +211,9 @@
                         </div>
                     </div>
                 </div>
-    
+
             </div>
-    
+
             <div class="container text-center">
                 <span>
                     <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))"

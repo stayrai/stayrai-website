@@ -159,7 +159,7 @@
         }
     </script>
 
-    <script src="js/common-product-headers.js" async="false"></script>
+    <script src="js/common-product-headers.js"></script>
 
     <!-- ---------------------------------- -->
     <!-- ---------------------------------- -->
@@ -168,7 +168,7 @@
 
     <!-- this has to be async otherwise styles load after the content -->
 
-    <script>
+    <script defer>
         document.addEventListener('DOMContentLoaded', function () {
             //Spcialized for each page:
             //Create and load all the left right contents
@@ -176,7 +176,7 @@
                 'product-rein-title',
                 'product-rein-desc',
                 'header_button',
-                'https://buy.stripe.com/lite-link-to-be-generated'
+                'https://buy.stripe.com/14keWcfCsc4M5c48ww'
             );
 
             document.querySelector('#product-header').innerHTML = headerHtml;
