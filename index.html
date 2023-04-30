@@ -71,6 +71,8 @@
                     // Update the prices depending on the region
                     document.getElementById("reinPriceBefore").innerHTML = countryPrices[regionName].rein_before;
                     document.getElementById("reinPriceAfter").innerHTML = countryPrices[regionName].rein_after;
+                    document.getElementById("litePriceBefore").innerHTML = countryPrices[regionName].lite_before;
+                    document.getElementById("litePriceAfter").innerHTML = countryPrices[regionName].lite_after;
                 }
                 if (!sessionStorage.getItem("language")) {
                     var languageName = await getValue(remoteConfig, "language").asString();
@@ -515,41 +517,41 @@
                     <thead>
                         <tr>
                             <th>
-                                <img src="assets/images/logos/unicorn_main_cropped.webp" alt=""
+                                <img src="assets/images/logos/unicorn-boese-cropped.png" alt=""
                                     class="pricing-table__img lazyload" defer />
                             </th>
                         </tr>
                     </thead>
                     <tr>
                         <td>
-                            <h3 class="pricing-table__title">Einhorn</h3>
+                            <h3 class="pricing-table__title">Einhorn & Boese</h3>
                             <p class="pricing-table__description">
-                                <span id="features_einhorn_subtitle" class="pricing-table__tagline">FOR
+                                <span id="features_einhorn_boese_subtitle" class="pricing-table__tagline">FOR
                                     ENTHUSIASTS</span>
                             </p>
                         </td>
                     </tr>
-                    <tr>
+                    <!-- <tr>
                         <td id="features_einhorn_1" class="pricing-table__feature">Everything from Rein</td>
+                    </tr> -->
+                    <tr>
+                        <td id="features_einhornboese_2" class="pricing-table__feature">Cloud Access</td>
                     </tr>
                     <tr>
-                        <td id="features_einhorn_2" class="pricing-table__feature">Cloud Access</td>
+                        <td id="features_einhornboese_3" class="pricing-table__feature">pH Monitoring</td>
                     </tr>
                     <tr>
-                        <td id="features_einhorn_3" class="pricing-table__feature">pH Monitoring</td>
+                        <td id="features_einhornboese_4" class="pricing-table__feature">Photosynthetic radiation</td>
                     </tr>
                     <tr>
-                        <td id="features_einhorn_4" class="pricing-table__feature">Photosynthetic radiation</td>
+                        <td id="features_einhornboese_5" class="pricing-table__feature">2 Dosing Pumps</td>
                     </tr>
                     <tr>
-                        <td id="features_einhorn_5" class="pricing-table__feature">2 Dosing Pumps</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhorn_6" class="pricing-table__feature">3 Temperature Sensors</td>
+                        <td id="features_einhornboese_6" class="pricing-table__feature">3 Temperature Sensors</td>
                         <td>
                     </tr>
                     <tr>
-                        <td id="features_einhorn_7" class="pricing-table__feature">6 Smart Power Plugs</td>
+                        <td id="features_einhornboese_7" class="pricing-table__feature">6 Smart Power Plugs</td>
                         <td>
                     </tr>
                     <tr>
@@ -573,7 +575,7 @@
                     </tr>
                 </table>
             </div>
-            <div class="flex-items">
+            <!-- <div class="flex-items">
                 <table class="GeneratedTable">
                     <thead>
                         <tr>
@@ -633,7 +635,7 @@
                         </td>
                     </tr>
                 </table>
-            </div>
+            </div> -->
             <div class="row">
                 <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer"
                     style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
@@ -690,6 +692,7 @@
                                 <select class="formElement" id="p_variation" style="width: 255px; height: 30px;"
                                     onchange="updateImage()" required>
                                     <option id="reserve_unit_variation" value="">Select your StayrAI</option>
+                                    <option value="Lite">Lite - Minimalists</option>
                                     <option value="Rein">Rein - Hobbyists</option>
                                 </select>
                             </fieldset>

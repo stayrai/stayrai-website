@@ -41,6 +41,8 @@ const stringTranslations = {
     "features_rein_reserve": { "en-US": "Buy now", "de-DE": "Jetzt kaufen" },
 
     "features_einhorn_subtitle": { "en-US": "FOR ENTHUSIASTS", "de-DE": "FÜR ENTHUSIASTEN" },
+    "features_einhorn_boese_subtitle": { "en-US": "FOR ENTHUSIASTS/FISH FREAKS", "de-DE": "FÜR ENTHUSIASTEN/FISCHFREAKS" },
+
     "features_einhorn_1": { "en-US": "Everything from Rein", "de-DE": "Alles von Rein" },
     "features_einhorn_2": { "en-US": "Cloud Access", "de-DE": "Cloud-Zugriff" },
     "features_einhorn_3": { "en-US": "pH Monitoring", "de-DE": "pH-Überwachung" },
@@ -59,6 +61,16 @@ const stringTranslations = {
     "features_boese_6": { "en-US": "4 Temperature Sensors", "de-DE": "4 Temperatursensoren" },
     "features_boese_7": { "en-US": "8 Smart Power Plugs", "de-DE": "8 intelligente Netzstecker" },
     "features_boese_reserve": { "en-US": "Coming Soon", "de-DE": "Demnächst verfügbar" },
+
+    "features_einhornboese_1": { "en-US": "Everything from Rein", "de-DE": "Alles von Rein" },
+    "features_einhornboese_2": { "en-US": "Cloud Access", "de-DE": "Cloud-Zugriff" },
+    "features_einhornboese_3": { "en-US": "Salinity, Redox, and pH Monitoring", "de-DE": "Überwachung von Salzgehalt, pH-Wert und Redoxpotential" },
+    "features_einhornboese_4": { "en-US": "Photosynthetic radiation", "de-DE": "Photosynthetische Strahlung" },
+    "features_einhornboese_5": { "en-US": "Up to 8 Dosing Pumps", "de-DE": "Bis zu 8 Dosierpumpen" },
+    "features_einhornboese_6": { "en-US": "Up to 4 Temperature Sensors", "de-DE": "Bis zu 4 Temperatursensoren" },
+    "features_einhornboese_7": { "en-US": "Up to 10 Smart Power Plugs", "de-DE": "Bis zu 10 intelligente Netzstecker" },
+    "features_einhornboese_reserve": { "en-US": "Coming Soon", "de-DE": "Demnächst verfügbar" },
+
 
     "einhornPriceBefore": { "en-US": "Coming", "de-DE": "Demnächst" },
     "einhornPriceAfter": { "en-US": "Soon", "de-DE": "verfügbar" },
