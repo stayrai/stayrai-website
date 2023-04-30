@@ -69,6 +69,8 @@
                 var regionName = await getValue(remoteConfig, "region").asString();
                 if (regionName in countryPrices) {
                     // Update the prices depending on the region
+                    document.getElementById("litePriceBefore").innerHTML = countryPrices[regionName].lite_before;
+                    document.getElementById("litePriceAfter").innerHTML = countryPrices[regionName].lite_after;
                     document.getElementById("reinPriceBefore").innerHTML = countryPrices[regionName].rein_before;
                     document.getElementById("reinPriceAfter").innerHTML = countryPrices[regionName].rein_after;
                 }
@@ -432,7 +434,7 @@
                     <tr>
                         <td>
                             <p class="text-center">
-                                <a class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
+                                <a id="features_lite_learnmore" class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
                                     href="lite.html">Learn More</a>
                             </p>
                         </td>
@@ -502,7 +504,7 @@
                     <tr>
                         <td>
                             <p class="text-center">
-                                <a class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
+                                <a id="features_rein_learnmore" class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
                                     href="rein.html">Learn More</a>
                             </p>
                         </td>
