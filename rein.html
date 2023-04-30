@@ -184,13 +184,13 @@
             const section1 = contentSectionTemplate('spot1', 'assets/images/logos/rein_main_cropped.webp', 'body_1_title',
                 "body_1_desc", ContentAlignment.RIGHT);
 
-            const section2 = contentSectionTemplate('spot2', 'assets/images/product-shots/lite/lite-top.png', 'body_2_title',
+            const section2 = contentSectionTemplate('spot2', 'assets/images/product-shots/rein/rein-top.png', 'body_2_title',
                 "body_2_desc", ContentAlignment.LEFT);
 
-            const section3 = contentSectionTemplate('spot3', 'assets/images/product-shots/lite/lite-back.png', 'body_3_title',
+            const section3 = contentSectionTemplate('spot3', 'assets/images/product-shots/rein/rein-back-panel.png', 'body_3_title',
                 "body_3_desc", ContentAlignment.RIGHT);
 
-            const section4 = contentSectionTemplate('spot4', 'assets/images/product-shots/lite/lite-bottom2.png', 'body_4_title',
+            const section4 = contentSectionTemplate('spot4', 'assets/images/product-shots/rein/rein-bottom.png', 'body_4_title',
                 "body_4_desc", ContentAlignment.LEFT);
 
             const section5 = contentSectionTemplate('spot5', 'assets/images/product-shots/common/temp-and-level-sensors.png', 'body_5_title',
@@ -209,14 +209,20 @@
                 "body_9_desc", ContentAlignment.RIGHT);
 
 
-            const section10 = contentSectionTemplate('spot10', 'assets/images/product-shots/common/doser-large.webp', 'body_10_title', 'body_10_desc', ContentAlignment.LEFT);
+            const section10 = contentSectionTemplate('spot10', 'assets/images/product-shots/common/doser-large.png', 'body_10_title', 'body_10_desc', ContentAlignment.LEFT);
             const section11 = contentSectionTemplate('spot11', 'assets/images/product-shots/common/doser-small.webp', 'body_11_title', 'body_11_desc', ContentAlignment.RIGHT);
 
-            const section12 = contentSectionTemplate('spot12', 'assets/images/product-shots/rein/side-big-pump.png', 'body_12_title', 'body_12_desc', ContentAlignment.LEFT);
+            const section12 = contentSectionTemplate('spot12', 'assets/images/product-shots/rein/rein-side-big-pump.png', 'body_12_title', 'body_12_desc', ContentAlignment.LEFT);
+
+            const section13 = contentSectionTemplate('spot13', 'assets/images/product-shots/rein/rein-side-big-pump-with-cover.png', 'body_13_title', 'body_13_desc', ContentAlignment.RIGHT);
+
+            const section14 = contentSectionTemplate('spot14', 'assets/images/product-shots/rein/rein-side-small-pump-with-cover.png', 'body_14_title', 'body_14_desc', ContentAlignment.LEFT);
 
             // Insert the generated templates into your HTML file
             const container = document.querySelector('#contentContainer');
-            container.innerHTML = section1 + section2 + section3 + section4 + section5 + section6 + section7 + section8 + section9 + section10 + section11 + section12;
+            container.innerHTML = section1 + section2 + section3 + section4 +
+                section5 + section6 + section7 + section8 + section9 + section10 +
+                section11 + section12 + section13 + section14;
 
         });
     </script>
