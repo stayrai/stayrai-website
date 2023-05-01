@@ -30,6 +30,18 @@ const stringTranslations = {
 
     "features_title": { "en-US": "Buy \"Rein\" now and secure a 25% discount", "de-DE": "Jetzt \"Rein\" kaufen und 25% Rabatt sichern" },
     "features_subtitle": { "en-US": "Wherever you are, we will deliver to your doorstep!", "de-DE": "Wo auch immer Sie sind, wir liefern bis vor Ihre Haustür!" },
+
+    "features_lite_subtitle": { "en-US": "FOR MINIMALISTS", "de-DE": "FÜR MINIMALISTEN" },
+    "features_lite_1": { "en-US": "Automated Water Change", "de-DE": "Automatischer Wasserwechsel" },
+    "features_lite_2": { "en-US": "App Support & Notifications", "de-DE": "App-Support" },
+    "features_lite_3": { "en-US": "WiFi Hotspot & Repeater", "de-DE": "WLAN-Hotspot & Repeater" },
+    "features_lite_4": { "en-US": "Automatic Top-Off (ATO)", "de-DE": "Automatisches Auffüllen (ATO)" },
+    "features_lite_5": { "en-US": "2 Water Pumps", "de-DE": "2 Wasserpumpen" },
+    "features_lite_6": { "en-US": "2 Temperature Sensors", "de-DE": "2 Temperatursensoren" },
+    "features_lite_7": { "en-US": "3 Smart Power Plugs", "de-DE": "3 intelligente Netzstecker" },
+    "features_lite_reserve": { "en-US": "Buy now", "de-DE": "Jetzt kaufen" },
+    "features_lite_learnmore": { "en-US": "Learn More", "de-DE": "Mehr Infos" },
+
     "features_rein_subtitle": { "en-US": "FOR HOBBYISTS", "de-DE": "FÜR HOBBYISTEN" },
     "features_rein_1": { "en-US": "Automated Water Change", "de-DE": "Automatischer Wasserwechsel" },
     "features_rein_2": { "en-US": "App Support & Notifications", "de-DE": "App-Support" },
@@ -39,6 +51,7 @@ const stringTranslations = {
     "features_rein_6": { "en-US": "2 Temperature Sensors", "de-DE": "2 Temperatursensoren" },
     "features_rein_7": { "en-US": "3 Smart Power Plugs", "de-DE": "3 intelligente Netzstecker" },
     "features_rein_reserve": { "en-US": "Buy now", "de-DE": "Jetzt kaufen" },
+    "features_rein_learnmore": { "en-US": "Learn More", "de-DE": "Mehr Infos" },
 
     "features_einhorn_subtitle": { "en-US": "FOR ENTHUSIASTS", "de-DE": "FÜR ENTHUSIASTEN" },
     "features_einhorn_boese_subtitle": { "en-US": "FOR ENTHUSIASTS/FISH FREAKS", "de-DE": "FÜR ENTHUSIASTEN/FISCHFREAKS" },
@@ -164,4 +177,10 @@ const stringTranslations = {
     "product-rein-desc": { "en-US": "StayrAI Rein is made for Hobbyists who want to up their game in the hobby, provide better care for their pets, save on the utility bills, and enjoy hassle free keeping!", "de-DE": "StayrAI Rein ist für Hobbyisten gedacht, die ihr Hobby auf ein höheres Level bringen, ihre Tiere besser versorgen, bei den Nebenkosten sparen und ein sorgenfreies Hobbyleben genießen möchten!" },
     "product-lite-title": { "en-US": "StayrAI LITE", "de-DE": "StayrAI LITE" },
     "product-lite-desc": { "en-US": "StayrAI Lite is made for minimalist keepers who care about their pets as much as they care about their time!", "de-DE": "StayrAI Lite ist für minimalistische Halter gedacht, die genauso viel Wert auf das Wohlergehen ihrer Tiere legen wie auf ihre eigene Zeit!" },
+
+    "lite_body_title_1": {"en-US": "See LITE in Action!", "de-DE": "LITE in Aktion erleben!"},
+    "lite_body_title_2": {"en-US": "Slick Design and Robust Care!", "de-DE": "Schickes Design und robuste Pflege!"},
+    "lite_body_title_3": {"en-US": "See What is Included...", "de-DE": "Sehen Sie, was enthalten ist..."},
+    "lite_body_title_4": {"en-US": "See Each Part in Detail!", "de-DE": "Sehen Sie jedes Teil im Detail!"},
+
 }
