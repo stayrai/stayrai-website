@@ -71,22 +71,13 @@
         fetchAndActivate(remoteConfig)
             .then(async () => {
                 var regionName = await getValue(remoteConfig, "region").asString();
-                if (regionName in countryPrices) {
-                    // Update the prices depending on the region
-                    document.getElementById("reinPriceBefore").innerHTML = countryPrices[regionName].rein_before;
-                    document.getElementById("reinPriceAfter").innerHTML = countryPrices[regionName].rein_after;
-                }
                 if (!sessionStorage.getItem("language")) {
                     var languageName = await getValue(remoteConfig, "language").asString();
                     sessionStorage.setItem("language", languageName);
                     cookieConsent.reset(languageName);
                     updateLanguage(languageName);
                 } else {
-                    // Handle page refreshes within the same session
-                    if (sessionStorage.getItem("language") != 'en-US') {
-                        cookieConsent.reset(sessionStorage.getItem("language"));
-                        updateLanguage(sessionStorage.getItem("language"));
-                    }
+                    updateLanguage(sessionStorage.getItem("language"));
                 }
             })
             .catch((err) => {
