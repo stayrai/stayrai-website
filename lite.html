@@ -74,7 +74,7 @@
                 if (!sessionStorage.getItem("language")) {
                     var languageName = await getValue(remoteConfig, "language").asString();
                     sessionStorage.setItem("language", languageName);
-                    cookieConsent.reset(languageName);
+                    cookieConsent.resetWithoutDialog(languageName);
                     updateLanguage(languageName);
                 } else {
                     updateLanguage(sessionStorage.getItem("language"));
@@ -84,19 +84,6 @@
                 console.log(err);
             });
     </script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-MYJ7DLVG6C" cookie-consent="tracking"></script>
-    <script>
-        if (cookieConsent.trackingAllowed()) {
-            window.dataLayer = window.dataLayer || [];
-
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'G-MYJ7DLVG6C');
-        }
-    </script> -->
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"
         integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
@@ -134,14 +121,10 @@
     <script type="text/javascript">
         function updateLanguage(selectedLanguage) {
             sessionStorage.setItem("language", selectedLanguage);
-            cookieConsent.reset(sessionStorage.getItem("language"));
+            cookieConsent.resetWithoutDialog(sessionStorage.getItem("language"));
             for (const [key, value] of Object.entries(stringTranslations)) {
                 $('#' + key).text(value[selectedLanguage]);
             }
-            $('#nameInput').attr('placeholder', stringTranslations['reserve_unit_name'][selectedLanguage]);
-            $('#emailInput').attr('placeholder', stringTranslations['reserve_unit_email'][selectedLanguage]);
-            $('#reserve_unit_variation').text(stringTranslations['reserve_unit_variation'][selectedLanguage]);
-            $('#reserve_unit_region_default').text(stringTranslations['reserve_unit_region_default'][selectedLanguage]);
             $('#made_with_love').innerHTML = stringTranslations['made_with_love'][selectedLanguage];
             document.getElementById('policyText').innerHTML = policyText[selectedLanguage];
             document.getElementById('imprintText').innerHTML = imprintText[selectedLanguage];
@@ -168,9 +151,7 @@
                 'header_button',
                 'https://buy.stripe.com/eVacO4ai85GocEwdQT'
             );
-
             document.querySelector('#product-header').innerHTML = headerHtml;
-
             const section1 = contentSectionTemplate('spot1', 'assets/images/product-shots/lite/lite-main.png', 'lite_content_title_1',
                 "lite_content_desc_1", ContentAlignment.LEFT);
 
@@ -201,8 +182,6 @@
             // Insert the generated templates into your HTML file
             const container = document.querySelector('#contentContainer');
             container.innerHTML = section1 + section2 + section3 + section4 + section5 + section6 + section7 + section8 + section9;
-
-  
 
         });
     </script>

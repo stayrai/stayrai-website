@@ -16,15 +16,16 @@
 .floating-bar .btn-buy {
     font-size: 18px;
     padding: 8px 20px;
-    background-color: #ff5722;
+    background-color: #78BDD5;
     color: #fff;
     border: none;
     cursor: pointer;
     text-decoration: none;
+    font-family: Nunito-Light, sans-serif;
 }
 
 .floating-bar .btn-buy:hover {
-    background-color: #f4511e;
+    background-color: #78BDD5;
     text-decoration: none;
 }
 

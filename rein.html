@@ -74,7 +74,7 @@
                 if (!sessionStorage.getItem("language")) {
                     var languageName = await getValue(remoteConfig, "language").asString();
                     sessionStorage.setItem("language", languageName);
-                    cookieConsent.reset(languageName);
+                    cookieConsent.resetWithoutDialog(languageName);
                     updateLanguage(languageName);
                 } else {
                     updateLanguage(sessionStorage.getItem("language"));   
@@ -84,19 +84,6 @@
                 console.log(err);
             });
     </script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-MYJ7DLVG6C" cookie-consent="tracking"></script>
-    <script>
-        if (cookieConsent.trackingAllowed()) {
-            window.dataLayer = window.dataLayer || [];
-
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'G-MYJ7DLVG6C');
-        }
-    </script> -->
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"
         integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
@@ -134,14 +121,10 @@
     <script type="text/javascript">
         function updateLanguage(selectedLanguage) {
             sessionStorage.setItem("language", selectedLanguage);
-            cookieConsent.reset(sessionStorage.getItem("language"));
+            cookieConsent.resetWithoutDialog(sessionStorage.getItem("language"));
             for (const [key, value] of Object.entries(stringTranslations)) {
                 $('#' + key).text(value[selectedLanguage]);
             }
-            $('#nameInput').attr('placeholder', stringTranslations['reserve_unit_name'][selectedLanguage]);
-            $('#emailInput').attr('placeholder', stringTranslations['reserve_unit_email'][selectedLanguage]);
-            $('#reserve_unit_variation').text(stringTranslations['reserve_unit_variation'][selectedLanguage]);
-            $('#reserve_unit_region_default').text(stringTranslations['reserve_unit_region_default'][selectedLanguage]);
             $('#made_with_love').innerHTML = stringTranslations['made_with_love'][selectedLanguage];
             document.getElementById('policyText').innerHTML = policyText[selectedLanguage];
             document.getElementById('imprintText').innerHTML = imprintText[selectedLanguage];
@@ -199,14 +182,12 @@
             const section9 = contentSectionTemplate('spot9', 'assets/images/product-shots/common/pumps.png', 'rein_content_title_9',
                 "rein_content_desc_9", ContentAlignment.LEFT);
 
-
             // const section10 = contentSectionTemplate('spot10', 'assets/images/product-shots/common/doser-large.png', 'rein_content_title_10', 'rein_content_desc_10', ContentAlignment.RIGHT);
             // const section11 = contentSectionTemplate('spot11', 'assets/images/product-shots/common/doser-small.webp', 'rein_content_title_11', 'rein_content_desc_11', ContentAlignment.LEFT);
 
             const section12 = contentSectionTemplate('spot12', 'assets/images/product-shots/rein/rein-side-big-pump-with-cover.png', 'rein_content_title_12', 'rein_content_desc_12', ContentAlignment.RIGHT);
 
             const section13 = contentSectionTemplate('spot13', 'assets/images/product-shots/rein/rein-side-small-pump-with-cover.png', 'rein_content_title_13', 'rein_content_desc_13', ContentAlignment.LEFT);
-
 
             // Insert the generated templates into your HTML file
             const container = document.querySelector('#contentContainer');
@@ -243,7 +224,7 @@
             </div>
             </br>
             </br>
-            <h3 id="product_body_title_4" class="middleTitle text-center">See Each Part in Detail!</h3>
+            <h3 id="product_body_title_4" class="middleTitle text-center">Discover Every Detail</h3>
             <div id="contentContainer"></div>
             <div id="footerTemplate"></div>
 
