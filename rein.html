@@ -1,0 +1,239 @@
+<html>
+
+<head>
+    <title>StayrAI - REIN</title>
+
+    <!-- This part must be copied over in each page -->
+    <!-- ---------------------------------- -->
+    <!-- ---------------------------------- -->
+    <!-- There is no easy way to load headers from one file -->
+
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/stylesMobile.css">
+    <link rel="stylesheet" href="css/cookie-consent.css" />
+
+    <meta http-equiv="Cache-Control" content="max-age=18000, must-revalidate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="assets/images/logos/logo_noback.png" />
+    <!-- Buy Now -->
+    <script src="js/current-offer.js"></script>
+    <!-- Imprint -->
+    <script src="js/imprint.js"></script>
+    <!-- Terms and Conditions -->
+    <script src="js/terms-and-conditions.js"></script>
+    <!-- Return Policy -->
+    <script src="js/return-policy.js"></script>
+    <!-- Cookie Consent -->
+    <script src="js/privacy-policy.js"></script>
+    <script src="js/cookie-consent.js"></script>
+    <script src="js/lazysizes.min.js" async></script>
+    <script>
+        var cookieConsent = new CookieConsent({
+            lang: 'en-US',
+            privacyPolicyUrl: "/privacy-policy.html"
+        });
+
+    </script>
+
+    <!-- Firestore configuration to gather subscriptions -->
+    <script src="js/prices.js" defer></script>
+    <script type="module" cookie-consent="functionality">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app-check.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+        import { getRemoteConfig, getValue, fetchAndActivate } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-remote-config.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDQ-KIpemyYallERSK03Qbvw-fugOBUhec",
+            authDomain: "stayrai-website-a2b0b.firebaseapp.com",
+            projectId: "stayrai-website-a2b0b",
+            storageBucket: "stayrai-website-a2b0b.appspot.com",
+            messagingSenderId: "71079941392",
+            appId: "1:71079941392:web:7fd778749fa0cef1a24195",
+            measurementId: "G-TMDG4F1JW3"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const appCheck = initializeAppCheck(app, {
+            provider: new ReCaptchaV3Provider('6LcD0ekdAAAAAPwXqoDLT-JWPqPGbFk9-g8Y0Vz1'),
+            isTokenAutoRefreshEnabled: true // Optional argument. If true, the SDK automatically refreshes App Check tokens as needed.
+        });
+        const remoteConfig = getRemoteConfig();
+        remoteConfig.settings.minimumFetchIntervalMillis = 3600000;
+        remoteConfig.defaultConfig = ({
+            'region': 'US',
+            'language': 'en-US'
+        });
+        fetchAndActivate(remoteConfig)
+            .then(async () => {
+                var regionName = await getValue(remoteConfig, "region").asString();
+                if (!sessionStorage.getItem("language")) {
+                    var languageName = await getValue(remoteConfig, "language").asString();
+                    sessionStorage.setItem("language", languageName);
+                    cookieConsent.resetWithoutDialog(languageName);
+                    updateLanguage(languageName);
+                } else {
+                    updateLanguage(sessionStorage.getItem("language"));   
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="https://kit.fontawesome.com/66aa7c98b3.js" crossorigin="anonymous"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6LcD0ekdAAAAAPwXqoDLT-JWPqPGbFk9-g8Y0Vz1">
+    </script>
+
+    <script>
+        window.ChatraSetup = {
+            zIndex: 999,
+            colors: {
+                buttonText: '#fff', /* chat button text color */
+                buttonBg: '#78BDD5'    /* chat button background color */
+            }
+        };
+    </script>
+    <!-- Chatra {literal} -->
+    <script>
+        (function (d, w, c) {
+            w.ChatraID = '9yQNKSn9vempRTL7s';
+            var s = d.createElement('script');
+            w[c] = w[c] || function () {
+                (w[c].q = w[c].q || []).push(arguments);
+            };
+            s.async = true;
+            s.src = 'https://call.chatra.io/chatra.js';
+            if (d.head) d.head.appendChild(s);
+        })(document, window, 'Chatra');
+    </script>
+    <!-- /Chatra {/literal} -->
+
+    <!-- Initialize and handle language changes -->
+    <script src="js/translations.js"></script>
+    <script type="text/javascript">
+        function updateLanguage(selectedLanguage) {
+            sessionStorage.setItem("language", selectedLanguage);
+            cookieConsent.resetWithoutDialog(sessionStorage.getItem("language"));
+            for (const [key, value] of Object.entries(stringTranslations)) {
+                $('#' + key).text(value[selectedLanguage]);
+            }
+            $('#made_with_love').innerHTML = stringTranslations['made_with_love'][selectedLanguage];
+            document.getElementById('policyText').innerHTML = policyText[selectedLanguage];
+            document.getElementById('imprintText').innerHTML = imprintText[selectedLanguage];
+            document.getElementById('termsConditionsText').innerHTML = termsConditionsText[selectedLanguage];
+            document.getElementById('returnPolicyText').innerHTML = returnPolicyText[selectedLanguage];
+        }
+    </script>
+
+    <script src="js/common-product-headers.js"></script>
+
+    <!-- ---------------------------------- -->
+    <!-- ---------------------------------- -->
+    <!-- ---------------------------------- -->
+    <!-- End of this part must be copied over in each page -->
+
+    <!-- this has to be async otherwise styles load after the content -->
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            //Spcialized for each page:
+            //Create and load all the left right contents
+            const headerHtml = headerTemplate(
+                'product-rein-title',
+                'product-rein-desc',
+                'header_button',
+                'https://www.kickstarter.com/projects/stayrai/696949184?ref=l4zn51&token=9f4cb485'
+            );
+
+            document.querySelector('#product-header').innerHTML = headerHtml;
+
+            const section1 = contentSectionTemplate('spot1', 'assets/images/logos/rein_main_cropped.webp', 'rein_content_title_1',
+                "rein_content_desc_1", ContentAlignment.LEFT);
+
+            const section2 = contentSectionTemplate('spot2', 'assets/images/product-shots/rein/rein-top.png', 'rein_content_title_2',
+                "rein_content_desc_2", ContentAlignment.RIGHT);
+
+            const section3 = contentSectionTemplate('spot3', 'assets/images/product-shots/rein/rein-back-panel.png', 'rein_content_title_3',
+                "rein_content_desc_3", ContentAlignment.LEFT);
+
+            const section4 = contentSectionTemplate('spot4', 'assets/images/product-shots/rein/rein-bottom.png', 'rein_content_title_4',
+                "rein_content_desc_4", ContentAlignment.RIGHT);
+
+            const section5 = contentSectionTemplate('spot5', 'assets/images/product-shots/common/temp-and-level-sensors.png', 'rein_content_title_5',
+                "rein_content_desc_5", ContentAlignment.LEFT);
+
+            const section6 = contentSectionTemplate('spot6', 'assets/images/product-shots/common/wifi-relay.png', 'rein_content_title_6',
+                "rein_content_desc_6", ContentAlignment.RIGHT);
+
+            const section7 = contentSectionTemplate('spot7', 'assets/images/product-shots/common/temperature-sensor.png', 'rein_content_title_7',
+                "rein_content_desc_7", ContentAlignment.LEFT);
+
+            const section8 = contentSectionTemplate('spot8', 'assets/images/product-shots/common/optical-sensor.png', 'rein_content_title_8',
+                "rein_content_desc_8", ContentAlignment.RIGHT);
+
+            const section9 = contentSectionTemplate('spot9', 'assets/images/product-shots/common/pumps.png', 'rein_content_title_9',
+                "rein_content_desc_9", ContentAlignment.LEFT);
+
+            // const section10 = contentSectionTemplate('spot10', 'assets/images/product-shots/common/doser-large.png', 'rein_content_title_10', 'rein_content_desc_10', ContentAlignment.RIGHT);
+            // const section11 = contentSectionTemplate('spot11', 'assets/images/product-shots/common/doser-small.webp', 'rein_content_title_11', 'rein_content_desc_11', ContentAlignment.LEFT);
+
+            const section12 = contentSectionTemplate('spot12', 'assets/images/product-shots/rein/rein-side-big-pump-with-cover.png', 'rein_content_title_12', 'rein_content_desc_12', ContentAlignment.RIGHT);
+
+            const section13 = contentSectionTemplate('spot13', 'assets/images/product-shots/rein/rein-side-small-pump-with-cover.png', 'rein_content_title_13', 'rein_content_desc_13', ContentAlignment.LEFT);
+
+            const section14 = contentSectionTemplate('spot14', 'assets/images/product-shots/rein/rein-wiring-setup.png', 'rein_content_title_14', 'rein_content_desc_14', ContentAlignment.RIGHT);
+
+
+            // Insert the generated templates into your HTML file
+            const container = document.querySelector('#contentContainer');
+            container.innerHTML = section1 + section2 + section3 + section4 +
+                section5 + section6 + section7 + section8 + section9 + 
+                //section10 + section11 + 
+                section12 + section13 + section14;
+
+        });
+    </script>
+</head>
+
+<body class="background">
+    <div id="headerTemplate"></div>
+    <div id="product-header"></div>
+
+    <div class="container-lg features ">
+        <h3 id="product_body_title_1" class="middleTitle text-center">See REIN in Action!</h2>
+            <br />
+            <iframe class="youtubeVideo" src="https://www.youtube.com/embed/eQZ7x8GmODw" allowfullscreen>
+            </iframe>
+            <br />
+            <br />
+            <h3 id="product_body_title_2" class="middleTitle text-center">Slick Design and Robust Care!</h3>
+
+            <div id="spot1" class="order-xs-1 order-sm-1 order-md-2 order-lg-2">
+                <img class="shape_ss" src="assets/images/product-shots/rein/scene.png">
+            </div>
+            </br>
+            </br>
+            <h3 id="product_body_title_3" class="middleTitle text-center">See What is Included...</h3>
+            <div id="spot1" class="order-xs-1 order-sm-1 order-md-2 order-lg-2">
+                <img class="shape_ss" src="assets/images/product-shots/rein/full.png">
+            </div>
+            </br>
+            </br>
+            <h3 id="product_body_title_4" class="middleTitle text-center">Discover Every Detail</h3>
+            <div id="contentContainer"></div>
+            <div id="footerTemplate"></div>
+
+            <!-- IMPORTANT: LOAD HEADER AND FOOTER -->
+
+            <script src="js/product-template.js"></script>
+</body>
+
+</html>

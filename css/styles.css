@@ -1,6 +1,33 @@
 .grecaptcha-badge {
     visibility: hidden;
 }
+.floating-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    z-index: 50;
+}
+
+.floating-bar .btn-buy {
+    font-size: 18px;
+    padding: 8px 20px;
+    background-color: #78BDD5;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: Nunito-Light, sans-serif;
+}
+
+.floating-bar .btn-buy:hover {
+    background-color: #78BDD5;
+    text-decoration: none;
+}
 
 .flex-container {
     display: flex;
@@ -21,6 +48,17 @@
     background-color: #f0fbff !important;
     border-radius: 4%;
     margin: 10px;
+}
+.flex-items-product-view {
+    display: block;
+    flex-grow: 1; /* Updated to fill the entire width */
+    flex-shrink: 1;
+    flex-basis: auto;
+    align-self: flex-start;
+    order: 0;
+    background-color: #f0fbff !important;
+    border-radius: 4%;
+    /* margin: 10px; Removed to ensure full width */
 }
 
 .flex-items-mobile {
@@ -322,7 +360,7 @@ div#spot5 {
 
 .mainDescription {
     line-height: 2.8rem;
-    color: white;
+    color: rgb(20, 19, 19);
     font-family: Nunito-Light, sans-serif;
     font-size: 2rem;
 }
@@ -795,6 +833,9 @@ table.GeneratedTable th {
     padding: 5px;
     text-align: center;
 }
+table.GeneratedTable tr:nth-child(n+3) td, table.GeneratedTable tr:nth-child(n+3) th {
+    border-top: 1px solid black;
+}
 
 #submitButton {
     font-size: 2rem;
@@ -870,12 +911,12 @@ table.GeneratedTable th {
 
 .pricing-table__title {
     margin: 0;
-    font-size: 2em;
+    font-size: 1em;
     text-transform: capitalize;
     text-align: center;
     font-weight: bold;
     color: #78BDD5;
-    background: -webkit-linear-gradient(#EBFAFF, #78BDD5);
+    background: -webkit-linear-gradient(#89cbe2, #78BDD5);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -898,7 +939,7 @@ table.GeneratedTable th {
 }
 
 .pricing-table__price {
-    color: var(--pricing-table-color);
+    color: #538393;
     font-size: 1.8em;
     margin: 1em auto 0;
     font-weight: bold;
@@ -1219,6 +1260,10 @@ input[type="checkbox"] {
     color: black;
 }
 
+.productLink:hover {
+    text-decoration:#78BDD5 underline 2px;
+}
+
 #privacyPolicyFrame {
     border-style: none;
     width: 100%;
@@ -1230,3 +1275,30 @@ input[type="checkbox"] {
     opacity: 0 !important;
     pointer-events: none;
 } */
+
+.checkmark {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    -ms-transform: rotate(45deg); /* IE 9 */
+    -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
+    transform: rotate(45deg);
+  }
+  
+.checkmark_stem {
+position: absolute;
+width: 3px;
+height: 9px;
+background-color: #ccc;
+left: 11px;
+top: 6px;
+}
+  
+.checkmark_kick {
+position: absolute;
+width: 3px;
+height: 3px;
+background-color: #ccc;
+left: 8px;
+top: 12px;
+}

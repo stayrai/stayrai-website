@@ -201,6 +201,10 @@
          removeCookie(self.props.cookieName)
          showDialog(currentLanguage)
      }
+
+     self.resetWithoutDialog = function (currentLanguage) {
+        removeCookie(self.props.cookieName)
+    }
  
      self.trackingAllowed = function () {
          return getCookie(self.props.cookieName) === "true"
