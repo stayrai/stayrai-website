@@ -833,6 +833,9 @@ table.GeneratedTable th {
     padding: 5px;
     text-align: center;
 }
+table.GeneratedTable tr:nth-child(n+3) td, table.GeneratedTable tr:nth-child(n+3) th {
+    border-top: 1px solid black;
+}
 
 #submitButton {
     font-size: 2rem;
@@ -908,7 +911,7 @@ table.GeneratedTable th {
 
 .pricing-table__title {
     margin: 0;
-    font-size: 2em;
+    font-size: 1em;
     text-transform: capitalize;
     text-align: center;
     font-weight: bold;

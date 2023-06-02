@@ -28,7 +28,7 @@ const stringTranslations = {
     "summary_4": { "en-US": "Comes in three variations that fit your needs", "de-DE": "Erhältlich in drei Variationen, die deinen Anforderungen entsprechen" },
     "summary_5": { "en-US": "User-friendly app for Android and iOS devices", "de-DE": "Benutzerfreundliche App für Android- und iOS-Geräte" },
 
-    "features_title": { "en-US": "Buy \"Rein\" now and secure a 25% discount", "de-DE": "Jetzt \"Rein\" kaufen und 25% Rabatt sichern" },
+    "features_title": { "en-US": "Order on Kickstarter now and secure a 50% discount", "de-DE": "Bestell jetzt auf Kickstarter und sichere dir einen Rabatt von 50%" },
     "features_subtitle": { "en-US": "Wherever you are, we will deliver to your doorstep!", "de-DE": "Wo auch immer du bist, wir liefern bis vor deine Haustür!" },
 
     "features_lite_subtitle": { "en-US": "FOR MINIMALISTS", "de-DE": "FÜR MINIMALISTEN" },
@@ -36,10 +36,12 @@ const stringTranslations = {
     "features_lite_2": { "en-US": "App Support & Notifications", "de-DE": "App-Support" },
     "features_lite_3": { "en-US": "WiFi Hotspot & Repeater", "de-DE": "WLAN-Hotspot & Repeater" },
     "features_lite_4": { "en-US": "Automatic Top-Off (ATO)", "de-DE": "Automatisches Auffüllen (ATO)" },
-    "features_lite_5": { "en-US": "2 Water Pumps", "de-DE": "2 Wasserpumpen" },
-    "features_lite_6": { "en-US": "2 Temperature Sensors", "de-DE": "2 Temperatursensoren" },
-    "features_lite_7": { "en-US": "3 Smart Power Plugs", "de-DE": "3 intelligente Netzstecker" },
-    "features_lite_reserve": { "en-US": "Buy now", "de-DE": "Jetzt kaufen" },
+    "features_lite_5": { "en-US": "Smart Water Pumps", "de-DE": "Smart Wasserpumpen" },
+    "features_lite_6": { "en-US": "Temperature Sensors", "de-DE": "Temperatursensoren" },
+    "features_lite_7": { "en-US": "Smart Power Plugs", "de-DE": "Smart Netzstecker" },
+    
+
+    "features_lite_reserve": { "en-US": "Order Now on Kickstarter", "de-DE": "Jetzt auf Kickstarter bestellen" },
     "features_lite_learnmore": { "en-US": "Learn More", "de-DE": "Mehr Infos" },
 
     "features_rein_subtitle": { "en-US": "FOR HOBBYISTS", "de-DE": "FÜR HOBBYISTEN" },
@@ -47,9 +49,10 @@ const stringTranslations = {
     "features_rein_2": { "en-US": "App Support & Notifications", "de-DE": "App-Support" },
     "features_rein_3": { "en-US": "WiFi Hotspot & Repeater", "de-DE": "WLAN-Hotspot & Repeater" },
     "features_rein_4": { "en-US": "Automatic Top-Off (ATO)", "de-DE": "Automatisches Auffüllen (ATO)" },
-    "features_rein_5": { "en-US": "2 Dosing Pumps", "de-DE": "2 Dosierpumpen" },
+    "features_rein_5": { "en-US": "Dosing Pumps", "de-DE": "Dosierpumpen" },
     "features_rein_6": { "en-US": "2 Temperature Sensors", "de-DE": "2 Temperatursensoren" },
     "features_rein_7": { "en-US": "3 Smart Power Plugs", "de-DE": "3 intelligente Netzstecker" },
+    "features_rein_8": { "en-US": "AI Support", "de-DE": "KI Supporte" },
     "features_rein_reserve": { "en-US": "Buy now", "de-DE": "Jetzt kaufen" },
     "features_rein_learnmore": { "en-US": "Learn More", "de-DE": "Mehr Infos" },
 
@@ -68,7 +71,7 @@ const stringTranslations = {
     "features_boese_subtitle": { "en-US": "FOR FISH FREAKS", "de-DE": "FÜR FISCHFREAKS" },
     "features_boese_1": { "en-US": "Everything from Einhorn", "de-DE": "Alles von Einhorn" },
     "features_boese_2": { "en-US": "Camera Monitoring", "de-DE": "Kameraüberwachung" },
-    "features_boese_3": { "en-US": "pH and Redox Monitoring", "de-DE": "pH und Redox-Überwachung" },
+    "features_boese_3": { "en-US": "Redox Monitoring", "de-DE": "Redox-Überwachung" },
     "features_boese_4": { "en-US": "Salinity Monitoring", "de-DE": "Überwachung des Salzgehalts" },
     "features_boese_5": { "en-US": "4 Dosing Pumps", "de-DE": "4 Dosierpumpen" },
     "features_boese_6": { "en-US": "4 Temperature Sensors", "de-DE": "4 Temperatursensoren" },
@@ -83,8 +86,7 @@ const stringTranslations = {
     "features_einhornboese_6": { "en-US": "Up to 4 Temperature Sensors", "de-DE": "Bis zu 4 Temperatursensoren" },
     "features_einhornboese_7": { "en-US": "Up to 10 Smart Power Plugs", "de-DE": "Bis zu 10 intelligente Netzstecker" },
     "features_einhornboese_reserve": { "en-US": "Coming Soon", "de-DE": "Demnächst verfügbar" },
-
-
+    "pricing-table__price":{"en-US": "Price", "de-DE": "Preis" },
     "einhornPriceBefore": { "en-US": "Coming", "de-DE": "Demnächst" },
     "einhornPriceAfter": { "en-US": "Soon", "de-DE": "verfügbar" },
     "boesePriceBefore": { "en-US": "Coming", "de-DE": "Demnächst" },
@@ -108,7 +110,7 @@ const stringTranslations = {
         "de-DE": "Begrenztes Angebot für StayrAI Rein Gerät, \"first-come-first-serve\" basiert. Bestellungen so schnell wie möglich aufgeben für rechtzeitige Lieferung, geschätzte Versandzeit von 120 Tagen. 100-tägige Geld-zurück-Garantie für die erste Charge von Geräten."
     },
 
-    "reserve_unit_title": { "en-US": "Sold out? Reserve your unit now", "de-DE": "Ausverkauft? Reserviere jetzt deine Einheit" },
+    "reserve_unit_title": { "en-US": "Subscribe to mailing list", "de-DE": "Abonniere unseren Newsletter" },
     "reserve_unit_subtitle": {
         "en-US": "We will contact you once StayrAI is available again!",
         "de-DE": "Wir werden dich kontaktieren, sobald StayrAI wieder verfügbar ist!"
@@ -196,6 +198,8 @@ const stringTranslations = {
     "lite_content_title_7": {"en-US": "Durable Temperature Sensors 🌡️", "de-DE": "Die besten Temperatursensoren auf dem Markt 🌡️"},
     "lite_content_title_8": {"en-US": "Reliable Optical Sensors 🔍", "de-DE": "Robuste und zuverlässige optische Sensoren 🔍"},
     "lite_content_title_9": {"en-US": "Two High-Quality Water Pumps 💦", "de-DE": "Zwei hochwertige Wasser-Pumpen 💦"},
+    "lite_content_title_10": {"en-US": "See how each component is interconnected 🧩", "de-DE": "Entdecke die Verbindungen der Komponenten 🧩"},
+
 
     "lite_content_desc_1": {"en-US": "With dimensions of 138mm x 79mm x 40mm, StayrAI Lite is ideal for all aquarium sizes. Its compact design ensures seamless integration in any setup.", "de-DE": "Mit den Abmessungen 138mm x 79mm x 40mm ist StayrAI Lite ideal für alle Aquariengrößen geeignet. Das kompakte Design sorgt für nahtlose Integration in jeder Einrichtung."},
     "lite_content_desc_2": {"en-US": "The dual LED 'eyes' clearly indicate the device's status, ensuring you're always in the loop about your aquarium's status.", "de-DE": "Die beiden LEDs zeigen deutlich den Status des Geräts an und sorgen dafür, dass du immer auf dem neuesten Stand bist, was das Wohlbefinden deines Aquariums betrifft."},
@@ -206,7 +210,7 @@ const stringTranslations = {
     "lite_content_desc_7": {"en-US": "Our sensors are designed to withstand extreme conditions, with a temperature range of -55°C to 125°C (equivalent to -67°F to +257°F) and an accuracy of ±0.5°C.", "de-DE": "Unsere Sensoren sind für extreme Bedingungen ausgelegt und verfügen über einen Temperaturbereich von -55°C bis 125°C sowie eine Genauigkeit von ±0,5°C."},
     "lite_content_desc_8": {"en-US": "The optical sensors come equipped with magnetic holders, providing the flexibility to mount them anywhere in your aquarium or reservoir.", "de-DE": "Die optischen Sensoren sind mit magnetischen Haltern ausgestattet und bieten die Flexibilität, sie überall in deinem Aquarium oder Reservoir zu befestigen."},
     "lite_content_desc_9": {"en-US": "Enclosed water pumps come equipped with water shortage and reverse flow protection, have a maximum height of 2m, and come with 150cm cables and transparent 1.5m long tubes.", "de-DE": "Geschlossene Wasser-Pumpen von StayrAI Lite sind mit Wasser-Knappheits- und Rückflussschutz ausgestattet, haben eine maximale Höhe von 2 m und werden mit 150 cm Kabeln und transparenten 1,5 m langen Schläuchen geliefert."},
-
+    "lite_content_desc_10": {"en-US": "StayrAI Lite provides a flexible setup with dual water pumps, temperature sensors, and optical water level sensors. Whether you prefer manual or automated filling of the reservoir, StayrAI's smart power strip allows you to control heaters, coolers, and pumps for water changes, making it a convenient and efficient system ", "de-DE": "StayrAI Lite bietet eine flexible Konfiguration mit zwei Wasserpumpen, Temperatursensoren und optischen Wasserspiegelsensoren. Ob du die Reservoirbefüllung manuell oder automatisch bevorzugst, mit StayrAI's intelligenter Steckleiste kannst du Heizungen, Kühler und Pumpen für Wasserwechsel steuern, was das System bequem und effizient macht."},
 
     "rein_content_title_1": {"en-US": "One Size Fits All 🐠", "de-DE": "Eine Größe passt für alle 🐠"},
     "rein_content_title_2": {"en-US": "LEDs Keep You Informed 🚦", "de-DE": "LEDs halten dich auf dem Laufenden 🚦"},
@@ -221,6 +225,7 @@ const stringTranslations = {
     "rein_content_title_11": {"en-US": "Japan-Made 🇯🇵 High Quality Drop-Precise 💧 Dosing Pump", "de-DE": "Japan-Made 🇯🇵 High Quality Drop-Precise 💧 Dosing Pump"},
     "rein_content_title_12": {"en-US": "Japan-Made 🇯🇵 High Quality & Speed Dosing Pump", "de-DE": "Japan-made 🇯🇵 High Quality+Speed Dosing Pump"},
     "rein_content_title_13": {"en-US": "Japan-Made 🇯🇵 High Quality Drop-Precise 💧 Dosing Pump", "de-DE": "Japan-Made 🇯🇵 High Quality Drop-Precise 💧 Dosing Pump"},
+    "rein_content_title_14": {"en-US": "See how each component is interconnected 🧩", "de-DE": "Entdecke die Verbindungen der Komponenten 🧩"},
 
 
     "rein_content_desc_1": {"en-US": "Boasting two powerful pumps and a compact size of 200mm x 105mm x 70mm, StayrAI Rein is ideal for all aquarium sizes.", "de-DE": "Mit zwei leistungsstarken Pumpen und ein kompaktes Design von 200mm x 105mm x 70mm ist StayrAI Lite ideal für alle Aquariengrößen geeignet."},
@@ -236,4 +241,5 @@ const stringTranslations = {
     "rein_content_desc_11": {"en-US": "The compact precise doser comes with 3mm/5mm (inner/outer) diameter tubes able to dose liquids drop precise. It is ideal for any dosing needs particularly super precise low amounts.", "de-DE": "The compact precise doser comes with 3mm/5mm (inner/outer) diameter tubes able to dose liquids drop precise. It is ideal for any dosing needs particularly super precise low amounts."},
     "rein_content_desc_12": {"en-US": "The high-flow dosing (peristaltic) pump comes with 4.8mm (3/16”) tubes able to dose up to 500mL per minute with an incredible precision and exteremly low noise. It is ideal for higher amounts of dosing at higher speed and frequencies.", "de-DE": "The high-flow dosing (peristaltic) pump comes with 4.8mm (3/16”) tubes able to dose up to 500mL per minute with an incredible precision and exteremly low noise. It is ideal for higher amounts of dosing at higher speed and frequencies."},
     "rein_content_desc_13": {"en-US": "The compact precise doser comes with 3mm/5mm (inner/outer) diameter tubes able to dose liquids drop precise. It is ideal for any dosing needs particularly super precise low amounts.", "de-DE": "The compact precise doser comes with 3mm/5mm (inner/outer) diameter tubes able to dose liquids drop precise. It is ideal for any dosing needs particularly super precise low amounts."},
+    "rein_content_desc_14": {"en-US": "StayrAI Rein is a robust system with dual dosing and water pumps, temperature and optical water level sensors. It provides flexible dosing, precise monitoring, and options for manual or automated reservoir filling. StayrAI Rein ensures efficient control of heaters, coolers, and pumps, supporting eco-friendly water usage.", "de-DE": "Robustes System mit zwei Dosier- und Wasserpumpen, Temperatur- und optischen Wasserspiegelsensoren. Flexibles Dosieren, präzise Überwachung, manuelle/automatische Reservoirbefüllung. Effiziente Steuerung von Heizungen, Kühlern, Pumpen; umweltfreundliche Wassernutzung."},
 }

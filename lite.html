@@ -149,7 +149,7 @@
                 'product-lite-title',
                 'product-lite-desc',
                 'header_button',
-                'https://buy.stripe.com/eVacO4ai85GocEwdQT'
+                'https://www.kickstarter.com/projects/stayrai/696949184/'
             );
             document.querySelector('#product-header').innerHTML = headerHtml;
             const section1 = contentSectionTemplate('spot1', 'assets/images/product-shots/lite/lite-main.png', 'lite_content_title_1',
@@ -179,9 +179,12 @@
             const section9 = contentSectionTemplate('spot9', 'assets/images/product-shots/common/pumps.png', 'lite_content_title_9',
                 "lite_content_desc_9", ContentAlignment.LEFT);
 
+            const section10 = contentSectionTemplate('spot10', 'assets/images/product-shots/lite/lite-wiring-setup.png', 'lite_content_title_10',
+                "lite_content_desc_10", ContentAlignment.RIGHT);
+
             // Insert the generated templates into your HTML file
             const container = document.querySelector('#contentContainer');
-            container.innerHTML = section1 + section2 + section3 + section4 + section5 + section6 + section7 + section8 + section9;
+            container.innerHTML = section1 + section2 + section3 + section4 + section5 + section6 + section7 + section8 + section9+section10;
 
         });
     </script>

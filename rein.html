@@ -150,7 +150,7 @@
                 'product-rein-title',
                 'product-rein-desc',
                 'header_button',
-                'https://buy.stripe.com/00g8xO2PG2uc7kcdQU'
+                'https://www.kickstarter.com/projects/stayrai/696949184/'
             );
 
             document.querySelector('#product-header').innerHTML = headerHtml;
@@ -189,12 +189,15 @@
 
             const section13 = contentSectionTemplate('spot13', 'assets/images/product-shots/rein/rein-side-small-pump-with-cover.png', 'rein_content_title_13', 'rein_content_desc_13', ContentAlignment.LEFT);
 
+            const section14 = contentSectionTemplate('spot14', 'assets/images/product-shots/rein/rein-wiring-setup.png', 'rein_content_title_14', 'rein_content_desc_14', ContentAlignment.RIGHT);
+
+
             // Insert the generated templates into your HTML file
             const container = document.querySelector('#contentContainer');
             container.innerHTML = section1 + section2 + section3 + section4 +
                 section5 + section6 + section7 + section8 + section9 + 
                 //section10 + section11 + 
-                section12 + section13;
+                section12 + section13 + section14;
 
         });
     </script>
