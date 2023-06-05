@@ -501,7 +501,7 @@
                     </tr>
                     <tr>
                         <td class="pricing-table__feature"></td>
-                        <td colspan="2" id="features_lite_learnmore" class="pricing-table__feature">
+                        <td colspan="2" class="pricing-table__feature">
                             <p class="text-center">
                                 <a id="features_lite_reserve" data-name="Lite"
                                     class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
@@ -513,11 +513,11 @@
                     </tr>
                     <tr>
                         <td class="pricing-table__feature"></td>
-                        <td id="features_lite_learnmore" class="pricing-table__feature"><a class="productLink"
-                                href="lite.html">Learn More</a></td>
-                        <td id="features_lite_learnmore" class="pricing-table__feature"><a class="productLink"
-                                href="rein.html">Learn More</a></td>
-                        <td id="features_einhorn_reserve" class="pricing-table__feature">Coming Soon!</td>
+                        <td class="pricing-table__feature"><a class="productLink"
+                                href="lite.html"><p id="features_lite_learnmore">Learn More</p></a></td>
+                        <td  class="pricing-table__feature"><a class="productLink"
+                                href="rein.html"><p id="features_rein_learnmore">Learn More</p></a></td>
+                        <td id="features_einhorn_reserve" class="pricing-table__feature"></td>
                     </tr>
 
                 </table>
@@ -1015,7 +1015,7 @@
                         document.getElementById("imprintText").innerHTML = imprintText[sessionStorage.getItem("language")];
                         document.getElementById("termsConditionsText").innerHTML = termsConditionsText[sessionStorage.getItem("language")];
                         document.getElementById("returnPolicyText").innerHTML = returnPolicyText[sessionStorage.getItem("language")];
-                        document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
+                        // document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
                     </script>
 
 
