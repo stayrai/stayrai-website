@@ -57,7 +57,7 @@ const stringTranslations = {
     "features_rein_learnmore": { "en-US": "Learn More", "de-DE": "Mehr Infos" },
 
     "features_einhorn_subtitle": { "en-US": "FOR ENTHUSIASTS", "de-DE": "FÜR ENTHUSIASTEN" },
-    "features_einhorn_boese_subtitle": { "en-US": "FOR ENTHUSIASTS/FISH FREAKS", "de-DE": "FÜR ENTHUSIASTEN/FISCHFREAKS" },
+    "features_einhorn_boese_subtitle": { "en-US": "FOR ENTHUSIASTS", "de-DE": "FÜR ENTHUSIASTEN" },
 
     "features_einhorn_1": { "en-US": "Everything from Rein", "de-DE": "Alles von Rein" },
     "features_einhorn_2": { "en-US": "Cloud Access", "de-DE": "Cloud-Zugriff" },

@@ -1,6 +1,7 @@
 .grecaptcha-badge {
     visibility: hidden;
 }
+
 .floating-bar {
     position: fixed;
     bottom: 0;
@@ -49,9 +50,11 @@
     border-radius: 4%;
     margin: 10px;
 }
+
 .flex-items-product-view {
     display: block;
-    flex-grow: 1; /* Updated to fill the entire width */
+    flex-grow: 1;
+    /* Updated to fill the entire width */
     flex-shrink: 1;
     flex-basis: auto;
     align-self: flex-start;
@@ -833,7 +836,9 @@ table.GeneratedTable th {
     padding: 5px;
     text-align: center;
 }
-table.GeneratedTable tr:nth-child(n+3) td, table.GeneratedTable tr:nth-child(n+3) th {
+
+table.GeneratedTable tr:nth-child(n+3) td,
+table.GeneratedTable tr:nth-child(n+3) th {
     border-top: 1px solid black;
 }
 
@@ -909,6 +914,30 @@ table.GeneratedTable tr:nth-child(n+3) td, table.GeneratedTable tr:nth-child(n+3
     max-height: 180px;
 }
 
+.pricing-table__tagline {
+    margin: 0;
+    font-size: small;
+    color: #000;
+    text-align: center;
+    font-family: Nunito-Light, sans-serif;
+}
+
+/* This media query will apply to devices with max-width of 600px */
+@media (max-width: 768px) {
+    .pricing-table__img {
+        max-height: 65px;
+        /* In case the images are not square, you may need to add this to maintain aspect ratio */
+        object-fit: cover;
+    }
+    .pricing-table__tagline  {
+        font-size: xx-small;
+    }
+    .pricing-table__feature {
+        font-size: 10px;
+    }
+
+}
+
 .pricing-table__title {
     margin: 0;
     font-size: 1em;
@@ -930,13 +959,9 @@ table.GeneratedTable tr:nth-child(n+3) td, table.GeneratedTable tr:nth-child(n+3
     font-family: Nunito-Light, sans-serif;
 }
 
-.pricing-table__tagline {
-    margin: 0;
-    font-size: medium;
-    color: #000;
-    text-align: center;
-    font-family: Nunito-Light, sans-serif;
-}
+
+
+ 
 
 .pricing-table__price {
     color: #538393;
@@ -1011,7 +1036,7 @@ table.GeneratedTable tr:nth-child(n+3) td, table.GeneratedTable tr:nth-child(n+3
 .pricing-table__button {
     font-family: Nunito-Light, sans-serif;
     font-size: 2rem;
-    padding: 6px 20px;    
+    padding: 6px 20px;
 }
 
 .pricing-table__button_flashing {
@@ -1030,15 +1055,17 @@ table.GeneratedTable tr:nth-child(n+3) td, table.GeneratedTable tr:nth-child(n+3
 }
 
 @keyframes pulse {
-  0% {
-    background-color: #78BDD5;
-  }
-  50% {
-    background-color: #000000;
-  }
-  100% {
-    background-color: #78BDD5;
-  }
+    0% {
+        background-color: #78BDD5;
+    }
+
+    50% {
+        background-color: #000000;
+    }
+
+    100% {
+        background-color: #78BDD5;
+    }
 }
 
 .pricing-table__checkbox {
@@ -1261,7 +1288,7 @@ input[type="checkbox"] {
 }
 
 .productLink:hover {
-    text-decoration:#78BDD5 underline 2px;
+    text-decoration: #78BDD5 underline 2px;
 }
 
 #privacyPolicyFrame {
@@ -1280,25 +1307,27 @@ input[type="checkbox"] {
     display: inline-block;
     width: 22px;
     height: 22px;
-    -ms-transform: rotate(45deg); /* IE 9 */
-    -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
+    -ms-transform: rotate(45deg);
+    /* IE 9 */
+    -webkit-transform: rotate(45deg);
+    /* Chrome, Safari, Opera */
     transform: rotate(45deg);
-  }
-  
-.checkmark_stem {
-position: absolute;
-width: 3px;
-height: 9px;
-background-color: #ccc;
-left: 11px;
-top: 6px;
 }
-  
+
+.checkmark_stem {
+    position: absolute;
+    width: 3px;
+    height: 9px;
+    background-color: #ccc;
+    left: 11px;
+    top: 6px;
+}
+
 .checkmark_kick {
-position: absolute;
-width: 3px;
-height: 3px;
-background-color: #ccc;
-left: 8px;
-top: 12px;
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background-color: #ccc;
+    left: 8px;
+    top: 12px;
 }
