@@ -86,7 +86,7 @@ const stringTranslations = {
     "features_einhornboese_6": { "en-US": "Up to 4 Temperature Sensors", "de-DE": "Bis zu 4 Temperatursensoren" },
     "features_einhornboese_7": { "en-US": "Up to 10 Smart Power Plugs", "de-DE": "Bis zu 10 intelligente Netzstecker" },
     "features_einhornboese_reserve": { "en-US": "Coming Soon", "de-DE": "Demnächst verfügbar" },
-    "pricing-table__price":{"en-US": "Price", "de-DE": "Preis" },
+    "pricing-table__price":{"en-US": "Starting price", "de-DE": "Startpreis" },
     "einhornPriceBefore": { "en-US": "Coming", "de-DE": "Demnächst" },
     "einhornPriceAfter": { "en-US": "Soon", "de-DE": "verfügbar" },
     "boesePriceBefore": { "en-US": "Coming", "de-DE": "Demnächst" },
