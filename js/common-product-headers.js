@@ -51,7 +51,7 @@ function headerTemplate(titleID, descriptionID, buttonID, buttonLink) {
           </div>
           <div class="downloadBtns">
             <a id="${buttonID}" class="btn btn-info btn-lg" href="${buttonLink}">
-              ${buttonID}</a>
+              ${stringTranslations[buttonID]['en-US']}</a>
           </div>
         </div>
       </div>
