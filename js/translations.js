@@ -6,6 +6,7 @@ const stringTranslations = {
     },
     "header_button": { "en-US": "Buy Now", "de-DE": "Jetzt Kaufen" },
     "body_title": { "en-US": "Why do you need StayrAI?", "de-DE": "Warum brauchst du StayrAI?" },
+    "body_subtitle": {"en-US": "As seen on", "de-DE": "Wie dargestellt auf"},
     "body_1_title": { "en-US": "Hate water changes?", "de-DE": "Hasst du Wasserwechsel?" },
     "body_1_desc": { "en-US": "Let StayrAI automatically change it for you whenever you want!", "de-DE": "Lass StayrAI es automatisch für dich ändern, wann immer du willst!" },
     "body_2_title": { "en-US": "Worried about your fish tank while travelling?", "de-DE": "Mach dich sich auf Reisen Sorgen um dein Aquarium?" },
