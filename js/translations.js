@@ -20,7 +20,7 @@ const stringTranslations = {
         "en-US": "StayrAI constantly keeps your tank's temperature, chemistry, lights, and water levels in a perfect condition for your pets.",
         "de-DE": "StayrAI hält die Temperatur, Chemie, Beleuchtung und den Wasserstand deines Aquariums ständig in einem perfekten Zustand für deine Haustiere."
     },
-
+    "as_seen_on":{"en-US": "As Seen On:", "de-DE": "Gesehen bei:"},
     "summary_title": { "en-US": "StayrAI is here for you!", "de-DE": "StayrAI ist für dich da!" },
     "summary_1": { "en-US": "Super slick design", "de-DE": "Super schickes Design" },
     "summary_2": { "en-US": "Best hardware in the market", "de-DE": "Beste Hardware auf dem Markt" },
@@ -28,7 +28,7 @@ const stringTranslations = {
     "summary_4": { "en-US": "Comes in three variations that fit your needs", "de-DE": "Erhältlich in drei Variationen, die deinen Anforderungen entsprechen" },
     "summary_5": { "en-US": "User-friendly app for Android and iOS devices", "de-DE": "Benutzerfreundliche App für Android- und iOS-Geräte" },
 
-    "features_title": { "en-US": "Order on Kickstarter now and secure a 50% discount", "de-DE": "Bestell jetzt auf Kickstarter und sichere dir einen Rabatt von 50%" },
+    "features_title": { "en-US": "Preorder now and secure a 50% discount", "de-DE": "Bestell jetzt und sichere dir einen Rabatt von 50%" },
     "features_subtitle": { "en-US": "Wherever you are, we will deliver to your doorstep!", "de-DE": "Wo auch immer du bist, wir liefern bis vor deine Haustür!" },
 
     "features_lite_subtitle": { "en-US": "FOR MINIMALISTS", "de-DE": "FÜR MINIMALISTEN" },
@@ -41,7 +41,7 @@ const stringTranslations = {
     "features_lite_7": { "en-US": "Smart Power Plugs", "de-DE": "Smart Netzstecker" },
     
 
-    "features_lite_reserve": { "en-US": "Order Now on Kickstarter", "de-DE": "Jetzt auf Kickstarter bestellen" },
+    "features_lite_reserve": { "en-US": "Preorder Now", "de-DE": "Jetzt bestellen" },
     "features_lite_learnmore": { "en-US": "Learn More", "de-DE": "Mehr Infos" },
 
     "features_rein_subtitle": { "en-US": "FOR HOBBYISTS", "de-DE": "FÜR HOBBYISTEN" },
@@ -122,7 +122,7 @@ const stringTranslations = {
     "submitButton": { "en-US": "Let me Know", "de-DE": "Gib mir Bescheid" },
 
     "our_team_title": { "en-US": "Our team", "de-DE": "Unser Team" },
-    "our_team_cofounder_1": { "en-US": "Co-Founder", "de-DE": "Mitgründer" },
+    "our_team_cofounder_1": { "en-US": "Founder | CEO", "de-DE": "Gründer | CEO" },
     "our_team_cofounder_2": { "en-US": "Co-Founder", "de-DE": "Mitgründer" },
 
     "made_with_love": {
