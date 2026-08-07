@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/stayrai-website/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="stayrai_app">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>stayrai_app</title>
+  <link rel="manifest" href="manifest.json">
+
+  <script>
+    // The value below is injected by flutter build, do not touch.
+    const serviceWorkerVersion = "142507867" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */;
+  </script>
+  <!-- This script adds the flutter initialization JS code -->
+  <script src="flutter.js" defer></script>
+
+  <!--
+    Firebase is initialized by the Dart side via
+    `Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)`
+    in lib/main.dart. The firebase_core_web package loads the JS SDK
+    on demand. An earlier index.html block did its own
+    `initializeApp(firebaseConfig)` against firebasejs 10.13.1 here,
+    which (a) loaded an extra SDK version unused by the Flutter app,
+    (b) left orphan `auth`/`db`/`analytics` globals, and (c) created
+    a second [DEFAULT] app that conflicted with the Dart-side init.
+    Do NOT add any firebase JS init here.
+  -->
+</head>
+<body>
+  <script>
+    window.addEventListener('load', function(ev) {
+      // Download main.dart.js using Flutter's built-in loader
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,  // Use version management if needed
+        }
+      }).then(function(engineInitializer) {
+        return engineInitializer.initializeEngine();
+      }).then(function(appRunner) {
+        return appRunner.runApp();
+      });
+    });
+  </script>
+</body>
+</html>

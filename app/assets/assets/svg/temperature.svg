@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="74" height="74" viewBox="0 0 74 74">
+  <g id="Group_1230" data-name="Group 1230" transform="translate(-61 -185)">
+    <circle id="Ellipse_8" data-name="Ellipse 8" cx="37" cy="37" r="37" transform="translate(61 185)" fill="#f9e9e8" opacity="0.5"/>
+    <g id="thermometer" transform="translate(90 205)">
+      <path id="Path_2873" data-name="Path 2873" d="M21.614,22.111V6.871a3.871,3.871,0,1,0-7.742,0v15.24a7.742,7.742,0,1,0,7.742,0Z" transform="translate(-10 -3)" fill="none" stroke="#e96f67" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+      <ellipse id="Ellipse_1063" data-name="Ellipse 1063" cx="3.67" cy="3.932" rx="3.67" ry="3.932" transform="translate(4.073 22.018)" fill="none" stroke="#e96f67" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+      <line id="Line_30" data-name="Line 30" y2="8.912" transform="translate(7.742 13.106)" fill="none" stroke="#e96f67" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

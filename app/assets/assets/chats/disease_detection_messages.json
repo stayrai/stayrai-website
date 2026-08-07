@@ -1,0 +1,50 @@
+[
+    {
+        "author": {
+            "firstName": "Stayrai",
+            "id": "e52552f4-835d-4dbe-ba77-b076e659774d",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0791/8793/5579/files/logo-square.png?v=1707131944"
+        },
+        "createdAt": 1655648402000,
+        "id": "4e048753-2d60-4144-bc28-9967050aaf12",
+        "status": "seen",
+        "text": "How can I help you?",
+        "type": "text"
+    },
+    {
+        "author": {
+            "firstName": "Stayrai",
+            "id": "e52552f4-835d-4dbe-ba77-b076e659774d",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0791/8793/5579/files/logo-square.png?v=1707131944"
+        },
+        "createdAt": 1655648402000,
+        "id": "4e048753-2d60-4144-bc28-9967050aaf13",
+        "status": "seen",
+        "text": "Can you show me a picture?",
+        "type": "text"
+    },
+    {
+        "author": {
+            "firstName": "Stayrai",
+            "id": "e52552f4-835d-4dbe-ba77-b076e659774d",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0791/8793/5579/files/logo-square.png?v=1707131944"
+        },
+        "createdAt": 1655648402000,
+        "id": "4e048753-2d60-4144-bc28-9967050aaf14",
+        "status": "seen",
+        "text": "White spots on your fish *may be due to Ich*, a *parasite-caused disease*.\nTo treat Ich, Stayrai recommends the following:\n1. Gradually *raise the heater temperature* to *30°C (86°F)* over the next 12 hours.\n2. Perform *two times more water changes* to improve water quality.\nAdditionally, you can add *1-2 teaspoons of aquarium salt* to your tank and *apply Ich medication*.\n\nType *confirm* if you want me to increase the temperature and schedule more water changes.",
+        "type": "text"
+    },
+    {
+        "author": {
+            "firstName": "Stayrai",
+            "id": "e52552f4-835d-4dbe-ba77-b076e659774d",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0791/8793/5579/files/logo-square.png?v=1707131944"
+        },
+        "createdAt": 1655648402000,
+        "id": "4e048753-2d60-4144-bc28-9967050aaf15",
+        "status": "seen",
+        "text": "All set!",
+        "type": "text"
+    }
+]

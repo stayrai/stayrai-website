@@ -1,1160 +1,659 @@
-<html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StayrAI — a reef tank that looks after itself</title>
+    <meta
+      name="description"
+      content="A real StayrAI controller is running in this page, looking after a simulated reef tank. Take some water out and watch it put it back."
+    />
+    <meta property="og:title" content="StayrAI — a reef tank that looks after itself" />
+    <meta property="og:description" content="A real controller is running in this page. Take some water out and watch it put it back." />
+    <meta property="og:image" content="https://stayrai.github.io/stayrai-website/img/og.jpg" />
+    <style>
+      /* ── tokens ───────────────────────────────────────────────────────
+         A reef tank at night: black water, thick glass, and the cyan-green
+         of an LED. The neutrals are biased toward that water rather than
+         being pure greys, so nothing on the page reads as unconsidered. */
+      :root {
+        --abyss: #05090d;
+        --glass: #0e171f;
+        --glass-2: #121e28;
+        --edge: #1b2833;
+        --foam: #e9f2f6;
+        --tide: #8497a6;
+        --lumen: #3fdcc9;
+        --lumen-ink: #04231f;
+        --coral: #ff7a59;
 
-<head>
-    <meta charset="utf-8">
-    <title>StayrAI - Your Aquarium on Autopilot</title>
+        --display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino,
+          "Book Antiqua", Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/stylesMobile.css">
-    <link rel="stylesheet" href="css/cookie-consent.css" />
-
-    <meta http-equiv="Cache-Control" content="max-age=18000, must-revalidate" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="icon" type="image/png" href="assets/images/logos/logo_noback.png" />
-    <!-- Buy Now -->
-    <script src="js/current-offer.js"></script>
-    <!-- Imprint -->
-    <script src="js/imprint.js"></script>
-    <!-- Terms and Conditions -->
-    <script src="js/terms-and-conditions.js"></script>
-    <!-- Return Policy -->
-    <script src="js/return-policy.js"></script>
-    <!-- Cookie Consent -->
-    <script src="js/privacy-policy.js"></script>
-    <script src="js/cookie-consent.js"></script>
-    <script src="js/lazysizes.min.js" async></script>
-    <script>
-        var cookieConsent = new CookieConsent({
-            lang: 'en-US',
-            privacyPolicyUrl: "/privacy-policy.html"
-        });
-
-    </script>
-
-
-    <!-- Firestore configuration to gather subscriptions -->
-    <script src="js/prices.js" defer></script>
-    <script type="module" cookie-consent="functionality">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
-        import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app-check.js";
-        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
-        import { getRemoteConfig, getValue, fetchAndActivate } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-remote-config.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDQ-KIpemyYallERSK03Qbvw-fugOBUhec",
-            authDomain: "stayrai-website-a2b0b.firebaseapp.com",
-            projectId: "stayrai-website-a2b0b",
-            storageBucket: "stayrai-website-a2b0b.appspot.com",
-            messagingSenderId: "71079941392",
-            appId: "1:71079941392:web:7fd778749fa0cef1a24195",
-            measurementId: "G-TMDG4F1JW3"
-        };
-
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const appCheck = initializeAppCheck(app, {
-            provider: new ReCaptchaV3Provider('6LcD0ekdAAAAAPwXqoDLT-JWPqPGbFk9-g8Y0Vz1'),
-            isTokenAutoRefreshEnabled: true // Optional argument. If true, the SDK automatically refreshes App Check tokens as needed.
-        });
-        const remoteConfig = getRemoteConfig();
-        remoteConfig.settings.minimumFetchIntervalMillis = 3600000;
-        remoteConfig.defaultConfig = ({
-            'region': 'US',
-            'language': 'en-US'
-        });
-        fetchAndActivate(remoteConfig)
-            .then(async () => {
-                var regionName = await getValue(remoteConfig, "region").asString();
-                if (regionName in countryPrices) {
-                    // Update the prices depending on the region
-                    document.getElementById("litePriceBefore").innerHTML = countryPrices[regionName].lite_before;
-                    document.getElementById("litePriceAfter").innerHTML = countryPrices[regionName].lite_after;
-                    document.getElementById("reinPriceBefore").innerHTML = countryPrices[regionName].rein_before;
-                    document.getElementById("reinPriceAfter").innerHTML = countryPrices[regionName].rein_after;
-                    document.getElementById("litePriceBefore").innerHTML = countryPrices[regionName].lite_before;
-                    document.getElementById("litePriceAfter").innerHTML = countryPrices[regionName].lite_after;
-                }
-                if (!sessionStorage.getItem("language")) {
-                    var languageName = await getValue(remoteConfig, "language").asString();
-                    sessionStorage.setItem("language", languageName);
-                    cookieConsent.reset(languageName);
-                    updateLanguage(languageName);
-                } else {
-                    // Handle page refreshes within the same session
-                    if (sessionStorage.getItem("language") != 'en-US') {
-                        cookieConsent.reset(sessionStorage.getItem("language"));
-                        updateLanguage(sessionStorage.getItem("language"));
-                    }
-                }
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-
-        const db = getFirestore(app);
-
-        $('#stayrai-form').submit(async function () {
-            event.preventDefault();
-            try {
-                // Submit form to Cloud firestore
-                const applicationName = document.getElementById("nameInput").value;
-                const applicationEmail = document.getElementById("emailInput").value;
-                const applicationStayraiUnit = document.getElementById("p_variation").value;
-                const applicationShippingRegion = document.getElementById("reserve_unit_region").value;
-                const docRef = await addDoc(collection(db, "pre_order_applications"), {
-                    poa_email_address: applicationEmail,
-                    poa_full_name: applicationName,
-                    poa_shipping_region: applicationShippingRegion,
-                    poa_stayrai_unit: applicationStayraiUnit,
-                    poa_timestamp: Date()
-                });
-                $('#confirmationModal').modal('show');
-                console.log("Document written with ID: ", docRef.id);
-                // Disable elements 
-                $('#nameInput').value = applicationName;
-                $('#nameInput').attr('disabled', 'disabled');
-                $('#emailInput').value = applicationEmail;
-                $('#emailInput').attr('disabled', 'disabled');
-                $('#p_variation').value = applicationStayraiUnit;
-                $('#p_variation').attr('disabled', 'disabled');
-                $('#reserve_unit_region').value = applicationShippingRegion;
-                $('#reserve_unit_region').attr('disabled', 'disabled');
-                $('#submitButton').attr('disabled', 'disabled');
-            } catch (e) {
-                $('#errorModal').modal('show');
-                console.error("Error adding document: ", e);
-            }
-        });
-    </script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MYJ7DLVG6C" cookie-consent="tracking"></script>
-    <script>
-        if (cookieConsent.trackingAllowed()) {
-            window.dataLayer = window.dataLayer || [];
-
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'G-MYJ7DLVG6C');
+        --measure: 34em;
+        --gutter: clamp(20px, 5vw, 40px);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --abyss: #eef3f5; --glass: #ffffff; --glass-2: #f4f8fa;
+          --edge: #dae3e8; --foam: #0a1620; --tide: #556775;
+          --lumen: #0b7f72; --lumen-ink: #ffffff; --coral: #b83d24;
         }
-    </script>
+      }
+      :root[data-theme="dark"] {
+        --abyss: #05090d; --glass: #0e171f; --glass-2: #121e28; --edge: #1b2833;
+        --foam: #e9f2f6; --tide: #8497a6; --lumen: #3fdcc9;
+        --lumen-ink: #04231f; --coral: #ff7a59;
+      }
+      :root[data-theme="light"] {
+        --abyss: #eef3f5; --glass: #ffffff; --glass-2: #f4f8fa; --edge: #dae3e8;
+        --foam: #0a1620; --tide: #556775; --lumen: #0b7f72;
+        --lumen-ink: #ffffff; --coral: #b83d24;
+      }
 
-    <!-- Display handheld device of the the same model as the user's: Applicable to view from mobile phones only -->
-    <script cookie-consent="targeting">
-        document.addEventListener("DOMContentLoaded", function () {
-            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
-            if (/iPhone/i.test(userAgent)) {
-                document.getElementById("androidScreenshot").style.display = "none";
-            } else if (/android/i.test(userAgent)) {
-                document.getElementById("iPhoneScreenshot").style.display = "none";
-            }
-        });
-    </script>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
-        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="https://kit.fontawesome.com/66aa7c98b3.js" crossorigin="anonymous"></script>
-    <script src="https://www.google.com/recaptcha/api.js?render=6LcD0ekdAAAAAPwXqoDLT-JWPqPGbFk9-g8Y0Vz1">
-    </script>
-
-    <!-- Updating encolsure images in accordance with the chosen StayrAI model -->
-    <script type="text/javascript">
-        function updateImage() {
-            if ($('#p_variation').val() != "") {
-                $('#submitImage').attr('src', 'assets/images/logos/' + $('#p_variation').val()
-                    .toLowerCase() + '_main_cropped.png');
-            }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--abyss);
+        color: var(--foam);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible { outline: 2px solid var(--lumen); outline-offset: 3px; border-radius: 5px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
         }
+      }
 
-        $(document).ready(function () {
-            $(document.body).on('click', '.pricing-table__button', function (event) {
-                /* Act on the event */
-                var p_name = $(this).data('name');
-                $('#p_variation').val(p_name);
-                $('#submitImage').attr('src', 'assets/images/logos/' + p_name
-                    .toLowerCase() + '_main_cropped.png');
-            });
-        });
-    </script>
-    <script>
-        window.ChatraSetup = {
-            zIndex: 999,
-            colors: {
-                buttonText: '#fff', /* chat button text color */
-                buttonBg: '#78BDD5'    /* chat button background color */
-            }
-        };
-    </script>
-    <!-- Chatra {literal} -->
-    <script>
-        (function (d, w, c) {
-            w.ChatraID = '9yQNKSn9vempRTL7s';
-            var s = d.createElement('script');
-            w[c] = w[c] || function () {
-                (w[c].q = w[c].q || []).push(arguments);
-            };
-            s.async = true;
-            s.src = 'https://call.chatra.io/chatra.js';
-            if (d.head) d.head.appendChild(s);
-        })(document, window, 'Chatra');
-    </script>
-    <!-- /Chatra {/literal} -->
+      /* Entrance/reveal targets start visible; a JS-set class hides them the
+         instant the motion library is confirmed, so no-JS and slow-JS visitors
+         never stare at an empty page. */
+      .motion-ok [data-reveal] { opacity: 0; }
 
-    <!-- Initialize and handle language changes -->
-    <script src="js/translations.js"></script>
-    <script type="text/javascript">
-        function updateLanguage(selectedLanguage) {
-            sessionStorage.setItem("language", selectedLanguage);
-            cookieConsent.reset(sessionStorage.getItem("language"));
-            for (const [key, value] of Object.entries(stringTranslations)) {
-                $('#' + key).text(value[selectedLanguage]);
-            }
-            $('#nameInput').attr('placeholder', stringTranslations['reserve_unit_name'][selectedLanguage]);
-            $('#emailInput').attr('placeholder', stringTranslations['reserve_unit_email'][selectedLanguage]);
-            $('#reserve_unit_variation').text(stringTranslations['reserve_unit_variation'][selectedLanguage]);
-            $('#reserve_unit_region_default').text(stringTranslations['reserve_unit_region_default'][selectedLanguage]);
-            $('#made_with_love').innerHTML = stringTranslations['made_with_love'][selectedLanguage];
-            document.getElementById('policyText').innerHTML = policyText[selectedLanguage];
-            document.getElementById('imprintText').innerHTML = imprintText[selectedLanguage];
-            document.getElementById('termsConditionsText').innerHTML = termsConditionsText[selectedLanguage];
-            document.getElementById('returnPolicyText').innerHTML = returnPolicyText[selectedLanguage];
-            document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
-        }
-    </script>
-</head>
+      .shell { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
+      section { padding: clamp(56px, 10vh, 110px) 0; }
 
-<body class="background">
-    <!-- <nav class="navbar navbar-expand-lg mt-4 ml-5"> -->
-    <ul class="navbar-nav nav-fill w-100">
-        <li class="nav-item">
-            <a href="#">
-                <img class="logo" src="assets/images/logos/logo_noback.png">
-            </a>
-            <a id="language_de" href="#" class="languageHeader" onclick="updateLanguage('de-DE')">Deutsch <img
-                    class="languageFlagIcon" src="assets/images/flags/language_german.png" alt="Deutsch" /><a
-                    language_en" href="#" class="languageHeader" onclick="updateLanguage('en-US')">English <img
-                        class="languageFlagIcon" src="assets/images/flags/language_english.png" alt="English" /></a>
-        </li>
-        <li class="nav-item">
-            <h3 class="logoTitle">StayrAI</h3>
-        </li>
-    </ul>
-    <ul class="navbar-nav nav-fill w-100">
-        <!--  Need to align with logo -->
-        <!-- <li class="nav-item">
-            <h3 class="logoTitle">StayrAI</h3>
-        </li> -->
-    </ul>
+      /* ── ambient light ────────────────────────────────────────────────
+         Two slow caustic blooms in the water behind everything. Gradients,
+         not assets; transform-only, so they live on the compositor. */
+      .caustics { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+      .caustics i {
+        position: absolute; border-radius: 50%; filter: blur(60px);
+        background: radial-gradient(circle, color-mix(in srgb, var(--lumen) 9%, transparent), transparent 65%);
+      }
+      .caustics i:first-child { width: 44vw; height: 44vw; top: -12vw; right: -10vw; animation: drift1 26s ease-in-out infinite alternate; }
+      .caustics i:last-child { width: 36vw; height: 36vw; bottom: -14vw; left: -8vw; animation: drift2 32s ease-in-out infinite alternate; }
+      @keyframes drift1 { to { transform: translate(-6vw, 8vh) scale(1.15); } }
+      @keyframes drift2 { to { transform: translate(7vw, -6vh) scale(1.1); } }
 
-    <div class="container-lg">
-        <div class="header row justify-content-md-center">
-            <div class="d-xs-none d-sm-none col-md-1 d-lg-none"></div>
-            <div class="col-xs-12 col-md-6 col-lg-8 p-0">
-                <div class=" col-xs-12 col-md-10 col-lg-12 p-0">
-                    <h1 id="header_title" class="mainTitle">YOUR AQUARIUM ON AUTOPILOT.</h1>
-                    <p id="header_desc" class="mainDescription col-xs-12 col-md-8 col-lg-10 mt-4 p-0">
-                        StayrAI automatically changes your aquarium's water, detects and diagnoses diseases,
-                        and constantly keeps your tank's temperature, chemistry,
-                        lights, and water levels in perfect ranges
-                    </p>
-                </div>
-                <div class="downloadBtns">
-                    <a id="header_button" class="btn btn-info btn-lg" href="#get_yours_now">
-                        Buy Now</a>
-                </div>
-            </div>
-            <div class="phone col-xs-12 col-md-4 col-lg-4">
-                <img class="imgPhone" src="assets/images/logos/boese_hanging.webp">
-            </div>
+      /* ── masthead ─────────────────────────────────────────────────── */
+      .mast { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 0; }
+      .wordmark { font-weight: 700; letter-spacing: 0.08em; font-size: 15px; color: var(--foam); text-decoration: none; }
+      .wordmark b { color: var(--lumen); font-weight: 700; }
+      .mastlinks { display: flex; gap: 22px; align-items: center; }
+
+      /* ── shared type ──────────────────────────────────────────────── */
+      .eyebrow {
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--tide);
+        display: flex; align-items: center; gap: 9px; margin: 0 0 22px;
+      }
+      .dot {
+        width: 7px; height: 7px; border-radius: 50%; background: var(--lumen);
+        flex: none; animation: pulse 2.6s ease-out infinite;
+      }
+      .dot.warn { background: var(--coral); }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lumen) 55%, transparent); }
+        70% { box-shadow: 0 0 0 9px transparent; }
+        100% { box-shadow: 0 0 0 0 transparent; }
+      }
+      h1 {
+        font-family: var(--display); font-weight: 400;
+        font-size: clamp(36px, 7vw, 66px); line-height: 1.06;
+        letter-spacing: -0.018em; text-wrap: balance;
+        margin: 0 0 20px; max-width: 15em;
+      }
+      h1 em { font-style: italic; color: var(--lumen); }
+      h2 {
+        font-family: var(--display); font-weight: 400;
+        font-size: clamp(27px, 4vw, 38px); line-height: 1.15;
+        letter-spacing: -0.012em; text-wrap: balance; margin: 0 0 14px;
+      }
+      .lede { font-size: clamp(17px, 2.1vw, 20px); color: var(--tide); max-width: var(--measure); margin: 0 0 30px; text-wrap: pretty; }
+      .sub { color: var(--tide); max-width: var(--measure); margin: 0 0 30px; text-wrap: pretty; }
+
+      /* ── hero ─────────────────────────────────────────────────────── */
+      .hero { padding: clamp(36px, 7vh, 76px) 0 clamp(28px, 5vh, 48px); }
+
+      /* ── the live panel: the hero's thesis ────────────────────────── */
+      .panel {
+        background: color-mix(in srgb, var(--glass) 88%, transparent);
+        border: 1px solid var(--edge);
+        border-radius: var(--radius);
+        box-shadow: inset 0 0 46px color-mix(in srgb, var(--lumen) 4%, transparent);
+        padding: clamp(18px, 3vw, 26px);
+        display: grid;
+        grid-template-columns: minmax(150px, 210px) 1fr;
+        gap: clamp(18px, 3vw, 30px);
+      }
+
+      .tankwrap { display: flex; flex-direction: column; gap: 12px; }
+      .tank-label, .readout dt {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--tide);
+      }
+      .vessel {
+        position: relative; flex: 1; min-height: 210px;
+        border: 1px solid var(--edge); border-radius: 8px;
+        background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--lumen) 4%, transparent));
+        overflow: hidden;
+      }
+      .water {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 50%;
+        background: linear-gradient(180deg,
+          color-mix(in srgb, var(--lumen) 46%, transparent),
+          color-mix(in srgb, var(--lumen) 20%, transparent));
+        border-top: 2px solid var(--lumen);
+        box-shadow: 0 -1px 12px color-mix(in srgb, var(--lumen) 28%, transparent);
+        transition: height 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* The level the controller is holding to. Without it, a five-point
+         change in a full tank is invisible and the demo looks like nothing
+         happened. */
+      .target {
+        position: absolute; left: 0; right: 0; height: 0;
+        border-top: 1px dashed color-mix(in srgb, var(--foam) 34%, transparent);
+      }
+      .target span {
+        /* Below the line, not above it: near a full tank the line sits close to
+           the rim and a label above it was clipped by the vessel. */
+        position: absolute; right: 6px; top: 3px;
+        font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--tide);
+      }
+
+      .readouts { display: flex; flex-direction: column; gap: 16px; }
+      .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 1px; margin: 0; background: var(--edge); border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; }
+      .cell { background: var(--glass); padding: 13px 15px; }
+      .readout dt { margin: 0 0 4px; }
+      .readout dd {
+        margin: 0; font-size: 25px; line-height: 1.1; letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums; /* live digits must not jitter */
+      }
+      .readout dd span { font-size: 13px; color: var(--tide); margin-left: 2px; }
+
+      .doing {
+        display: flex; align-items: center; gap: 9px; margin: 0;
+        font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em;
+        color: var(--foam); min-height: 20px;
+      }
+      .doing.warn { color: var(--coral); }
+
+      /* The credibility work happens next to the proof, not in the footer. */
+      .truth {
+        margin: 14px 0 0; font-size: 13.5px; color: var(--tide);
+        max-width: 46em; text-wrap: pretty;
+      }
+
+      /* Small screens. AFTER the rules it overrides — the same selector later
+         in the sheet wins, and an earlier override silently loses. */
+      @media (max-width: 640px) {
+        /* Buy back vertical space so the "try it" controls sit on the fold —
+           an interactive proof nobody scrolls to is not a proof. */
+        .hero { padding-top: 26px; }
+        h1 { margin-bottom: 16px; }
+        .lede { margin-bottom: 22px; }
+        .panel { grid-template-columns: 1fr; }
+        /* A full-width vessel at desktop height pushes the readings and the
+           buttons off the fold, which is where the whole argument lives. */
+        .vessel { min-height: 128px; flex: none; }
+        /* Four readings have to divide evenly — three-up leaves two dead cells. */
+        .readout { grid-template-columns: repeat(2, 1fr); }
+        .readout dd { font-size: 22px; }
+      }
+
+      /* ── try it ───────────────────────────────────────────────────── */
+      .tryit { border-top: 1px solid var(--edge); padding-top: 18px; margin-top: 2px; }
+      .tryit p { margin: 0 0 12px; font-size: 14.5px; color: var(--tide); }
+      .tryrow { display: flex; flex-wrap: wrap; gap: 10px; }
+      /* Reserved for its full height. Growing the log from one line to four would
+         walk the button below it down the page while somebody is reaching for it. */
+      .log { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; min-height: 80px; }
+      .log li { display: flex; gap: 10px; font-size: 14.5px; color: var(--tide); }
+      .log li b { color: var(--foam); font-weight: 500; }
+      .log time { font-family: var(--mono); font-size: 11.5px; color: var(--tide); opacity: 0.7; flex: none; padding-top: 2px; font-variant-numeric: tabular-nums; }
+
+      /* ── buttons ──────────────────────────────────────────────────── */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font: inherit; font-size: 15px; font-weight: 500;
+        padding: 11px 19px; border-radius: 10px;
+        border: 1px solid var(--edge); background: var(--glass-2); color: var(--foam);
+        text-decoration: none; cursor: pointer;
+        transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+      }
+      .btn:hover:not(:disabled) { border-color: color-mix(in srgb, var(--lumen) 55%, var(--edge)); }
+      .btn:active:not(:disabled) { transform: translateY(1px); }
+      .btn:disabled { opacity: 0.45; cursor: default; }
+      .btn.solid { background: var(--lumen); color: var(--lumen-ink); border-color: var(--lumen); font-weight: 600; }
+      .btn.solid:hover:not(:disabled) { filter: brightness(1.07); }
+      .btn.big { font-size: 16.5px; padding: 14px 26px; }
+      .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 28px; }
+      .quiet { color: var(--tide); text-decoration: none; border-bottom: 1px solid var(--edge); font-size: 15px; padding-bottom: 1px; }
+      .quiet:hover { color: var(--foam); border-color: var(--tide); }
+
+      /* The account button follows the reader once the hero is gone. It gets
+         out of the way when the form itself is on screen. */
+      .pill {
+        position: fixed; right: 18px; bottom: 18px; z-index: 5;
+        opacity: 0; transform: translateY(12px); pointer-events: none;
+        transition: opacity 300ms ease, transform 300ms ease;
+        box-shadow: 0 8px 30px color-mix(in srgb, var(--abyss) 70%, transparent);
+      }
+      .pill.show { opacity: 1; transform: none; pointer-events: auto; }
+      @media (max-width: 640px) {
+        .pill { right: 50%; transform: translate(50%, 12px); bottom: calc(12px + env(safe-area-inset-bottom)); }
+        .pill.show { transform: translate(50%, 0); }
+      }
+
+      /* ── three windows ────────────────────────────────────────────── */
+      .windows { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--edge); border: 1px solid var(--edge); border-radius: var(--radius); overflow: hidden; }
+      .windows article { background: var(--glass); padding: clamp(20px, 3vw, 26px); display: flex; flex-direction: column; gap: 12px; }
+      .windows h3 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.005em; display: flex; align-items: center; gap: 9px; }
+      .windows p { margin: 0; color: var(--tide); font-size: 15.5px; flex: 1; }
+      .windows img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; border: 1px solid var(--edge); }
+      .windows .go { align-self: flex-start; }
+      .winlabel { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lumen); }
+
+      /* ── the night film ───────────────────────────────────────────── */
+      .film { padding: 0; }
+      .film-track { height: 420vh; height: 420svh; }
+      .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+      .frame { position: absolute; inset: 0; margin: 0; opacity: 0; }
+      .frame:first-of-type { opacity: 1; }
+      .frame img { width: 100%; height: 100%; object-fit: cover; }
+      /* The scenes render darker than the page background; a vignette knits
+         them into it and keeps caption text readable on the bright tubes. */
+      .frame::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, color-mix(in srgb, #05090d 55%, transparent), transparent 30% 60%, color-mix(in srgb, #05090d 80%, transparent));
+      }
+      .frame figcaption {
+        position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(24px, 6vh, 56px);
+        max-width: 30em; font-size: clamp(17px, 2.4vw, 23px); line-height: 1.4;
+        color: #e9f2f6; text-wrap: balance; text-shadow: 0 1px 12px rgba(0,0,0,0.6);
+      }
+      .frame figcaption b { color: #ff8a6a; font-weight: 500; }
+      .film-clock {
+        position: absolute; top: clamp(18px, 4vh, 40px); left: var(--gutter);
+        font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em;
+        color: color-mix(in srgb, #e9f2f6 75%, transparent); text-transform: uppercase;
+      }
+      .film-clock b { font-weight: 400; color: #e9f2f6; font-variant-numeric: tabular-nums; }
+      /* Small screens and reduced motion get the frames as plain figures —
+         scroll-pinning a phone is hostile, and the captions carry the story
+         fine on their own. */
+      .film.flat .film-track { height: auto; }
+      .film.flat .stage { position: static; height: auto; overflow: visible; display: flex; flex-direction: column; gap: 26px; padding: 0 var(--gutter); }
+      .film.flat .frame { position: relative; inset: auto; opacity: 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--edge); }
+      .film.flat .frame img { aspect-ratio: 16 / 10; height: auto; }
+      .film.flat .frame figcaption { position: static; padding: 12px 2px 0; font-size: 15.5px; color: var(--tide); text-shadow: none; max-width: none; }
+      .film.flat .frame::after { display: none; }
+      .film.flat .film-clock { display: none; }
+      .film-close { padding: clamp(48px, 9vh, 90px) 0 0; }
+
+      /* ── cards ────────────────────────────────────────────────────── */
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--edge); border: 1px solid var(--edge); border-radius: var(--radius); overflow: hidden; }
+      .grid article { background: var(--glass); padding: clamp(20px, 3vw, 26px); }
+      .grid h3 { font-size: 17px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.005em; }
+      .grid p { margin: 0; color: var(--tide); font-size: 15.5px; }
+      .tick { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--lumen); font-weight: 400; margin-top: 5px; }
+      .grid article.fault .tick { color: var(--coral); }
+
+      /* ── console door ─────────────────────────────────────────────── */
+      .door { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--edge); }
+      .door img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
+      .door .veil { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, #05090d 92%, transparent) 28%, transparent 62%); }
+      .door .doorcopy { position: absolute; left: clamp(20px, 4vw, 44px); bottom: clamp(20px, 4vw, 44px); max-width: 24em; }
+      .door h2, .door .sub { color: #e9f2f6; }
+      .door .sub { color: #a9bbc8; margin-bottom: 22px; }
+      .door .fine { display: block; margin-top: 12px; font-size: 13px; color: #a9bbc8; }
+      @media (max-width: 700px) {
+        .door img { aspect-ratio: 4 / 5; }
+        .door .veil { background: linear-gradient(0deg, color-mix(in srgb, #05090d 88%, transparent) 30%, transparent 70%); }
+      }
+
+      /* ── hardware ─────────────────────────────────────────────────── */
+      .hw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 420px); gap: clamp(24px, 5vw, 56px); align-items: center; }
+      .hw img { width: 100%; border-radius: 10px; border: 1px solid var(--edge); }
+      @media (max-width: 700px) { .hw { grid-template-columns: 1fr; } }
+
+      /* ── sign up ──────────────────────────────────────────────────── */
+      .join { background: var(--glass); border: 1px solid var(--edge); border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); }
+      form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; max-width: 40em; }
+      @media (max-width: 640px) { form { grid-template-columns: 1fr; } }
+      label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tide); margin-bottom: 7px; }
+      input {
+        width: 100%; font: inherit; font-size: 16px; color: var(--foam);
+        background: var(--abyss); border: 1px solid var(--edge);
+        border-radius: 10px; padding: 12px 14px;
+      }
+      input::placeholder { color: color-mix(in srgb, var(--tide) 70%, transparent); }
+      input:focus-visible { border-color: var(--lumen); }
+      .msg { margin: 14px 0 0; font-size: 15px; min-height: 22px; color: var(--tide); }
+      .msg[data-kind="bad"] { color: var(--coral); }
+      .msg[data-kind="good"] { color: var(--lumen); }
+      .steps { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
+      .steps li { display: flex; gap: 13px; align-items: flex-start; color: var(--tide); font-size: 15.5px; }
+      .steps b { color: var(--foam); font-weight: 500; }
+      .mark {
+        flex: none; width: 23px; height: 23px; border-radius: 50%;
+        border: 1px solid var(--edge); display: grid; place-items: center;
+        font-family: var(--mono); font-size: 11px; color: var(--tide); margin-top: 1px;
+      }
+      .steps li.done .mark { background: var(--lumen); border-color: var(--lumen); color: var(--lumen-ink); }
+      .steps li.done b { color: var(--foam); }
+      #open-app { margin-top: 20px; display: none; }
+      #open-app.show { display: inline-flex; }
+
+      footer { color: var(--tide); font-size: 14.5px; max-width: var(--measure); padding-bottom: clamp(48px, 8vh, 90px); }
+    </style>
+    <script type="module" crossorigin src="/stayrai-website/assets/index-CCV_SqPB.js"></script>
+  </head>
+  <body>
+    <div class="caustics" aria-hidden="true"><i></i><i></i></div>
+
+    <!-- ── masthead ──────────────────────────────────────────────────── -->
+    <header class="shell mast">
+      <a class="wordmark" href="#top">STAYR<b>AI</b></a>
+      <nav class="mastlinks">
+        <a class="quiet console-link" href="#">3D room</a>
+        <a class="quiet applink" href="app/">Open the app →</a>
+      </nav>
+    </header>
+
+    <!-- ── hero ──────────────────────────────────────────────────────── -->
+    <div class="shell hero" id="top">
+      <p class="eyebrow" data-reveal>
+        <span class="dot" aria-hidden="true"></span>
+        <span id="eyebrow">a controller, running in this tab</span>
+      </p>
+      <h1 data-reveal>Your reef keeps itself steady <em>while you sleep.</em></h1>
+      <p class="lede" data-reveal>
+        A StayrAI controller is running on this page right now, looking after
+        the tank below. Take some water out and watch it put it back.
+      </p>
+
+      <div class="panel" data-reveal>
+        <div class="tankwrap">
+          <span class="tank-label">display tank</span>
+          <div class="vessel">
+            <div class="target" id="target" aria-hidden="true"><span>holds here</span></div>
+            <div class="water" id="water"></div>
+          </div>
         </div>
+
+        <div class="readouts">
+          <dl class="readout">
+            <div class="cell"><dt>Water level</dt><dd id="r-level">—<span>%</span></dd></div>
+            <div class="cell"><dt>Temperature</dt><dd id="r-temp">—<span>°C</span></dd></div>
+            <div class="cell"><dt>Salinity</dt><dd id="r-sal">—<span>ppt</span></dd></div>
+            <div class="cell"><dt>pH</dt><dd id="r-ph">—</dd></div>
+          </dl>
+
+          <p class="doing" id="doing-row">
+            <span class="dot" id="doing-dot" aria-hidden="true"></span>
+            <span id="doing" role="status" aria-live="polite">starting…</span>
+          </p>
+
+          <div class="tryit">
+            <p>Try it — it refills the tank from a reservoir, and the controller
+              decides what happens next, not this page.</p>
+            <div class="tryrow">
+              <button class="btn" type="button" id="do-evap">Take some water out</button>
+              <button class="btn" type="button" id="do-res">Empty the reservoir</button>
+            </div>
+            <ul class="log" id="log" aria-live="polite" aria-label="What the controller did"></ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="truth" data-reveal>
+        This isn't a video of a controller. The same code that runs on the
+        hardware is loaded by this page and handed a pretend tank — it reads
+        the water, decides, and acts. The page only draws what it did.
+      </p>
+
+      <div class="cta" data-reveal>
+        <a class="btn solid big" href="#join" id="cta-top">Create my account</a>
+        <a class="quiet console-link" id="console-link" href="#">Tour the 3D room →</a>
+      </div>
     </div>
-    <br />
-    <br />
-    <!-- As Seen On Section -->
-    <div class="container-lg as-seen-on">
-        <h2 id="as_seen_on" class="middleTitle text-center">As Seen On</h2>
-        <br />
-        <div class="row justify-content-center text-center">
-            <div class="col-md-2">
-                <a href="https://www.kickstarter.com/projects/stayrai/stayrai-your-aquarium-on-autopilot">
-                    <img src="assets/images/logos/kickstarter-logo.png" alt="Kickstarter" class="img-fluid logo-image mb-3">
-                </a>
-            </div>
-            <div class="col-md-2">
-                <a href="https://newatlas.com/pets/stayrai-rein-automatic-aquarium-water-changes/">
-                        <img src="assets/images/logos/newatlas-logo.svg" alt="New Atlas" class="img-fluid logo-image newatlas-logo mb-3">
-                </a>
-            </div>
-            <div class="col-md-2">
-                <a href="https://thegadgetflow.com/blog/stayrai-review-smart-aquarium/">
-                    <img src="assets/images/logos/gadgetflow-logo.png" alt="Gadget Flow" class="img-fluid logo-image mb-3">
-                </a>
-            </div>
-            <div class="col-md-2">
-                <a href="https://www.trendhunter.com/trends/aquarium-water-changer">
-                    <img src="assets/images/logos/trendhunter-logo.png" alt="Trend Hunter" class="img-fluid logo-image mb-3">
-                </a>
-            </div>
+
+    <!-- ── three windows ─────────────────────────────────────────────── -->
+    <section class="shell" id="windows">
+      <p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span> one controller · three windows</p>
+      <h2 data-reveal>The same controller, wherever you look.</h2>
+      <p class="sub" data-reveal>
+        It's the same program everywhere you look — on this page, in the 3D
+        room, and in the app on your phone. Make an account once and your tank
+        follows you between them.
+      </p>
+      <div class="windows">
+        <article data-reveal>
+          <span class="winlabel">window one</span>
+          <h3><span class="dot" aria-hidden="true"></span> This page</h3>
+          <p>You're already using it. The tank at the top is being looked after
+            right now, in this tab.</p>
+          <a class="quiet go" href="#top">Try it above ↑</a>
+        </article>
+        <article data-reveal>
+          <span class="winlabel">window two</span>
+          <h3>The 3D room</h3>
+          <picture>
+            <source type="image/avif" srcset="img/console-probes-800.avif 800w, img/console-probes-1600.avif 1600w" sizes="(max-width: 700px) 92vw, 330px" />
+            <source type="image/webp" srcset="img/console-probes-800.webp 800w, img/console-probes-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 330px" />
+            <img src="img/console-probes-800.webp" alt="The 3D room: probes underwater beside the devices panel" loading="lazy" decoding="async" />
+          </picture>
+          <p>Walk around the tank. Watch every pump and probe report in while
+            it works.</p>
+          <a class="quiet go console-link" href="#">Take the tour →</a>
+        </article>
+        <article data-reveal>
+          <span class="winlabel">window three</span>
+          <h3>Your phone</h3>
+          <p>Readings, schedules and controls, wherever you are. It tells you
+            when something needs you — and when it doesn't.</p>
+          <a class="quiet go applink" href="app/">Open the app →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── the night film ────────────────────────────────────────────── -->
+    <section class="film" id="film" aria-label="One night, on its own">
+      <div class="film-track" id="film-track">
+        <div class="stage">
+          <figure class="frame">
+            <picture>
+              <source type="image/avif" srcset="img/night-idle-800.avif 800w, img/night-idle-1600.avif 1600w" sizes="100vw" />
+              <source type="image/webp" srcset="img/night-idle-800.webp 800w, img/night-idle-1600.webp 1600w" sizes="100vw" />
+              <img src="img/night-idle-1600.webp" alt="The tank at night, lights out, controller watching" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption>Lights out. The controller keeps watching.</figcaption>
+          </figure>
+          <figure class="frame">
+            <picture>
+              <source type="image/avif" srcset="img/night-topoff-800.avif 800w, img/night-topoff-1600.avif 1600w" sizes="100vw" />
+              <source type="image/webp" srcset="img/night-topoff-800.webp 800w, img/night-topoff-1600.webp 1600w" sizes="100vw" />
+              <img src="img/night-topoff-1600.webp" alt="Top-off running: water flowing back into the tank" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption>Some water has evaporated. Topping the tank back up to the line.</figcaption>
+          </figure>
+          <figure class="frame">
+            <picture>
+              <source type="image/avif" srcset="img/night-waterchange-800.avif 800w, img/night-waterchange-1600.avif 1600w" sizes="100vw" />
+              <source type="image/webp" srcset="img/night-waterchange-800.webp 800w, img/night-waterchange-1600.webp 1600w" sizes="100vw" />
+              <img src="img/night-waterchange-1600.webp" alt="A water change draining through a glowing tube" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption>A water change: old water out, fresh salt water back in.</figcaption>
+          </figure>
+          <figure class="frame">
+            <picture>
+              <source type="image/avif" srcset="img/night-stopped-800.avif 800w, img/night-stopped-1600.avif 1600w" sizes="100vw" />
+              <source type="image/webp" srcset="img/night-stopped-800.webp 800w, img/night-stopped-1600.webp 1600w" sizes="100vw" />
+              <img src="img/night-stopped-1600.webp" alt="The controller has stopped a pump and raised an alert" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption><b>A pump ran longer than it should. It stopped — and it will
+              keep saying so until you look.</b></figcaption>
+          </figure>
+          <p class="film-clock">one night, on its own · <b id="film-clock">23:52</b></p>
         </div>
-    </div>
-    
-
-    <!-- <button class="scrollableBtn" onclick="Chatra('openChat', true)">Have questions? Ask us anything!</button> -->
-    <div class="container-lg features ">
-        <h2 id="body_title" class="middleTitle text-center">Why do you need StayrAI?</h2>
-        <br />
-        <iframe class="youtubeVideo" src="https://www.youtube.com/embed/eQZ7x8GmODw" allowfullscreen>
-        </iframe>
-
-        <!-- Section I: Hate Water changes? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot1" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss" src="assets/images/illustrations/new/manual_change.svg">
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_1_title" class="TitleTwo">Hate water changes?</h3>
-                <p id="body_1_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">Let StayrAI automatically
-                    change it for
-                    you whenever you want!
-                </p>
-            </div>
+      </div>
+      <div class="shell film-close">
+        <h2 data-reveal>You did nothing. That was the point.</h2>
+        <p class="sub" data-reveal>
+          Topping up, dosing to the millilitre, holding temperature, stopping
+          when something's wrong — it handles the drift so you get the reef.
+        </p>
+        <div class="cta" data-reveal>
+          <a class="btn solid big" href="#join">Create my account</a>
         </div>
-        <br /><br />
+      </div>
+    </section>
 
-        <!-- Section II: Worried about your fish tank while travelling? -->
-        <div class="spots row justify-content-md-center mb-5">
-            <div id="spot2" class="spot col-xs-12 col-md-5 col-lg-5">
-                <img class="shape_ss lazyload" src="assets/images/illustrations/new/travel.svg" defer>
-            </div>
-            <div class="DescriptionDiv col-xs-12 col-md-5 col-lg-5">
-                <h3 id="body_2_title" class="TitleOne">Worried about your fish tank while travelling?</h3>
-                <p id="body_2_desc" class="DescriptionBody col-xs-12 col-md-9 col-lg-12 p-0 ">Enjoy your time out of
-                    town while StayrAI manages your aquarium and lets you check on its
-                    status whenever and wherever you are.</p>
-            </div>
+    <!-- ── what it handles ───────────────────────────────────────────── -->
+    <section class="shell">
+      <h2 data-reveal>The jobs nobody wants to do at 2am.</h2>
+      <p class="sub" data-reveal>
+        A reef tank drifts constantly. These are the corrections that keep it
+        from drifting anywhere that matters.
+      </p>
+      <div class="grid">
+        <article data-reveal>
+          <h3>Topping up <span class="tick">only when needed</span></h3>
+          <p>
+            Water evaporates and salinity climbs. A float sensor notices, the
+            pump refills from the reservoir, and it stops on its own.
+          </p>
+        </article>
+        <article data-reveal>
+          <h3>Dosing <span class="tick">on a schedule</span></h3>
+          <p>
+            Two pumps, measured to the millilitre, replacing what the corals
+            take out of the water each day.
+          </p>
+        </article>
+        <article class="fault" data-reveal>
+          <h3>Stopping <span class="tick">when it should</span></h3>
+          <p>
+            Every pump has a time limit. If a top-off runs long — a stuck float,
+            an empty reservoir — it shuts off and keeps saying so until you look.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── console door ──────────────────────────────────────────────── -->
+    <section class="shell">
+      <div class="door" data-reveal>
+        <picture>
+          <source type="image/avif" srcset="img/console-laptop-800.avif 800w, img/console-laptop-1600.avif 1600w" sizes="(max-width: 1120px) 96vw, 1080px" />
+          <source type="image/webp" srcset="img/console-laptop-800.webp 800w, img/console-laptop-1600.webp 1600w" sizes="(max-width: 1120px) 96vw, 1080px" />
+          <img src="img/console-laptop-1600.webp" alt="The 3D room on a laptop: tank, devices panel, event feed" loading="lazy" decoding="async" />
+        </picture>
+        <div class="veil" aria-hidden="true"></div>
+        <div class="doorcopy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> the whole system, in 3d</p>
+          <h2>Walk around the tank.</h2>
+          <p class="sub">
+            Every pump, probe and tube on this page exists in a 3D copy of a
+            real setup. Watch a water change drain through the glass. Follow
+            the tour.
+          </p>
+          <a class="btn solid console-link" href="#">Tour the 3D room →</a>
+          <span class="fine">Runs in your browser. Nothing to install.</span>
         </div>
-        <br /><br />
+      </div>
+    </section>
 
-        <!-- Section III: Lost your pets to diseases or missed maintenance? -->
-        <div class="spots row justify-content-md-end justify-content-lg-end mb-5">
-            <div id="spot3" class="spot col-xs-12 col-md-5 col-lg-5 order-xs-1 order-sm-1 order-md-2 order-lg-2">
-                <img class="shape_ss lazyload" src="assets/images/illustrations/new/diseases.svg" defer>
-            </div>
-            <div id="DescriptionDiv2"
-                class="DescriptionDiv col-xs-12 col-md-5 col-lg-5 order-xs-2 order-sm-2 order-md-1 order-lg-1">
-                <h3 id="body_3_title" class="TitleTwo">Lost your pets to diseases or missed maintenance?</h3>
-                <p id="body_3_desc" class="DescriptionBody col-xs-12 col-md-10 col-lg-10 p-0">StayrAI uses AI to
-                    diagnose issues with
-                    your setup and warns you in time.</p>
-            </div>
+    <!-- ── where's the hardware ──────────────────────────────────────── -->
+    <section class="shell">
+      <div class="hw">
+        <div>
+          <h2 data-reveal>Where's the hardware?</h2>
+          <p class="sub" data-reveal>
+            In a sump, running — this same program looks after my own reef
+            right now. One sealed unit: sockets for the pumps and heater you
+            already own, a float sensor, a temperature probe, two dosing pumps,
+            and a pump to run your water changes.
+          </p>
+          <p class="sub" data-reveal>
+            It isn't for sale yet. The account, the app and the 3D room are
+            free — and the tank you've been playing with is the one the
+            hardware takes over when it ships.
+          </p>
         </div>
-        <br /><br />
+        <picture data-reveal>
+          <source type="image/avif" srcset="img/unit-led-800.avif 800w, img/unit-led-1600.avif 1600w" sizes="(max-width: 700px) 92vw, 420px" />
+          <source type="image/webp" srcset="img/unit-led-800.webp 800w, img/unit-led-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 420px" />
+          <img src="img/unit-led-800.webp" alt="The StayrAI unit with its status light on" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </section>
 
-        <!-- Section IV: Providing the perfect environment for your pets is a hassle? -->
-        <div class="spots row justify-content-md-center mb-5">
-            <div id="spot4" class="spot col-xs-12 col-md-5 col-lg-5">
-                <img class="shape_ss lazyload" src="assets/images/illustrations/new/newbie.svg" defer>
-            </div>
-            <div class="DescriptionDiv col-xs-12 col-md-5 col-lg-5">
-                <h3 id="body_4_title" class="TitleThree">Providing the perfect environment for your pets is a hassle?
-                </h3>
-                <p id="body_4_desc" class="DescriptionBody col-md-12 col-lg-12 p-0">StayrAI constantly keeps your tank's
-                    temperature, chemistry,
-                    lights, and water levels in a perfect condition for your pets.</p>
-            </div>
-        </div>
-        <br /><br />
+    <!-- ── sign up ───────────────────────────────────────────────────── -->
+    <section class="shell" id="join">
+      <div class="join">
+        <h2>Take this tank with you.</h2>
+        <p class="sub">
+          Make an account and this same tank is waiting for you in the app —
+          readings, schedules and controls. One account works everywhere: this
+          page, the 3D room, and the app on your phone. No hardware needed to
+          look around.
+        </p>
 
-        <!-- StayrAI is Awesome -->
-        <div class="container discridiv">
-            <h2 id="summary_title" class="middleTitle text-center">StayrAI is here for you!</h2>
-            <div class="row justify-content-md-center mb-5">
-                <div class="col-xs-12 col-md-8 col-lg-12">
-                    <ul class="DescriptionBody">
-                        <li id="summary_1">Super slick design</li>
-                        <li id="summary_2">Best hardware in the market</li>
-                        <li id="summary_3">State-of-the-art AI and image processing technologies</li>
-                        <li id="summary_4">Comes in three variations that fit your needs</li>
-                        <li id="summary_5">User-friendly app for Android and iOS devices</li>
-                    </ul>
-                </div>
-                <div class="flex-container" style="margin-top: 50px;">
-                    <div id="iPhoneScreenshot" class="flex-items-mobile">
-                        <img src="assets/images/mobile/ios_new.webp" alt="" style="max-height:720px" class="lazyload"
-                            defer />
-                    </div>
-                    <div id="androidScreenshot" class="flex-items-mobile">
-                        <img src="assets/images/mobile/android_new.webp" alt="" style="max-height:720px"
-                            class="lazyload" defer />
-                    </div>
-                </div>
-            </div>
-        </div>
+        <form id="signup" novalidate>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="pw">Password</label>
+            <input id="pw" type="password" autocomplete="new-password" required
+                   minlength="6" placeholder="at least 6 characters" />
+          </div>
+          <button class="btn solid" type="submit" id="go">Create account</button>
+        </form>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <a class="btn solid big" id="open-app" href="app/">Open the app →</a>
 
+        <ul class="steps" id="steps">
+          <li id="st-1"><span class="mark">1</span><span><b>Make an account</b> — takes a few seconds, nothing to confirm by email.</span></li>
+          <li id="st-2"><span class="mark">2</span><span><b>Open the app</b> — <a id="app-link" class="quiet" href="app/">in this browser</a> or on your phone.</span></li>
+          <li id="st-3"><span class="mark">3</span><span><b>Sign in</b> with the same details and your tank is there.</span></li>
+        </ul>
+      </div>
+    </section>
 
+    <footer class="shell">
+      StayrAI is built by one person, for a reef in their living room. The
+      controller on this page is the same software that runs on the hardware —
+      what is simulated is the tank, not the thing looking after it.
+    </footer>
 
-        <div class="flex-container discridiv" id="get_yours_now">
-            <h2 id="features_title" class="middleTitle text-center">Preorder now and secure a 50% discount
-            </h2>
-            <br />
-            <div class="flex-items">
-                <table class="GeneratedTable">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>
-                                <img src="assets/images/product-shots/lite/lite-main.png" alt=""
-                                    class="pricing-table__img lazyload" style="scale: 70%;" defer />
-                            </th>
-                            <th>
-                                <img src="assets/images/logos/rein_main_cropped.webp" alt=""
-                                    class="pricing-table__img lazyload" style="scale: 70%;" defer />
-                            </th>
-                            <th>
-                                <img src="assets/images/logos/unicorn-boese-cropped.png" alt=""
-                                    class="pricing-table__img lazyload" style="scale: 70%;" defer />
-                            </th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td class="pricing-table__title"></td>
-                        <td class="pricing-table__title"><a class="productLink" href="lite.html">Lite</a></td>
-                        <td class="pricing-table__title"><a class="productLink" href="rein.html">Rein</a></td>
-                        <td class="pricing-table__title">Einhorn & Boese</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td id="features_lite_subtitle" class="pricing-table__tagline">FOR MINIMALISTS</td>
-                        <td id="features_rein_subtitle" class="pricing-table__tagline">FOR HOBBYISTS</td>
-                        <td id="features_einhorn_boese_subtitle" class="pricing-table__tagline">FOR ENTHUSIASTS</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_1" class="pricing-table__feature">Automated Water Change</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_2" class="pricing-table__feature">App Support</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_3" class="pricing-table__feature">Hotspot &amp; Repeater</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_4" class="pricing-table__feature">Automatic Top-Off (ATO)</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_6" class="pricing-table__feature">Temperature Sensors</td>
-                        <td class="pricing-table__feature">2</td>
-                        <td class="pricing-table__feature">2</td>
-                        <td class="pricing-table__feature">4 or More</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_7" class="pricing-table__feature">Smart Power Plugs</td>
-                        <td class="pricing-table__feature">3</td>
-                        <td class="pricing-table__feature">3</td>
-                        <td class="pricing-table__feature">10 or More</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_5" class="pricing-table__feature">Smart Water Pumps</td>
-                        <td class="pricing-table__feature">2</td>
-                        <td class="pricing-table__feature">2</td>
-                        <td class="pricing-table__feature">8 or More</td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_5" class="pricing-table__feature">Dosing Pumps</td>
-                        <td class="pricing-table__feature"></td>
-                        <td class="pricing-table__feature">2</td>
-                        <td class="pricing-table__feature">8 or More</td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_8" class="pricing-table__feature">AI Support</td>
-                        <td class="pricing-table__feature">Basic</td>
-                        <td class="pricing-table__feature">Intermediate</td>
-                        <td class="pricing-table__feature">Advanced</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhorn_2" class="pricing-table__feature">Cloud Access</td>
-                        <td class="pricing-table__feature"></td>
-                        <td class="pricing-table__feature"></td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhorn_3" class="pricing-table__feature">pH Monitoring</td>
-                        <td class="pricing-table__feature"></td>
-                        <td class="pricing-table__feature"></td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_3" class="pricing-table__feature">Redox Monitoring</td>
-                        <td></td>
-                        <td></td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhornboese_4" class="pricing-table__feature">Photosynthetic Radiation</td>
-                        <td></td>
-                        <td></td>
-                        <td class="pricing-table__feature">✅</td>
-                    </tr>
-                    <tr>
-                        <td id="pricing-table__price" class="pricing-table__feature">Price
-                        </td>
-                        <td>
-                            <p class="text-center"> <span id="litePriceBefore" class="pricing-table__price"
-                                    style="text-decoration: line-through;">$500</span>
-                            </p>
-                            <p class="text-center"> <span id="litePriceAfter" class="pricing-table__price">$299</span>
-                            </p>
-                        </td>
-                        <td>
-                            <p class="text-center"> <span id="reinPriceBefore" class="pricing-table__price"
-                                    style="text-decoration: line-through;">$500</span>
-                            </p>
-                            <p class="text-center"> <span id="reinPriceAfter" class="pricing-table__price">$299</span>
-                            </p>
-                        </td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td class="pricing-table__feature"></td>
-                        <td colspan="2" class="pricing-table__feature">
-                            <p class="text-center">
-                                <a id="features_lite_reserve" data-name="Lite"
-                                    class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
-                                    href="https://stayrai-your-aquarium-on-autopilot.pledgebox.com/preorder"
-                                    target="_blank" rel="noopener noreferrer">Preorder Now</a>
-                            </p>
-                        </td>
-                        <td id="features_einhorn_reserve" class="pricing-table__feature">Coming Soon!</td>
-                    </tr>
-                    <tr>
-                        <td class="pricing-table__feature"></td>
-                        <td class="pricing-table__feature"><a class="productLink" href="lite.html">
-                                <p id="features_lite_learnmore">Learn More</p>
-                            </a></td>
-                        <td class="pricing-table__feature"><a class="productLink" href="rein.html">
-                                <p id="features_rein_learnmore">Learn More</p>
-                            </a></td>
-                        <td id="features_einhorn_reserve" class="pricing-table__feature"></td>
-                    </tr>
+    <a class="pill btn solid" id="pill" href="#join">Create my account</a>
 
-                </table>
-            </div>
-            <!-- <h2 id="features_subtitle" class="middleTitle text-center" style="font-size: large">Wherever you are, we will deliver to your doorstep!</h2> -->
-            <!-- <div class="flex-items">
-                <table class="GeneratedTable">
-                    <thead>
-                        <tr>
-                            <th>
-                                <img src="assets/images/product-shots/lite/lite-main.png" alt=""
-                                    class="pricing-table__img lazyload" defer />
-                            </th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>
-                            <a class="productLink" href="lite.html">
-                                <h3 class="pricing-table__title">Lite</h3>
-                            </a>
-                            <p class="pricing-table__description">
-                                <span id="features_lite_subtitle" class="pricing-table__tagline">For Minimalist
-                                    Keepers</span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_1" class="pricing-table__feature">Automated Water Change</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_2" class="pricing-table__feature">App Support &amp; Notifications</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_3" class="pricing-table__feature">WiFi Hotspot &amp; Repeater</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_4" class="pricing-table__feature">Automatic Top-Off (ATO)</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_5" class="pricing-table__feature">2 Water Pumps</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_6" class="pricing-table__feature">2 Temperature Sensors</td>
-                    </tr>
-                    <tr>
-                        <td id="features_lite_7" class="pricing-table__feature">3 Smart Power Plugs</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center"> <span id="litePriceBefore" class="pricing-table__price"
-                                    style="text-decoration: line-through;">$500</span>
-                            </p>
-                            <p class="text-center"> <span id="litePriceAfter" class="pricing-table__price">$299</span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center">
-                                <a id="features_lite_reserve" data-name="Lite"
-                                    class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
-                                    href="https://buy.stripe.com/eVacO4ai85GocEwdQT">Buy Now</a>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center">
-                                <a id="features_lite_learnmore" class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
-                                    href="lite.html">Learn More</a>
-                            </p>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-            <div class="flex-items">
-                <table class="GeneratedTable">
-                    <thead>
-                        <tr>
-                            <th>
-                                <img src="assets/images/logos/rein_main_cropped.webp" alt=""
-                                    class="pricing-table__img lazyload" defer />
-                            </th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>
-                            <a class="productLink" href="rein.html">
-                                <h3 class="pricing-table__title">Rein</h3>
-                            </a>
-                            <p class="pricing-table__description">
-                                <span id="features_rein_subtitle" class="pricing-table__tagline">FOR HOBBYISTS</span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_1" class="pricing-table__feature">Automated Water Change</td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_2" class="pricing-table__feature">App Support &amp; Notifications</td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_3" class="pricing-table__feature">WiFi Hotspot &amp; Repeater</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_4" class="pricing-table__feature">Automatic Top-Off (ATO)</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_5" class="pricing-table__feature">1 Dosing Pump</td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_6" class="pricing-table__feature">2 Temperature Sensors</td>
-                    </tr>
-                    <tr>
-                        <td id="features_rein_7" class="pricing-table__feature">4 Smart Power Plugs</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center"> <span id="reinPriceBefore" class="pricing-table__price"
-                                    style="text-decoration: line-through;">$750</span>
-                            </p>
-                            <p class="text-center"> <span id="reinPriceAfter" class="pricing-table__price">$559</span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center">
-                                <a id="features_rein_reserve" data-name="Rein"
-                                    class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
-                                    href="https://buy.stripe.com/00g8xO2PG2uc7kcdQU">Buy Now</a>
-                            </p>
-                        </td>
-                    <tr>
-                        <td>
-                            <p class="text-center">
-                                <a id="features_rein_learnmore" class="pricing-table__button_flashing btn btn-info-flashing btn-lg"
-                                    href="rein.html">Learn More</a>
-                            </p>
-                        </td>
-                    </tr>
-                    </tr>
-                </table>
-            </div>
-            <div class="flex-items">
-                <table class="GeneratedTable">
-                    <thead>
-                        <tr>
-                            <th>
-                                <img src="assets/images/logos/unicorn-boese-cropped.png" alt=""
-                                    class="pricing-table__img lazyload" defer />
-                            </th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>
-                            <h3 class="pricing-table__title">Einhorn & Boese</h3>
-                            <p class="pricing-table__description">
-                                <span id="features_einhorn_boese_subtitle" class="pricing-table__tagline">FOR
-                                    ENTHUSIASTS</span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhorn_1" class="pricing-table__feature">Everything from Rein</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhornboese_2" class="pricing-table__feature">Cloud Access</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhornboese_3" class="pricing-table__feature">pH Monitoring</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhornboese_4" class="pricing-table__feature">Photosynthetic radiation</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhornboese_5" class="pricing-table__feature">2 Dosing Pumps</td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhornboese_6" class="pricing-table__feature">3 Temperature Sensors</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td id="features_einhornboese_7" class="pricing-table__feature">6 Smart Power Plugs</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center"> <span id="einhornPriceBefore"
-                                    class="pricing-table__price">Coming</span>
-                            </p>
-                            <p class="text-center"> <span id="einhornPriceAfter"
-                                    class="pricing-table__price">Soon</span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center">
-                                <a id="features_einhorn_reserve" href="#reserve_now" data-name="Unicorn"
-                                    class="pricing-table__button_disabled btn btn-info-disabled btn-lg">Coming
-                                    Soon</a>
-                            </p>
-                        </td>
-                    </tr>
-                </table>
-            </div> -->
-            <!-- <div class="flex-items">
-                <table class="GeneratedTable">
-                    <thead>
-                        <tr>
-                            <th>
-                                <img src="assets/images/logos/boese_main_cropped.webp" alt=""
-                                    class="pricing-table__img lazyload" defer />
-                            </th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>
-                            <h3 class="pricing-table__title">Böse</h3>
-                            <p class="pricing-table__description">
-                                <span id="features_boese_subtitle" class="pricing-table__tagline">FOR FISH FREAKS
-                                </span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_1" class="pricing-table__feature">Everything from Einhorn</td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_2" class="pricing-table__feature">Camera Monitoring</td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_3" class="pricing-table__feature">Redox Monitoring</td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_4" class="pricing-table__feature">Salinity Monitoring</td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_5" class="pricing-table__feature">4 Dosing Pumps</td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_6" class="pricing-table__feature">4 Temperature Sensors</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td id="features_boese_7" class="pricing-table__feature">8 Smart Power Plugs</td>
-                        <td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center"> <span id="boesePriceBefore"
-                                    class="pricing-table__price">Coming</span>
-                            </p>
-                            <p class="text-center"> <span id="boesePriceAfter" class="pricing-table__price">Soon</span>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <p class="text-center">
-                                <a id="features_boese_reserve" href="#reserve_now" data-name="Boese"
-                                    class="pricing-table__button_disabled btn btn-info-disabled btn-lg">Coming Soon</a>
-                            </p>
-                        </td>
-                    </tr>
-                </table>
-            </div> -->
-            <div class="row">
-                <div class="col-xs-12 col-md-8 col-lg-12 Disclaimer"
-                    style="font-size: 1.5rem; text-align: left; padding-left: 4em;">
-                    <sup>1</sup><span id="features_disclaimer_3">The gathered data will ONLY be used to contact you with
-                        updates about StayrAI's releases.</span> <br />
-                    <sup>2</sup><span id="features_disclaimer_4">Limited supply for StayrAI Rein device,
-                        first-come-first-serve policy. Orders placed ASAP for timely delivery, estimated 120-day
-                        shipping time. 100-day money-back guarantee for first batch units.</span>
-                </div>
-            </div>
-        </div>
-        <!-- Buy Now Modal -->
-        <div class="modal fade" id="buyNowModal" tabindex="-1" role="dialog" aria-labelledby="buyNowModalTitle"
-            aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="buyNowModalTitle">StayrAI says Hurray!</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div id="buyNowText" class="modal-body" style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                        <!-- Buy Now text goes here-->
-                    </div>
-                    <div class="modal-footer">
-                        <button id="buyNowModalClose" type="button" class="btn btn-info btn-lg" data-dismiss="modal"
-                            onclick="javascript:document.getElementById('buyNowText').innerHTML = buyNowText[sessionStorage.getItem('language')];">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- End of Buy Now Modal -->
-
-
-        <div class="container-lg communities discridiv" id="reserve_now">
-            <h2 id="reserve_unit_title" class="middleTitle text-center">Sold out? Reserve your unit now</h2>
-            <h4 id="reserve_unit_subtitle" class="middleTitle text-center" style="font-size: large;">We will contact you
-                once StayrAI is available again!</h2>
-                <br />
-                <div class="row" style="width: 540px;">
-                    <div class="col-lg">
-                        <form id="stayrai-form" class="needs-validation">
-                            <fieldset class="form-group">
-                                <input type="text" class="formElement" style="width: 255px; height: 30px;"
-                                    id="nameInput" placeholder="Enter your name*" required>
-                            </fieldset>
-                            <fieldset class="form-group">
-                                <input type="email" class="formElement" style="width: 255px; height: 30px;"
-                                    id="emailInput" placeholder="Enter your email*" required>
-                            </fieldset>
-                            <fieldset class="form-group">
-                                <select class="formElement" id="p_variation" style="width: 255px; height: 30px;"
-                                    onchange="updateImage()" required>
-                                    <option id="reserve_unit_variation" value="">Select your StayrAI</option>
-                                    <option value="Lite">Lite - Minimalists</option>
-                                    <option value="Rein">Rein - Hobbyists</option>
-                                </select>
-                            </fieldset>
-                            <fieldset class="form-group">
-                                <select class="formElement" id="reserve_unit_region" style="width: 255px; height: 30px;"
-                                    required>
-                                    <option id="reserve_unit_region_default" value="">Where to ship to?</option>
-                                    <option value="EU">&#127466&#127482 EU & EEA</option>
-                                    <option value="UK">&#127468&#127463 United Kingdom</option>
-                                    <option value="US">&#127482&#127480 / &#127464&#127462 United States & Canada
-                                    </option>
-                                </select>
-                            </fieldset>
-                            <br />
-                            <button id="submitButton" type="submit" class="btn btn-info btn-lg"
-                                style="font-family: Nunito-Light, sans-serif;">Let me
-                                Know</button>
-                        </form>
-                        <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog"
-                            aria-labelledby="confirmationModalLabel" aria-hidden="true">
-                            <div class="modal-dialog" role="document">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" style="font-family: Nunito-Light; font-size: large;"
-                                            id="privacyPolicyModalLabel">StayrAI says...</h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
-                                    <div id="messageModalSuccess" class="modal-body"
-                                        style="font-family: Nunito-Light; font-size: medium;">
-                                        Thank you for your interest! We will be in touch soon.
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button id="messageModalClose" type="button"
-                                            class="pricing-table__button btn btn-info btn-lg"
-                                            data-dismiss="modal">Close</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Error Modal -->
-                        <div class="modal fade" id="errorModal" tabindex="-1" role="dialog"
-                            aria-labelledby="errorModalLabel" aria-hidden="true">
-                            <div class="modal-dialog" role="document">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" style="font-family: Nunito-Light; font-size: large;"
-                                            id="errorModalLabel">StayrAI says...</h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
-                                    <div id="messageModalError" class="modal-body"
-                                        style="font-family: Nunito-Light; font-size: medium;">
-                                        Something went wrong, unfortunately! Please try again later.
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button id="errorModalClose" type="button"
-                                            class="pricing-table__button btn btn-danger btn-lg"
-                                            data-dismiss="modal">Close</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Privacy Policy Modal -->
-                    <div class="modal fade" id="privacyPolicyModal" tabindex="-1" role="dialog"
-                        aria-labelledby="privacyPolicyModalTitle" aria-hidden="true">
-                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="privacyPolicyModalTitle">StayrAI's Privacy Policy</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div id="policyText" class="modal-body"
-                                    style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                                    <!-- Policy text goes here-->
-                                </div>
-                                <div class="modal-footer">
-                                    <button id="privacyPolicyModalClose" type="button" class="btn btn-info btn-lg"
-                                        data-dismiss="modal"
-                                        onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Close</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End of Privacy Policy Modal -->
-                    <!-- Imprint Modal -->
-                    <div class="modal fade" id="imprintModal" tabindex="-1" role="dialog"
-                        aria-labelledby="imprintModalTitle" aria-hidden="true">
-                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="imprintModalTitle">StayrAI's Imprint</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div id="imprintText" class="modal-body"
-                                    style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                                    <!-- Imprint text goes here-->
-                                </div>
-                                <div class="modal-footer">
-                                    <button id="imprintModalClose" type="button" class="btn btn-info btn-lg"
-                                        data-dismiss="modal"
-                                        onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Close</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End of Imprint Modal -->
-                    <!-- Terms and Conditions Modal -->
-                    <div class="modal fade" id="termsConditionsModal" tabindex="-1" role="dialog"
-                        aria-labelledby="termsConditionsModalTitle" aria-hidden="true">
-                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="termsConditionsModalTitle">StayrAI's Terms and
-                                        Conditions</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div id="termsConditionsText" class="modal-body"
-                                    style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                                    <!-- Terms and Conditions text goes here-->
-                                </div>
-                                <div class="modal-footer">
-                                    <button id="termsConditionsModalClose" type="button" class="btn btn-info btn-lg"
-                                        data-dismiss="modal"
-                                        onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Close</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End of Terms and Conditions Modal -->
-                    <!-- Return Policy Modal -->
-                    <div class="modal fade" id="returnPolicyModal" tabindex="-1" role="dialog"
-                        aria-labelledby="returnPolicyModalTitle" aria-hidden="true">
-                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="returnPolicyModalTitle">StayrAI's Return Policy</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div id="returnPolicyText" class="modal-body"
-                                    style="height: 80vh; overflow-y: auto; overflow-x: auto;">
-                                    <!-- Return Policy text goes here-->
-                                </div>
-                                <div class="modal-footer">
-                                    <button id="returnPolicyModalClose" type="button" class="btn btn-info btn-lg"
-                                        data-dismiss="modal"
-                                        onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Close</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End of Return Policy Modal -->
-                    <script>
-                        document.getElementById("policyText").innerHTML = policyText[sessionStorage.getItem("language")];
-                        document.getElementById("imprintText").innerHTML = imprintText[sessionStorage.getItem("language")];
-                        document.getElementById("termsConditionsText").innerHTML = termsConditionsText[sessionStorage.getItem("language")];
-                        document.getElementById("returnPolicyText").innerHTML = returnPolicyText[sessionStorage.getItem("language")];
-                        // document.getElementById('buyNowText').innerHTML = buyNowText[selectedLanguage];
-                    </script>
-
-
-                    <div class="col-lg" style="text-align: center;">
-                        <img id="submitImage" class="middleIllustration lazyload"
-                            src="assets/images/logos/rein_main_cropped.webp" defer />
-                    </div>
-                </div>
-        </div>
-        <div class="communities pages__Section-sc-1mfsc9f-0 hEKdsk section-7 limited">
-            <h2 id="our_team_title" class="middleTitle text-center">Our team</h2>
-            <div class="section-images">
-                <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
-                    <img class="team-member-img lazyload" src="assets/images/team/mason.jpeg" alt="" defer>
-                    <div class="team-member-name">Dr. Mason Ahmadvand (PhD)</div>
-                    <div id="our_team_cofounder_1" class="team-member-title">Founder | Ph.D.</div>
-                    <!-- <a href="https://www.linkedin.com/in/mahmadvand/" target="_blank" rel="noopener noreferrer">
-                        <img class="team-member-social" src="assets/images/team/linkedin-blue.png" alt="">
-                    </a> -->
-                </div>
-                <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
-                    <img class="team-member-img lazyload" src="assets/images/team/achim.jpeg" alt="" defer>
-                    <div class="team-member-name">Dr. Achim Burtscheidt (PhD)</div>
-                    <div class="team-member-title">Hardware Engineer | Ph.D.</div>
-                </div>
-                <div class="TeamMember__TeamMemberWrapper-hd36ql-0 cyIwMS section-8-item bg-0">
-                    <img class="team-member-img lazyload" src="assets/images/team/ewa.png" alt="" defer>
-                    <div class="team-member-name">Ewa Orman</div>
-                    <div class="team-member-title">Marketing & Community Manager</div>
-                </div>
-            </div>
-            <br />
-            <p id="made_with_love" class="footer-text">Made with <span role="img"
-                    style="padding-right: 0.5rem;">❤️</span> in Munich,
-                Germany 🇩🇪</p>
-        </div>
-
-        <div class="container-fluid footerBox">
-            <div class="row footerGet">
-                <div class="endTitle">
-                    <p id="footer_title">Stay connected, stay ahead, stay relaxed ... StayrAI!</p>
-                </div>
-            </div>
-            <div class="row footer">
-                <div class="extraInfo col-xs-12 col-md-4">
-                    <img src="assets/images/logos/logo_noback.webp" style="width: 128px; height: 80px;" class="lazyload"
-                        defer>
-                    <span class="footerDescription">StayrAI</span>
-                    <p class="footerDetails"><b id="company_address">Address</b>: Tal 44, 80331 München</p>
-                    <p class="footerDetails"><b id="company_contact">Contact</b>: hello@stayrai.com</p>
-                </div>
-                <div class="col-xs-12 col-md-8">
-                    <div class="row">
-                        <div class="col-xs-12 col-md-8 p-0">
-                            <p id="footer_subtitle" class="footerDescription">Check our social media accounts for more
-                                information
-                                about what is new with StayrAI!</p>
-                        </div>
-                        <div class="col-xs-12 col-md-8 social-menu mt-5">
-                            <ul>
-                                <li>
-                                    <a href="https://www.facebook.com/StayrAI-100955529137276" target="blank"><i
-                                            class="fab fa-facebook"></i></a>
-                                </li>
-                                <li>
-                                    <a href="https://www.instagram.com/stayrai.io" target="blank"><i
-                                            class="fab fa-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="https://www.linkedin.com/company/stayrai" target="blank"><i
-                                            class="fab fa-linkedin-in"></i></a>
-                                </li>
-                                <li>
-                                    <a href="https://discord.gg/h9MEUMGBMQ" target="blank"><i
-                                            class="fab fa-discord"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="container text-center">
-                <span>
-                    <a id="cookie_title" href="javascript:cookieConsent.reset(sessionStorage.getItem('language'))"
-                        class="cookieLink">Cookie settings</a> |
-                    <a id="privacy_policy_title" href="#" data-toggle="modal" data-target="#privacyPolicyModal"
-                        class="cookieLink"
-                        onclick="javascript:document.getElementById('policyText').innerHTML = policyText[sessionStorage.getItem('language')];">Privacy
-                        policy</a> |
-                    <a id="imprint_title" href="#" data-toggle="modal" data-target="#imprintModal" class="cookieLink"
-                        onclick="javascript:document.getElementById('imprintText').innerHTML = imprintText[sessionStorage.getItem('language')];">Imprint</a>
-                    |
-                    <a id="terms_conditions_title" href="#" data-toggle="modal" data-target="#termsConditionsModal"
-                        class="cookieLink"
-                        onclick="javascript:document.getElementById('termsConditionsText').innerHTML = termsConditionsText[sessionStorage.getItem('language')];">Terms
-                        and Conditions</a> |
-                    <a id="return_policy_title" href="#" data-toggle="modal" data-target="#returnPolicyModal"
-                        class="cookieLink"
-                        onclick="javascript:document.getElementById('returnPolicyText').innerHTML = returnPolicyText[sessionStorage.getItem('language')];">Return
-                        Policy</a>
-                </span>
-            </div>
-            <br />
-        </div>
-</body>
-
+  </body>
 </html>

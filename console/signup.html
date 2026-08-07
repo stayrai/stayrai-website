@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StayrAI · Sign in</title>
+    <script type="module" crossorigin src="/stayrai-website/console/assets/signup-Cx58oqp2.js"></script>
+    <link rel="modulepreload" crossorigin href="/stayrai-website/console/assets/firebase-CsHJFOof.js">
+    <link rel="stylesheet" crossorigin href="/stayrai-website/console/assets/signup-C0qRfp15.css">
+  </head>
+  <body>
+    <div id="authpage">
+      <div class="brandbar">
+        <div class="brand">STAYR<span>AI</span></div>
+        <div class="subtitle">Aquarium&nbsp;·&nbsp;Digital&nbsp;Twin</div>
+      </div>
+
+      <main class="card">
+        <h1 id="authtitle">Create your account</h1>
+        <p class="lede" id="authlede">
+          Ordered a StayrAI? Sign up with the email on your order and the console connects to
+          your device. No device yet — you get a full simulated one.
+        </p>
+
+        <form id="authform" novalidate>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters" />
+
+          <p class="err" id="autherr" hidden></p>
+
+          <button type="submit" id="authsubmit">Create account</button>
+        </form>
+
+        <p class="switch">
+          <span id="switchtext">Already have an account?</span>
+          <button type="button" class="linkbtn" id="switchmode">Sign in</button>
+        </p>
+      </main>
+
+      <div class="status" id="provision" hidden>
+        <div class="spinner"></div>
+        <p id="provisiontext">Setting up your account…</p>
+      </div>
+    </div>
+
+  </body>
+</html>

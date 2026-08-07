@@ -1,0 +1,38 @@
+[
+    {
+        "author": {
+            "firstName": "rAI",
+            "id": "e52552f4-835d-4dbe-ba77-b076e659774d",
+            "imageUrl": "https://github.com/stayrai/stayrai-website/raw/main/assets/images/logos/logo-square.png"
+        },
+        "createdAt": 1655648402000,
+        "id": "4e048753-2d60-4144-bc28-9967050aaf12",
+        "status": "seen",
+        "text": "Hi, let me set up your appliances. Which species do you keep?",
+        "type": "text"
+    },
+    {
+        "author": {
+            "firstName": "rAI",
+            "id": "e52552f4-835d-4dbe-ba77-b076e659774d",
+            "imageUrl": "https://github.com/stayrai/stayrai-website/raw/main/assets/images/logos/logo-square.png"
+        },
+        "createdAt": 1655648402000,
+        "id": "4e048753-2d60-4144-bc28-9967050aaf13",
+        "status": "seen",
+        "text": "Got it. I'd suggest setting your heaters to *28-30 °C* (*82-86 °F*). Type *confirm* if you want me to configure your heaters accordingly.",
+        "type": "text"
+    },
+    {
+        "author": {
+            "firstName": "rAI",
+            "id": "e52552f4-835d-4dbe-ba77-b076e659774d",
+            "imageUrl": "https://github.com/stayrai/stayrai-website/raw/main/assets/images/logos/logo-square.png"
+        },
+        "createdAt": 1655648402000,
+        "id": "4e048753-2d60-4144-bc28-9967050aaf14",
+        "status": "seen",
+        "text": "All set!",
+        "type": "text"
+    }
+]

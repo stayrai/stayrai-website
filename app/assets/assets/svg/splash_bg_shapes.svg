@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="421" height="801.09" viewBox="0 0 421 801.09">
+  <circle id="Ellipse_1" data-name="Ellipse 1" cx="23.5" cy="23.5" r="23.5" transform="translate(374 251.09)" fill="#78bdd5" opacity="0.1"/>
+  <rect id="Rectangle_8" data-name="Rectangle 8" width="15" height="194" transform="translate(223.178 42.835) rotate(40)" fill="#78bdd5" opacity="0.08"/>
+  <rect id="Rectangle_9" data-name="Rectangle 9" width="15" height="194" transform="matrix(0.799, 0.602, -0.602, 0.799, 308.543, 0)" fill="#78bdd5" opacity="0.08"/>
+  <g id="Ellipse_13" data-name="Ellipse 13" transform="translate(0 757.09)" fill="none" stroke="#78bdd5" stroke-width="7" opacity="0.15">
+    <circle cx="22" cy="22" r="22" stroke="none"/>
+    <circle cx="22" cy="22" r="18.5" fill="none"/>
+  </g>
+</svg>

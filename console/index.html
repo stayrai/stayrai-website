@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StayrAI · Console</title>
+    <script type="module" crossorigin src="/stayrai-website/console/assets/main-B9MRVScb.js"></script>
+    <link rel="modulepreload" crossorigin href="/stayrai-website/console/assets/firebase-CsHJFOof.js">
+    <link rel="stylesheet" crossorigin href="/stayrai-website/console/assets/main-DnQpDfMg.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Layout grid: left column 30% (controller over the gauge cards),
+           right column 70% (the aquarium, centred). -->
+      <header class="topbar">
+        <div class="brand">STAYR<span>AI</span></div>
+        <div class="subtitle">Aquarium&nbsp;·&nbsp;Digital&nbsp;Twin</div>
+        <div class="clock" id="simclock">— · sim time</div>
+        <div class="variant" id="variant">
+          <button data-v="rein">Rein</button><button data-v="lite">Lite</button>
+        </div>
+        <div class="status" id="linkstatus" data-state="synthetic">synthetic feed</div>
+        <div class="account" id="account" hidden>
+          <span class="acctemail" id="acctemail"></span>
+          <button type="button" id="signout">Sign out</button>
+        </div>
+      </header>
+
+      <!-- left column, row 0 -->
+      <canvas id="unitstage"></canvas>
+      <div class="shotcap" id="unitcaption" hidden></div>
+
+      <!-- left column, row 1 -->
+      <section class="gauges" id="gauges">
+        <div class="gauge" data-k="temp"><label>Temperature</label><b id="g-temp">—</b><span>°C</span></div>
+        <div class="gauge" data-k="level"><label>Tank level</label><b id="g-level">—</b><span>%</span></div>
+        <div class="gauge" data-k="ph"><label>pH</label><b id="g-ph">—</b><span></span></div>
+        <div class="gauge" data-k="orp"><label>ORP</label><b id="g-orp">—</b><span>mV</span></div>
+        <div class="gauge" data-k="sal"><label>Salinity</label><b id="g-sal">—</b><span>ppt</span></div>
+        <div class="gauge" data-k="sg"><label>Specific&nbsp;Gravity</label><b id="g-sg">—</b><span></span></div>
+        <div class="gauge" data-k="res"><label>Reservoir</label><b id="g-res">—</b><span>%</span></div>
+        <div class="gauge" data-k="restemp"><label>Reservoir&nbsp;temp</label><b id="g-restemp">—</b><span>°C</span></div>
+      </section>
+
+      <!-- right column, spanning both rows -->
+      <canvas id="stage"></canvas>
+      <div class="shotcap" id="shotcaption" hidden></div>
+
+      <div class="rightcol">
+        <aside class="devices">
+          <div class="panel-head">Devices</div>
+          <ul id="devicelist">
+            <li class="dgroup">ATOs</li>
+            <li data-k="atoMain"><span class="dname">Maintank&nbsp;ATO</span><span class="dstate" id="d-atoMain">—</span></li>
+            <li data-k="atoRes"><span class="dname">Reservoir&nbsp;ATO</span><span class="dstate" id="d-atoRes">—</span></li>
+            <li class="dgroup">Equipment</li>
+            <li data-k="resPump"><span class="dname">Reservoir&nbsp;Pump</span><span class="dstate" id="d-resPump">—</span></li>
+            <li data-k="wc"><span class="dname">Water-change&nbsp;pump</span><span class="dstate" id="d-wc">—</span></li>
+            <li data-k="aqua"><span class="dname">Aquastop</span><span class="dstate" id="d-aqua">—</span></li>
+            <li data-k="heater"><span class="dname">Heater&nbsp;·&nbsp;Tank</span><span class="dstate" id="d-heater">—</span></li>
+            <li data-k="heaterR"><span class="dname">Heater&nbsp;·&nbsp;Reservoir</span><span class="dstate" id="d-heaterR">—</span></li>
+            <li data-k="light"><span class="dname">Light</span><span class="dstate" id="d-light">—</span></li>
+            <li class="dgroup" data-k="doserGroup">Dosers</li>
+            <li data-k="doserWPX1"><span class="dname">Large&nbsp;doser</span><span class="dstate" id="d-doserWPX1">—</span></li>
+            <li data-k="doserWPM"><span class="dname">Small&nbsp;doser</span><span class="dstate" id="d-doserWPM">—</span></li>
+            <li class="dgroup">Water&nbsp;level&nbsp;sensors</li>
+            <li data-k="mtfloat"><span class="dname">Maintank</span><span class="dstate" id="d-mtfloat">—</span></li>
+            <li data-k="resfloat"><span class="dname">Reservoir</span><span class="dstate" id="d-resfloat">—</span></li>
+          </ul>
+        </aside>
+
+        <aside class="feed">
+          <div class="panel-head">Events</div>
+          <ul id="eventlog"></ul>
+        </aside>
+      </div>
+    </div>
+
+  </body>
+</html>

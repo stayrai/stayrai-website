@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12.218" height="15.709" viewBox="0 0 12.218 15.709">
+  <g id="password" transform="translate(-6 -3)">
+    <g id="icon-114-lock" transform="translate(6 3)">
+      <path id="lock" d="M11.818,14v1.509a.291.291,0,0,0,.582,0V14a.873.873,0,1,0-.582,0ZM7.745,9.4V7.363a4.364,4.364,0,0,1,8.727,0V9.4a1.75,1.75,0,0,1,1.745,1.751v5.807a1.747,1.747,0,0,1-1.751,1.751H7.751A1.75,1.75,0,0,1,6,16.958V11.151A1.747,1.747,0,0,1,7.745,9.4Zm1.745,0V7.364a2.618,2.618,0,1,1,5.236,0V9.4Z" transform="translate(-6 -3)" fill="#9c9c9c" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>
