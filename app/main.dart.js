@@ -134781,11 +134781,11 @@ break}else{q=""
 s=1
 break}case 1:return A.p(q,r)}})
 return A.q($async$CK,r)},
-D7(a,b){var s=600
+D7(a,b){var s=120
 return this.au_(a,b)},
 au_(a,b){var s=0,r=A.r(t.y),q,p=2,o=[],n,m,l,k,j,i,h,g,f
 var $async$D7=A.n(function(c,d){if(c===1){o.push(d)
-s=p}for(;;)switch(s){case 0:h=600
+s=p}for(;;)switch(s){case 0:h=120
 g=$.bO().c5("doser_command/command")
 p=4
 n=new A.aT(Date.now(),0,!1)
@@ -135461,9 +135461,9 @@ s=1
 break
 case 1:return A.p(q,r)}})
 return A.q($async$I5,r)},
-FW(a,b,c){return this.b3J(a,b,c)},
-b3J(a,b,c){var s=0,r=A.r(t.N),q,p=this,o,n,m,l,k,j,i,h,g
-var $async$FW=A.n(function(d,e){if(d===1)return A.o(e,r)
+FW(a,b,c,d){return this.b3J(a,b,c,d)},
+b3J(a,b,c,d){var s=0,r=A.r(t.N),q,p=this,o,n,m,l,k,j,i,h,g,f
+var $async$FW=A.n(function(e,a0){if(e===1)return A.o(a0,r)
 for(;;)switch(s){case 0:o=t.N
 n=t.K
 m="[predefined] doser"+B.d.j(b)
@@ -135471,20 +135471,21 @@ l=A
 k=A
 j="directdoser"
 i=A
-h=c
-g=A
+h=d
+g=c
+f=A
 s=4
 return A.l(p.ve(),$async$FW)
 case 4:s=3
-return A.l(p.xd(m,l.c([k.v(["type",j,"config",i.v(["speed",100,"duration",h,"on","","id",g.bEK(e,a),"app_value",b],o,n)],o,n)],t.Mq),!1,""),$async$FW)
-case 3:q=e
+return A.l(p.xd(m,l.c([k.v(["type",j,"config",i.v(["speed",h,"duration",g,"on","","id",f.bEK(a0,a),"app_value",b],o,n)],o,n)],t.Mq),!1,""),$async$FW)
+case 3:q=a0
 s=1
 break
 case 1:return A.p(q,r)}})
 return A.q($async$FW,r)},
-Ri(a,b,c,d){return this.bg9(a,b,c,d)},
-bg9(a,b,c,d){var s=0,r=A.r(t.y),q,p=this,o,n,m,l,k,j,i,h,g,f
-var $async$Ri=A.n(function(e,a0){if(e===1)return A.o(a0,r)
+Ri(a,b,c,d,e){return this.bg9(a,b,c,d,e)},
+bg9(a,b,c,d,a0){var s=0,r=A.r(t.y),q,p=this,o,n,m,l,k,j,i,h,g,f,e
+var $async$Ri=A.n(function(a1,a2){if(a1===1)return A.o(a2,r)
 for(;;)switch(s){case 0:o=t.N
 n=t.K
 m=a
@@ -135493,11 +135494,12 @@ k=A
 j=A
 i="directdoser"
 h=A
-g=d
-f=A
+g=a0
+f=d
+e=A
 s=3
 return A.l(p.ve(),$async$Ri)
-case 3:q=p.yK(m,l,k.c([j.v(["type",i,"config",h.v(["speed",100,"duration",g,"on","","id",f.bEK(a0,b),"app_value",c],o,n)],o,n)],t.Mq),!1,"")
+case 3:q=p.yK(m,l,k.c([j.v(["type",i,"config",h.v(["speed",g,"duration",f,"on","","id",e.bEK(a2,b),"app_value",c],o,n)],o,n)],t.Mq),!1,"")
 s=1
 break
 case 1:return A.p(q,r)}})
@@ -143816,14 +143818,14 @@ s=h?3:5
 break
 case 3:n===$&&A.a()
 s=6
-return A.l(n.FW(k,j,o),$async$h6)
+return A.l(n.FW(k,j,o,m),$async$h6)
 case 6:l=d
 J.e5(b.z,"id",l)
 s=4
 break
 case 5:n===$&&A.a()
 s=7
-return A.l(n.Ri(l,k,j,o),$async$h6)
+return A.l(n.Ri(l,k,j,o,m),$async$h6)
 case 7:case 4:q=b
 s=1
 break
